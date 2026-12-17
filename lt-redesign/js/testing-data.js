@@ -33,17 +33,13 @@ window.LT_TESTS=[
 ];
 /* Products = the models named in the test reports (copy from the live category cards) */
 window.LT_PRODUCTS=[
- {name:'LTC WR25-50 Disc 700C Aero Carbon Wheelset, 50mm Depth',price:'USD 939+',fly:'969+/-20g',std:'1093+/-20g',img:'p-wr25-50.webp',test:1},
+ {name:'LTC WR25-50 Disc 700C Aero Carbon Wheelset, 50mm Depth',price:'USD 939+',fly:'969+/-20g',std:'1093+/-20g',img:'products/wr25-50.webp',test:1},
  {name:'LTC WG32-45 Disc 700C Wide Gravel Carbon Wheelset, 32mm IW',price:'USD 859+',fly:'1273+/-20g',std:'1333+/-20g',img:'p-wg32-45.webp'},
  {name:'LTC WG32-45 Disc 700C Wide Gravel Carbon Rim, 32mm IW',price:'USD 249+',fly:'365+/-10g',std:'395+/-10g',img:'p-wg32-45-rim.webp',test:9}
 ];
 window.renderProducts=function(el){
-  el.innerHTML=LT_PRODUCTS.map(p=>{const t=p.test!=null?LT_TESTS[p.test]:null;return `<a class="p-card" href="#">
-   <div class="im">${t?`<span class="p-test"><b>${String(p.test+1).padStart(2,'0')}</b>${t.chip}</span>`:''}<img src="assets/${p.img}" alt=""></div>
-   <div class="bd"><h3>${p.name}</h3><div class="meta"><span class="price">${p.price}</span>
-   <span class="spec"><span>Flyweight <b>${p.fly}</b></span><span>Standard <b>${p.std}</b></span></span></div></div></a>`}).join('');
+  el.innerHTML=LT_PRODUCTS.map(p=>pcCard(p,p.test!=null?[String(p.test+1).padStart(2,'0'),LT_TESTS[p.test].chip]:null)).join('');
 };
-
 /* lab record card */
 window.recCard=function(t,i,cls){const n=String(i+1).padStart(2,'0'),N=LT_TESTS.length;
   const go='<span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>';

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon Road Bike Wheels &amp; rims – Light Travel Cycling</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/products.css">
+</head>
+<body data-nav="products">
+<div id="site-header"></div>
+
+<!-- HERO -->
+<section class="hx xs">
+  <div class="ph"><img src="assets/rider-diego.jpg" alt=""></div>
+  <div class="wrap on-dark">
+    <nav class="crumbs"><a href="#">PRODUCTS</a><span class="sep">/</span><span class="cur">Road</span></nav>
+    <span class="eyebrow">Wheelsets</span>
+    <h1 class="h-display">Carbon road bike wheels <em>for racing &amp; training</em></h1>
+    <p class="lead-1">Road carbon wheels from Light Travel Cycling are hand-built wheelsets for racing, training and fast group rides, with rim depths from 38mm to 85mm and your choice of DT Swiss or Bitex hubs.</p>
+  </div>
+</section>
+
+<!-- DISCIPLINE + LIST -->
+<div class="wrap">
+  <div class="disc">
+    <div class="tabs" id="tabs"></div>
+    <button class="fbtn" id="fbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M4 8h8M6 12h4"/></svg>Filter<b id="fbn" hidden></b></button>
+  </div>
+</div>
+<div class="wrap pl" id="list">
+  <aside class="flt" id="flt">
+    <div class="fh"><b>Filter</b><button class="btn btn-primary" id="fdone"></button></div>
+    <div id="groups"></div>
+    <a href="#" class="clr" id="clr0">Clear all</a>
+  </aside>
+  <main>
+    <div class="tb"><span class="cnt" id="cnt"></span><div class="chips" id="chips"></div></div>
+    <div class="pgrid" id="grid"></div>
+    <div class="pg" id="pg"></div>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<!-- DEPTH GUIDE -->
+<section class="sec bg-soft">
+  <div class="wrap">
+    <div class="dg-head rv">
+      <div><span class="eyebrow">Road</span><h2 class="h2" style="margin-top:14px">Pick depth <em>by terrain</em></h2></div>
+      <p>Every wheelset is built to order — choose your hub, spokes and nipples, and we lace it by hand in our Xiamen factory.</p>
+    </div>
+    <div class="dg rv">
+      <div class="bands">
+        <div class="band"><b>38–50mm</b><span>when the route points up</span></div>
+        <div class="band"><b>50–60mm</b><span>for rolling classics and mixed racing</span></div>
+        <div class="band"><b>Deeper profiles</b><span>for flat speed and time trials</span></div>
+      </div>
+      <div class="ruler2" id="ruler"></div>
+      <div class="lbls"><span style="left:0">38mm</span><span style="left:25.53%">50mm</span><span style="left:46.81%">60mm</span><span style="left:100%">85mm</span></div>
+    </div>
+    <div class="dg-foot rv">
+      <p>Every wheel is checked for spoke tension, roundness and lateral runout before shipping, and covered by a 5-year warranty.</p>
+      <p><a class="link" href="testing.html"><span>Lab testing</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR COMBINATIONS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Hand-picked pairings</span><h2 class="h2" style="margin-top:14px">Popular <em>combinations</em></h2></div>
+      <p>The wheelset pairings riders search for most</p>
+    </div>
+    <div class="cmb rv" id="cmb"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/catalog.js"></script>
+<script>
+const ICO={chk:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m2.5 6.2 2.3 2.3L9.5 3.5"/></svg>',
+ chev:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5 6 7.5 9 4.5"/></svg>',
+ x:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 3 6 6M9 3l-6 6"/></svg>',
+ r:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
+ l:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 8H3M7 4 3 8l4 4"/></svg>'};
+
+/* discipline tabs (live labels) */
+document.getElementById('tabs').innerHTML=['ALL','Climbing','Road','Gravel','BMX','Brompton','XC','AM','DH','E-Bike-Compatible','ENDURO-AM']
+  .map(t=>`<a href="#" class="${t==='Road'?'on':''}">${t}</a>`).join('');
+
+/* filter groups (live labels and options) */
+const G=[
+ {k:'size',t:'SIZE',chips:1,o:['700C','32er','29er','650B','20inch'],f:p=>[p.size]},
+ {k:'iw',t:'INNER WIDTH',chips:1,o:['19-23mm','24mm','25-28mm','29-30mm','31-34mm','35-39mm','40-50mm'],f:p=>[p.iw]},
+ {k:'type',t:'TYPE',o:['clincher','tubular'],f:p=>[p.type]},
+ {k:'cat',t:'CATEGORY',o:['Rims Only','Same-Size Wheelset','Quick Buy Wheelset'],f:p=>p.cat},
+ {k:'disc',t:null,o:['Climbing'],f:p=>p.climb?['Climbing']:[]}
+];
+const LINKS=[['FULL DISC WHEEL',['700c-Full Disc -WHEEL ZR25-DL29-02','700c-Full Disc -WHEEL ZR25-DL25-01']],['BERD WHEELSET',['Berd-wheelset']],
+ ['ACCESSORIES',['Spoke','LTC Wheelbag','Valve stem','Tubeless rim tape','Hub','Carbon Fiber Thru Axle']],['CARBON BOTTLE CAGE',['Carbon Bottle Cage15-32g']]];
+const S={size:new Set,iw:new Set,type:new Set,cat:new Set,disc:new Set};let page=1;const PER=9;
+const match=(p,skip)=>G.every(g=>g.k===skip||!S[g.k].size||g.f(p).some(v=>S[g.k].has(v)));
+
+function renderFilters(){
+  const open=new Set([...document.querySelectorAll('.fg.open')].map(e=>e.dataset.k));
+  const first=!document.querySelector('.fg');
+  document.getElementById('groups').innerHTML=G.filter(g=>g.t).map(g=>`<div class="fg ${g.chips?'chipset':''} ${first||open.has(g.k)?'open':''}" data-k="${g.k}"><button>${g.t}${ICO.chev}</button><div class="ops">${
+    g.o.map(o=>{const c=LT_ROAD.filter(p=>match(p,g.k)&&g.f(p).includes(o)).length;
+      return `<button class="op ${S[g.k].has(o)?'on':''}" data-k="${g.k}" data-v="${o}" ${c||S[g.k].has(o)?'':'disabled'}><span class="bx">${ICO.chk}</span>${o}<span class="c">${c}</span></button>`}).join('')}</div></div>`).join('')
+   +LINKS.map(([t,o])=>`<div class="fg sub ${open.has(t)?'open':''}" data-k="${t}"><button>${t}${ICO.chev}</button><div class="ops">${o.map(x=>`<a class="op lk" href="#">${x}</a>`).join('')}</div></div>`).join('');
+}
+function render(scroll){
+  const list=LT_ROAD.filter(p=>match(p));const pages=Math.max(1,Math.ceil(list.length/PER));page=Math.min(page,pages);
+  const items=list.slice((page-1)*PER,page*PER).map(p=>pcCard(p));
+  if(items.length>=6) items.splice(6,0,LAB);
+  document.getElementById('grid').innerHTML=items.join('')||'<div class="empty">0 products</div>';
+  document.getElementById('cnt').innerHTML=`<b>${list.length}</b>products`;
+  document.getElementById('fdone').innerHTML=`${list.length} products`;
+  const act=G.flatMap(g=>[...S[g.k]].map(v=>[g.k,v]));
+  document.getElementById('chips').innerHTML=act.map(([k,v])=>`<button class="chip" data-k="${k}" data-v="${v}">${v}${ICO.x}</button>`).join('')+(act.length?'<a href="#" class="clr" id="clr1">Clear all</a>':'');
+  const fbn=document.getElementById('fbn');fbn.hidden=!act.length;fbn.textContent=act.length;
+  document.getElementById('pg').innerHTML=pages>1?`<button data-p="${page-1}" ${page===1?'disabled':''}>${ICO.l}</button>`+Array.from({length:pages},(_,i)=>`<button data-p="${i+1}" class="${i+1===page?'on':''}">${i+1}</button>`).join('')+`<button data-p="${page+1}" ${page===pages?'disabled':''}>${ICO.r}</button>`:'';
+  renderFilters();
+  if(scroll){const y=document.getElementById('list').getBoundingClientRect().top+scrollY-110;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})}
+}
+const LAB=`<a class="lab" href="testing.html"><div class="ph"><img src="assets/t-wheel-building.webp" alt=""></div>
+ <div class="in"><span class="eyebrow">Rim and Wheel Quality Testing</span><h3>Carbon wheel testing <em>beyond industry standards</em></h3>
+ <div class="nums"><span class="num">350<small>kgf</small></span><span class="num">200<small>J</small></span><span class="num">80<small>°C</small></span><span class="num">120<small>psi</small></span></div>
+ <span class="link"><span>Learn more</span></span></div></a>`;
+
+const clear=()=>{G.forEach(g=>S[g.k].clear());page=1;render(true)};
+document.addEventListener('click',e=>{
+  const op=e.target.closest('button.op');if(op){const s=S[op.dataset.k];s.has(op.dataset.v)?s.delete(op.dataset.v):s.add(op.dataset.v);page=1;render();return}
+  const fg=e.target.closest('.fg>button');if(fg){fg.parentElement.classList.toggle('open');return}
+  const ch=e.target.closest('.chip');if(ch){S[ch.dataset.k].delete(ch.dataset.v);page=1;render();return}
+  if(e.target.closest('#clr0,#clr1')){e.preventDefault();clear();return}
+  const pg=e.target.closest('.pg button');if(pg){page=+pg.dataset.p;render(true);return}
+  const cm=e.target.closest('.cm');if(cm){G.forEach(g=>S[g.k].clear());S[cm.dataset.k].add(cm.dataset.v);page=1;render(true);return}
+  if(e.target.closest('#fbtn'))document.body.classList.add('sheet');
+  if(e.target.closest('#scrim,#fdone'))document.body.classList.remove('sheet');
+});
+
+/* popular combinations (live counts and tags) */
+const CMB=[['18','700C','size','ar25-45'],['16','clincher','type','ar25-45'],['14','25-28mm','iw','ar25-45'],['9','Rims Only','cat','ar25-45'],
+ ['9','Same-Size Wheelset','cat','war25-50'],['6','Climbing','disc','t28'],['5','Quick Buy Wheelset','cat','war25-50'],['4','19-23mm','iw','t28']];
+document.getElementById('cmb').innerHTML=CMB.map(([n,t,k,img])=>`<button class="cm" data-k="${k}" data-v="${t}"><span class="th"><img src="assets/products/${img}.webp" alt=""></span>
+ <span><span class="n">${n}<small>products</small></span><span class="tg"><span>Road</span><span>${t}</span></span><span class="go">View combination ${ICO.r}</span></span></button>`).join('');
+
+/* depth ruler: one tick per mm, 38 → 85 */
+document.getElementById('ruler').innerHTML=Array.from({length:48},(_,i)=>{const v=38+i,x=i/47*100;return `<i style="left:${x}%" class="${[38,50,60,85].includes(v)?'m':v%5===0?'h':''}"></i>`}).join('');
+
+render();
+</script>
+<script src="js/site.js"></script>
+</body>
+</html>
