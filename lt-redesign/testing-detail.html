@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greenhouse Heat Test for Carbon Wheels | Light Travel</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/testing.css">
+</head>
+<body data-nav="explore">
+<div id="site-header"></div>
+
+<section class="d-head">
+  <div class="wrap">
+    <nav class="crumbs"><a href="testing.html">PRODUCT TESTING</a><span class="sep">/</span><span class="cur">GREENHOUSE HEAT TEST FOR CARBON WHEELS</span></nav>
+    <div class="d-title">
+      <div>
+        <h1 class="h1">Greenhouse Heat Test <em>for Carbon Wheels</em></h1>
+        <div class="d-meta">
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>April 30, 2026</span>
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>Updated September 9, 2026</span>
+          <span>1 min read</span>
+        </div>
+      </div>
+      <span class="d-tag"><i></i>Greenhouse Test</span>
+    </div>
+    <div class="d-banner"><img src="assets/t-greenhouse.webp" alt=""></div>
+  </div>
+</section>
+
+<div class="wrap d-body">
+  <article class="d-main">
+    <p class="d-lead rv">The rim is placed in a curing oven at <mark>80°C</mark> for <mark>4 hours</mark> with a tire inflated to <mark>65 psi</mark>. Measurements are taken at six evenly spaced points.</p>
+
+    <div class="d-data rv">
+      <div class="d-data-hd"><span></span><span>Pass criteria</span><span>Result vs. limit</span></div>
+      <div class="d-row">
+        <span class="lbl">Outer width change</span>
+        <span class="lim num">≤5<small>%</small></span>
+        <span class="res num">1.2<small>%</small></span>
+        <div class="bar" data-limit="≤5%" style="--w:24%"><i></i><em></em></div>
+      </div>
+      <div class="d-row">
+        <span class="lbl">Spoke tension loss</span>
+        <span class="lim num">≤15<small>%</small></span>
+        <span class="res num">6<small>%</small></span>
+        <div class="bar" data-limit="≤15%" style="--w:40%"><i></i><em></em></div>
+      </div>
+    </div>
+
+    <div class="d-margin rv">
+      <div><span class="num">76%</span><p>The measured width change was 76% below the maximum allowed limit.</p></div>
+      <div><span class="num">60%</span><p>The measured spoke tension loss was 60% below the maximum allowed limit.</p></div>
+    </div>
+
+    <p class="d-rider rv">For the rider, this means the tested rim retained its shape and spoke tension well within Light Travel’s limits after high-temperature exposure. This reduces concern about heat-related deformation or tension loss under the tested conditions.</p>
+
+    <div class="d-author">
+      <span class="av">L</span><div><b>Light Travel Lab Team</b><span>Contributor · April 30, 2026</span></div>
+      <a class="link" href="testing.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Back to Product Testing</a>
+    </div>
+  </article>
+
+  <aside class="d-side">
+    <div class="box"><h4>More Lab Tests</h4><ul class="d-toc" id="toc"></ul></div>
+    <div class="box dark">
+      <b>Talk to our team</b>
+      <p>Technical questions answered within 24 hours. Crash claims within 24 hours on business days.</p>
+      <a class="btn btn-primary" href="#">WhatsApp</a>
+    </div>
+  </aside>
+</div>
+
+<section class="sec bg-soft">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Keep exploring</span><h2 class="h2" style="margin-top:14px">More <em>Lab Tests</em></h2></div>
+      <a class="link" href="testing.html">Back to Product Testing <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+    <div class="more rv" id="more"></div>
+  </div>
+</section>
+
+<section class="sec bg-dark on-dark">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Tested on our wheels</span><h2 class="h2" style="margin-top:14px">Carbon Wheels Built to <em>This Standard</em></h2></div>
+      <a class="btn btn-ghost" href="#">Explore all carbon wheels <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="p-grid rv" id="products"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/testing-data.js"></script>
+<script src="js/site.js"></script>
+<script>
+const pad=i=>String(i+1).padStart(2,'0');
+const cur='greenhouse-test';
+document.getElementById('toc').innerHTML=LT_TESTS.map((t,i)=>`<li><a href="${t.slug===cur?'#':'testing-detail.html'}" class="${t.slug===cur?'cur':''}"><b>${pad(i)}</b>${t.title}</a></li>`).join('');
+const more=['wheelset-lateral-stiffness-test','wheel-building-test','rim-cutting-inspection','impact-resistance-test'];
+document.getElementById('more').innerHTML=more.map((s,k)=>{const t=LT_TESTS.find(x=>x.slug===s);return `<a class="m-card" href="testing-detail.html"><div class="im"><img src="assets/${t.img}" alt=""></div><div class="bd"><b>${String(k+1).padStart(2,'0')}</b><h3>${t.title}</h3></div></a>`}).join('');
+renderProducts(document.getElementById('products'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv:not(.in)').forEach(el=>location.search.includes('static')?el.classList.add('in'):io.observe(el));
+</script>
+</body>
+</html>
