@@ -10,68 +10,49 @@
 <body data-nav="explore">
 <div id="site-header"></div>
 
-<!-- HERO -->
-<section class="t-hero bg-dark on-dark">
-  <div class="wrap">
+<!-- HERO: full-bleed monochrome lab photo -->
+<section class="ph-hero">
+  <img class="bw" src="assets/t-lateral.webp" alt="">
+  <div class="wrap on-dark">
     <nav class="crumbs"><a href="#">EXPLORE</a><span class="sep">/</span><span class="cur">Testing</span></nav>
-    <div class="t-hero-grid">
-      <div>
-        <span class="eyebrow">Rim and Wheel Quality Testing</span>
-        <h1 class="h-display">Carbon wheel testing <em>beyond industry standards</em></h1>
-        <p class="lead-1">Every Light Travel carbon rim and wheelset must earn its place on the trail — on our own lab bench first.</p>
-        <p class="lead-2">This page documents the tests we run in-house: impact resistance drops, vertical and lateral stiffness measurement, fatigue cycling, air-leak integrity, spoke-hole pull-out and more. Each protocol is built around international cycling safety standards, and samples from every production batch are re-tested, so the wheel you unbox performs like the one we validated.</p>
-      </div>
-      <a class="frame t-viewer" id="viewer" href="#tests">
-        <div class="shade"></div>
-        <div class="cap"><div><b id="v-n">01 / 11</b><span id="v-t"></span></div><div class="prog" id="v-p"></div></div>
-      </a>
-    </div>
-    <div class="t-stats">
-      <div class="ticks"></div>
-      <div class="t-stat"><span class="num"><span data-count="350">350</span><small>kgf</small></span><span>Spoke Hole Pull-Out Test</span></div>
-      <div class="t-stat"><span class="num"><span data-count="200">200</span><small>J</small></span><span>Impact Resistance Test</span></div>
-      <div class="t-stat"><span class="num"><span data-count="80">80</span><small>°C</small></span><span>Greenhouse Test</span></div>
-      <div class="t-stat"><span class="num"><span data-count="120">120</span><small>psi</small></span><span>Inflation Pressure Test</span></div>
-    </div>
+    <span class="eyebrow">Rim and Wheel Quality Testing</span>
+    <h1 class="h-display">Carbon wheel testing <em>beyond industry standards</em></h1>
+    <p class="lead-1">Every Light Travel carbon rim and wheelset must earn its place on the trail — on our own lab bench first.</p>
   </div>
 </section>
 
-<!-- LAB INDEX -->
-<section class="sec bg-soft" id="tests">
-  <div class="wrap">
-    <div class="t-index-head rv">
-      <div><span class="eyebrow">Tests for rims / wheels</span>
-        <h2 class="h2">Browse the test reports below to see exactly how we push carbon fibre <em>past its limits.</em></h2></div>
-    </div>
-    <div class="t-index">
-      <div class="t-list rv" id="list"></div>
-      <aside class="t-preview" id="preview">
-        <div class="frame" id="pv-frame"></div>
-        <div class="bd swap">
-          <div class="top"><span class="idx-pill" id="pv-n"></span></div>
-          <h3 id="pv-t"></h3><p id="pv-d"></p>
-          <div class="kpi" id="pv-k"></div>
-          <a class="btn btn-primary" href="testing-detail.html">Learn more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- CERTIFIED (copy from homepage) -->
+<!-- INTRO + KEY FIGURES -->
 <section class="sec">
-  <div class="wrap">
-    <div class="sec-head rv"><h2 class="h2">Certified and <em>tested</em></h2><p class="small">ISO 9001 quality, batch lab testing and a QR code on every rim.</p></div>
-    <div class="cert rv">
-      <div><div class="ticks"></div><span class="st ok"><i></i>Certified</span>
-        <div class="big"><small>ISO</small>9001</div><h3>Quality system</h3><p>Incoming, in-process and final inspection.</p>
-        <span class="tag">QR code on each rim</span><a class="link" href="#"><span>Learn more</span></a></div>
-      <div><div class="ticks"></div><span class="st wip"><i></i>Application in progress</span>
-        <div class="big outline"><small>&nbsp;</small>UCI</div><h3>UCI certification</h3><p>Approved models will be listed here.</p>
-        <a class="link" href="#"><span>Ask about UCI status</span></a></div>
-      <div><div class="ticks"></div><span class="st bt"><i></i>Every production batch</span>
-        <div class="big"><small>ISO</small>4210<sup>+EN</sup></div><h3>Lab testing</h3><p>Samples from every batch are tested to destruction.</p></div>
+  <div class="wrap intro">
+    <p class="rv">This page documents the tests we run in-house: impact resistance drops, vertical and lateral stiffness measurement, fatigue cycling, air-leak integrity, spoke-hole pull-out and more. Each protocol is built around international cycling safety standards, and samples from every production batch are re-tested, so the wheel you unbox performs like the one we validated.</p>
+    <div class="stats4 rv">
+      <div><span class="num">350<small>kgf</small></span><span>Spoke Hole Pull-Out Test</span></div>
+      <div><span class="num">200<small>J</small></span><span>Impact Resistance Test</span></div>
+      <div><span class="num">80<small>°C</small></span><span>Greenhouse Test</span></div>
+      <div><span class="num">120<small>psi</small></span><span>Inflation Pressure Test</span></div>
     </div>
+  </div>
+</section>
+
+<!-- TESTS: checkerboard -->
+<section id="tests">
+  <div class="wrap" style="padding-bottom:56px">
+    <div class="sec-head rv" style="margin-bottom:0">
+      <div><span class="eyebrow">Tests for rims / wheels</span>
+        <h2 class="h2" style="margin-top:14px;max-width:900px">Browse the test reports below to see exactly how we push carbon fibre <em>past its limits.</em></h2></div>
+    </div>
+  </div>
+  <div class="board" id="board"></div>
+</section>
+
+<!-- RIDER: real-world close -->
+<section class="rider">
+  <img src="assets/rider-tomas.jpg" alt="">
+  <div class="wrap on-dark">
+    <span class="eyebrow">Rider stories</span>
+    <blockquote>“Cycling is my life—I devote almost all my free time to it.”</blockquote>
+    <div class="who"><b>Tomas Svoboda</b>Czech Republic · 13+ years riding<br>Custom logos, and 300 g lighter than his old wheels</div>
+    <a class="btn btn-primary" href="#">Read story <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </div>
 </section>
 
@@ -109,45 +90,14 @@ window.LT_FAQ=[
 ];
 const plus='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg>';
 document.getElementById('faq').innerHTML=LT_FAQ.map(([q,a],i)=>`<div class="acc-item ${i?'':'open'}"><button class="acc-q"><span class="n">0${i+1}</span>${q}<span class="pm">${plus}</span></button><div class="acc-a"><div><p>${a}</p><a class="link" href="#">Read more</a></div></div></div>`).join('');
-
 const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
-const pad=i=>String(i+1).padStart(2,'0'), N=LT_TESTS.length;
-const img=t=>`assets/${t.img}`;
-
-/* hero viewer: crossfade through all 11 test photos */
-const viewer=document.getElementById('viewer');
-viewer.insertAdjacentHTML('afterbegin',LT_TESTS.map((t,i)=>`<div class="slide ${i?'':'on'}"><img src="${img(t)}" alt=""></div>`).join(''));
-document.getElementById('v-p').innerHTML=LT_TESTS.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
-let vi=0;const vshow=i=>{vi=i;viewer.querySelectorAll('.slide').forEach((s,j)=>s.classList.toggle('on',j===i));document.querySelectorAll('#v-p i').forEach((s,j)=>s.classList.toggle('on',j===i));
-  document.getElementById('v-n').textContent=`${pad(i)} / ${N}`;document.getElementById('v-t').textContent=LT_TESTS[i].chip;};
-vshow(0);if(!location.search.includes('static'))setInterval(()=>vshow((vi+1)%N),3200);
-
-/* lab index */
-document.getElementById('list').innerHTML=LT_TESTS.map((t,i)=>`<a class="t-row" href="testing-detail.html" data-i="${i}">
-  <span class="n">${pad(i)}</span><span class="th"><img src="${img(t)}" alt=""></span>
-  <span class="tt">${t.title}</span><span class="kv">${t.k?`${t.k}<small>${t.u}</small>`:''}</span><span class="ar">${arrow}</span></a>`).join('');
-const pvf=document.getElementById('pv-frame');
-pvf.innerHTML=LT_TESTS.map((t,i)=>`<div class="slide"><img src="${img(t)}" alt=""></div>`).join('');
-const pv=document.getElementById('preview');let cur=-1;
-function pick(i){ if(i===cur)return; cur=i;const t=LT_TESTS[i];
-  document.querySelectorAll('.t-row').forEach((r,j)=>r.classList.toggle('on',j===i));
-  pvf.querySelectorAll('.slide').forEach((s,j)=>s.classList.toggle('on',j===i));
-  pv.classList.add('fade');
-  setTimeout(()=>{document.getElementById('pv-n').innerHTML=`${pad(i)} <span>/ ${N}</span>`;
-    document.getElementById('pv-t').textContent=t.title;document.getElementById('pv-d').textContent=t.desc;
-    const k=document.getElementById('pv-k');k.style.display=t.k?'flex':'none';
-    k.innerHTML=t.k?`<span class="num">${t.k}<small>${t.u}</small></span><span>${t.cap}</span>`:'';
-    pv.classList.remove('fade');},180);}
-document.querySelectorAll('.t-row').forEach(r=>r.addEventListener('mouseenter',()=>pick(+r.dataset.i)));
-pick(3);
-
+const pad=i=>String(i+1).padStart(2,'0'),N=LT_TESTS.length;
+document.getElementById('board').innerHTML=LT_TESTS.map((t,i)=>`<article class="tile ${i%2?'alt':''}">
+  <a class="im" href="testing-detail.html"><img class="bw bw-hover" src="assets/${t.img}" alt="${t.title}"></a>
+  <div class="tx"><span class="n">${pad(i)} / ${N}</span><h3>${t.title}</h3><p>${t.desc}</p>
+  ${t.k?`<div class="kpi"><span class="num">${t.k}<small>${t.u}</small></span><span>${t.cap}</span></div>`:''}
+  <a class="link" href="testing-detail.html"><span>Learn more</span></a></div></article>`).join('');
 renderProducts(document.getElementById('products'));
-
-/* count-up */
-const cu=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cu.unobserve(e.target);
-  const el=e.target,to=+el.dataset.count;if(location.search.includes('static'))return;let s=null;
-  const step=ts=>{s=s||ts;const p=Math.min(1,(ts-s)/1100);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);}));
-document.querySelectorAll('[data-count]').forEach(el=>cu.observe(el));
 </script>
 <script src="js/site.js"></script>
 </body>
