@@ -10,21 +10,28 @@
 <body data-nav="explore">
 <div id="site-header"></div>
 
-<section class="d-head">
+<section class="d-hero">
   <div class="wrap">
     <nav class="crumbs"><a href="testing.html">PRODUCT TESTING</a><span class="sep">/</span><span class="cur">GREENHOUSE HEAT TEST FOR CARBON WHEELS</span></nav>
-    <div class="d-title">
+    <div class="d-hero-grid">
       <div>
+        <div class="chips"><span class="idx-pill">04 <span>/ 11</span></span><span class="d-tag"><i></i>Greenhouse Test</span></div>
         <h1 class="h1">Greenhouse Heat Test <em>for Carbon Wheels</em></h1>
         <div class="d-meta">
           <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>April 30, 2026</span>
           <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>Updated September 9, 2026</span>
           <span>1 min read</span>
         </div>
+        <div class="readouts">
+          <div class="ticks"></div>
+          <div><span class="num">80<small>°C</small></span></div>
+          <div><span class="num">4<small>hours</small></span></div>
+          <div><span class="num">65<small>psi</small></span></div>
+          <div><span class="num">6<small>points</small></span></div>
+        </div>
       </div>
-      <span class="d-tag"><i></i>Greenhouse Test</span>
+      <div class="frame"><img src="assets/t-greenhouse.webp" alt=""></div>
     </div>
-    <div class="d-banner"><img src="assets/t-greenhouse.webp" alt=""></div>
   </div>
 </section>
 
@@ -33,24 +40,27 @@
     <p class="d-lead rv">The rim is placed in a curing oven at <mark>80°C</mark> for <mark>4 hours</mark> with a tire inflated to <mark>65 psi</mark>. Measurements are taken at six evenly spaced points.</p>
 
     <div class="d-data rv">
+      <div class="ticks"></div>
       <div class="d-data-hd"><span></span><span>Pass criteria</span><span>Result vs. limit</span></div>
       <div class="d-row">
         <span class="lbl">Outer width change</span>
         <span class="lim num">≤5<small>%</small></span>
-        <span class="res num">1.2<small>%</small></span>
-        <div class="bar" data-limit="≤5%" style="--w:24%"><i></i><em></em></div>
+        <span class="res"><span class="num">1.2<small>%</small></span><i class="ok"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 7.5 2.5 2.5L11 4.5"/></svg></i></span>
+        <div class="bar" style="--w:24%"><i></i><em></em><b>≤5%</b></div>
       </div>
       <div class="d-row">
         <span class="lbl">Spoke tension loss</span>
         <span class="lim num">≤15<small>%</small></span>
-        <span class="res num">6<small>%</small></span>
-        <div class="bar" data-limit="≤15%" style="--w:40%"><i></i><em></em></div>
+        <span class="res"><span class="num">6<small>%</small></span><i class="ok"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 7.5 2.5 2.5L11 4.5"/></svg></i></span>
+        <div class="bar" style="--w:40%"><i></i><em></em><b>≤15%</b></div>
       </div>
     </div>
 
     <div class="d-margin rv">
-      <div><span class="num">76%</span><p>The measured width change was 76% below the maximum allowed limit.</p></div>
-      <div><span class="num">60%</span><p>The measured spoke tension loss was 60% below the maximum allowed limit.</p></div>
+      <div><div class="gauge" style="--v:76"><svg viewBox="0 0 120 68"><path class="trk" d="M8 62a52 52 0 0 1 104 0" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100"/><path class="val" d="M8 62a52 52 0 0 1 104 0" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100"/></svg><span class="num">76%</span></div>
+        <p>The measured width change was 76% below the maximum allowed limit.</p></div>
+      <div><div class="gauge" style="--v:60"><svg viewBox="0 0 120 68"><path class="trk" d="M8 62a52 52 0 0 1 104 0" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100"/><path class="val" d="M8 62a52 52 0 0 1 104 0" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100"/></svg><span class="num">60%</span></div>
+        <p>The measured spoke tension loss was 60% below the maximum allowed limit.</p></div>
     </div>
 
     <p class="d-rider rv">For the rider, this means the tested rim retained its shape and spoke tension well within Light Travel’s limits after high-temperature exposure. This reduces concern about heat-related deformation or tension loss under the tested conditions.</p>
@@ -59,6 +69,7 @@
       <span class="av">L</span><div><b>Light Travel Lab Team</b><span>Contributor · April 30, 2026</span></div>
       <a class="link" href="testing.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Back to Product Testing</a>
     </div>
+    <div class="pn" id="pn"></div>
   </article>
 
   <aside class="d-side">
@@ -79,7 +90,7 @@
   </div>
 </section>
 
-<section class="sec bg-dark on-dark">
+<section class="sec">
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">Tested on our wheels</span><h2 class="h2" style="margin-top:14px">Carbon Wheels Built to <em>This Standard</em></h2></div>
@@ -91,16 +102,18 @@
 
 <div id="site-footer"></div>
 <script src="js/testing-data.js"></script>
-<script src="js/site.js"></script>
 <script>
 const pad=i=>String(i+1).padStart(2,'0');
-const cur='greenhouse-test';
-document.getElementById('toc').innerHTML=LT_TESTS.map((t,i)=>`<li><a href="${t.slug===cur?'#':'testing-detail.html'}" class="${t.slug===cur?'cur':''}"><b>${pad(i)}</b>${t.title}</a></li>`).join('');
+const ci=LT_TESTS.findIndex(t=>t.slug==='greenhouse-test');
+document.getElementById('toc').innerHTML=LT_TESTS.map((t,i)=>`<li><a href="${i===ci?'#':'testing-detail.html'}" class="${i===ci?'cur':''}"><b>${pad(i)}</b>${t.title}</a></li>`).join('');
+const L='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 8H3M7 4 3 8l4 4"/></svg>',R='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const pv=LT_TESTS[ci-1],nx=LT_TESTS[ci+1];
+document.getElementById('pn').innerHTML=`<a href="testing-detail.html"><span class="ar">${L}</span><span><b>${pad(ci-1)}</b><span class="t">${pv.title}</span></span></a>
+ <a class="nx" href="testing-detail.html"><span><b>${pad(ci+1)}</b><span class="t">${nx.title}</span></span><span class="ar">${R}</span></a>`;
 const more=['wheelset-lateral-stiffness-test','wheel-building-test','rim-cutting-inspection','impact-resistance-test'];
-document.getElementById('more').innerHTML=more.map((s,k)=>{const t=LT_TESTS.find(x=>x.slug===s);return `<a class="m-card" href="testing-detail.html"><div class="im"><img src="assets/${t.img}" alt=""></div><div class="bd"><b>${String(k+1).padStart(2,'0')}</b><h3>${t.title}</h3></div></a>`}).join('');
+document.getElementById('more').innerHTML=more.map(s=>{const i=LT_TESTS.findIndex(x=>x.slug===s),t=LT_TESTS[i];return `<a class="m-card" href="testing-detail.html"><div class="im"><img src="assets/${t.img}" alt=""></div><div class="bd"><b>${pad(i)}</b><h3>${t.title}</h3></div></a>`}).join('');
 renderProducts(document.getElementById('products'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv:not(.in)').forEach(el=>location.search.includes('static')?el.classList.add('in'):io.observe(el));
 </script>
+<script src="js/site.js"></script>
 </body>
 </html>
