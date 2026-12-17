@@ -153,7 +153,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
-  .nav{display:none}.burger{display:block}.hd-icons{margin-left:auto}
+  .nav{display:none}.burger{display:block;margin-left:18px}.hd-icons{margin-left:auto}
   .ft-cols{grid-template-columns:1fr 1fr 1fr}
   .ft-cols>div:first-child{grid-column:1/-1}
 }
