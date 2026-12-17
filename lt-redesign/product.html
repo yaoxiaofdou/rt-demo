@@ -27,6 +27,32 @@
     <div class="thumbs" id="thumbs"></div>
   </div>
 
+  <!-- key details at a glance -->
+  <div class="glance rv">
+    <div class="gh"><div><span class="eyebrow">Rim model: WR25-50</span><h3 class="h3">Key Details</h3></div><span class="small">UV-Flow construction for reduced drag and increased impact resistance</span></div>
+    <div class="gb">
+      <div class="svgw" id="profile"></div>
+      <div class="gk">
+        <div class="ki">
+          <div class="kl"><b>Rider weight limit</b><span>Flyweight / Standard</span></div>
+          <div class="wl">
+            <div><span class="num">110<small>kg</small></span><span>242 lbs · Flyweight</span></div>
+            <div><span class="num">130<small>kg</small></span><span>286 lbs · Standard</span></div>
+          </div>
+        </div>
+        <div class="ki">
+          <div class="kl"><b>Optimized for 30c–60c tire range</b><span>Designed for modern road setups with wider tires</span></div>
+          <div class="tire" id="tire"></div>
+        </div>
+        <div class="ki">
+          <div class="kl"><b>Impact test: 105J</b><span>UCI reference standard: 40J</span></div>
+          <div class="gauge2 go" id="impact"><div class="tk"></div><i class="ref" style="left:33.33%"><em>UCI 40J</em></i><i class="bar"></i><b>105J</b><span class="z">0</span><span class="l">120J</span></div>
+        </div>
+        <p class="kf">Built for aerodynamic efficiency at sustained speeds</p>
+      </div>
+    </div>
+  </div>
+
   <!-- buy panel -->
   <aside class="bp">
     <div class="bp-hd">
@@ -55,12 +81,12 @@
       <p class="ship"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.5"/></svg>Made to order, typically ships in 6-8 weeks. If any options are Full Custom, that may require a few days longer.</p>
       <p class="miss">Can't find your option? <a href="mailto:sales@lighttravelcycling.com">Email sales@lighttravelcycling.com</a></p>
     </div>
-    <ul class="assure">
+  </aside>
+  <ul class="assure">
       <li><b>5-Year Warranty</b><span>from date of purchase</span></li>
       <li><b>Crash Replacement Program</b><span>20–30% discount on replacement rims (original owner)</span></li>
       <li><b>Technical Support</b><span>support@lighttravelcycling.com</span></li>
     </ul>
-  </aside>
 </section>
 
 <!-- ============ SECTION NAV ============ -->
@@ -76,40 +102,6 @@
     <h2 class="h2 rv" style="margin:16px 0 32px">Aero Road Speed <em>for Sustained Efficiency</em></h2>
     <p class="stmt rv">A deeper road wheel built for holding speed with less effort on flats and rolling terrain.</p>
     <p class="ov-sub rv">This is the faster option in the road lineup when speed matters. It sacrifices some of the lightweight feel of climbing-focused wheels in exchange for improved aerodynamic efficiency at higher speeds.</p>
-    <div class="spec rv"><div class="tk"></div><div class="row">
-      <div><span class="num">25<small>mm</small></span><span>Internal width</span></div>
-      <div><span class="num">30.94<small>mm</small></span><span>External width</span></div>
-      <div><span class="num">50<small>mm</small></span><span>Depth</span></div>
-      <div><span class="num">105<small>J</small></span><span>Impact test (UCI reference standard: 40J)</span></div>
-    </div></div>
-
-    <!-- profile + key details -->
-    <div class="kx">
-      <div class="prof rv">
-        <div class="cap"><span class="eyebrow">Rim model: WR25-50</span><span class="small">UV-Flow construction for reduced drag and increased impact resistance</span></div>
-        <div class="svgw" id="profile"></div>
-      </div>
-      <div class="keys rv">
-        <h3 class="h3">Key Details</h3>
-        <div class="ki">
-          <div class="kl"><b>Rider weight limit</b><span>Flyweight / Standard</span></div>
-          <div class="wl">
-            <div><span class="num">110<small>kg</small></span><span>242 lbs · Flyweight</span></div>
-            <div><span class="num">130<small>kg</small></span><span>286 lbs · Standard</span></div>
-          </div>
-        </div>
-        <div class="ki">
-          <div class="kl"><b>Optimized for 30c–60c tire range</b><span>Designed for modern road setups with wider tires</span></div>
-          <div class="tire" id="tire"></div>
-        </div>
-        <div class="ki">
-          <div class="kl"><b>Impact test: 105J</b><span>UCI reference standard: 40J</span></div>
-          <div class="gauge2" id="impact"><div class="tk"></div><i class="ref" style="left:33.33%"><em>UCI 40J</em></i><i class="bar"></i><b>105J</b><span class="z">0</span><span class="l">120J</span></div>
-        </div>
-        <p class="kf">Built for aerodynamic efficiency at sustained speeds</p>
-      </div>
-    </div>
-
     <!-- why / how -->
     <div class="pts">
       <div class="pt rv"><span class="eyebrow">01</span><h3 class="h3">Why Riders Choose This</h3><ol>
@@ -320,7 +312,7 @@ addEventListener('scroll',()=>{let c=0;secs.forEach((s,i)=>{if(s.getBoundingClie
   const outer=`M${ix0},${oy} L${x0+2},${oy} Q${x0},${oy} ${x0},${oy+4} L${x0},${oy+16} C${x0-3},${oy+D*.55} ${x0+14},${oy+D} ${cx},${oy+D} C${x1-14},${oy+D} ${x1+3},${oy+D*.55} ${x1},${oy+16} L${x1},${oy+4} Q${x1},${oy} ${x1-2},${oy} L${ix1},${oy} L${ix1},${oy+12} C${ix1-14},${bed} ${cx+30},${bed} ${cx+10},${bed+5} L${cx-10},${bed+5} C${cx-30},${bed} ${ix0+14},${bed} ${ix0},${oy+12} Z`;
   const shell=`M${x0+9},${oy+24} C${x0+6},${oy+D*.55} ${x0+22},${oy+D-9} ${cx},${oy+D-9} C${x1-22},${oy+D-9} ${x1-6},${oy+D*.55} ${x1-9},${oy+24} C${x1-30},${bed+14} ${cx+20},${bed+18} ${cx},${bed+18} C${cx-20},${bed+18} ${x0+30},${bed+14} ${x0+9},${oy+24} Z`;
   const ticks=Array.from({length:51},(_,i)=>`<line x1="${sx}" x2="${sx+(i%10===0?16:i%5===0?11:6)}" y1="${oy+i*s}" y2="${oy+i*s}"/>`).join('');
-  document.getElementById('profile').innerHTML=`<svg viewBox="0 0 520 420" role="img" aria-label="WR25-50 rim profile: 30.94mm external width, 25mm internal width, 50mm depth">
+  document.getElementById('profile').innerHTML=`<svg viewBox="66 2 452 384" role="img" aria-label="WR25-50 rim profile: 30.94mm external width, 25mm internal width, 50mm depth">
   <path d="${outer}" class="rim"/><path d="${shell}" class="hol"/>
   <g class="dim">
    <line x1="${x0}" x2="${x1}" y1="${oy-28}" y2="${oy-28}"/><line x1="${x0}" x2="${x0}" y1="${oy-34}" y2="${oy-6}" class="th"/><line x1="${x1}" x2="${x1}" y1="${oy-34}" y2="${oy-6}" class="th"/>
