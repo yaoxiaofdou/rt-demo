@@ -347,3 +347,7 @@
   .mbar .btn{height:44px;font-size:13px;padding:0 18px}
   .past .fab{bottom:84px}
 }
+@media (max-width:400px){
+  .wr>div{grid-template-columns:1fr;row-gap:4px}
+  .wr .num,.wr .ico{grid-row:auto;margin-bottom:6px}
+}

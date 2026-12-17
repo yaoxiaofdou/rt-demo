@@ -28,7 +28,7 @@ window.LT_ROAD=[
 window.pcCard=function(p,tag){
   const [cur,amt]=p.price.split(' ');
   const w=(l,v)=>v?`<span><i>${l}</i><b>${v}</b></span>`:'';
-  return `<a class="pc" href="#">
+  return `<a class="pc" href="product.html">
   <div class="im">${p.badge?`<span class="pc-b ${p.badge==='NEW'?'new':''}">${p.badge}</span>`:''}${tag?`<span class="pc-t"><b>${tag[0]}</b>${tag[1]}</span>`:''}<img src="assets/${p.img}" alt="${p.name}"></div>
   <div class="bd"><h3>${p.name}</h3><div class="tk"></div>
    <div class="ft"><span class="pr"><small>${cur}</small>${amt}</span><span class="wt">${w('Flyweight',p.fly)}${w('Standard',p.std)}</span></div></div></a>`;

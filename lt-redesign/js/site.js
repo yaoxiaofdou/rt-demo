@@ -22,11 +22,11 @@
   <div class="announce"><span class="dot"></span><span>HAND-BUILT · 15-DAY BUILD · TESTED TO ISO 4210 · 5-YEAR WARRANTY</span><a class="hide-m" href="#">Brands &amp; shops: OEM / ODM</a><span class="x">✕</span></div>
   <header class="header"><div class="wrap">
     <a class="logo" href="#"><img src="assets/logo.png" alt="LIGHT TRAVEL"></a>
-    <nav class="nav">${nav.map(([t,d,k])=>`<a href="#" class="${k===active?'active':''}">${t}${d?I.chev:''}</a>`).join('')}</nav>
+    <nav class="nav">${nav.map(([t,d,k])=>`<a href="${({products:'products.html',explore:'testing.html'})[k]||'#'}" class="${k===active?'active':''}">${t}${d?I.chev:''}</a>`).join('')}</nav>
     <div class="hd-icons">${I.cart}${I.box}</div>
     <button class="burger" aria-label="Menu">${I.menu}</button>
   </div></header>`;
-  const col=(h,items)=>`<div><h4>${h}</h4><ul>${items.map(x=>`<li><a href="#">${x}</a></li>`).join('')}</ul></div>`;
+  const col=(h,items)=>`<div><h4>${h}</h4><ul>${items.map(x=>`<li><a href="${({Road:'products.html','Lab testing':'testing.html'})[x]||'#'}">${x}</a></li>`).join('')}</ul></div>`;
   const footer=`
   <footer class="footer"><div class="wrap">
     <div class="ft-top"><div class="ft-big">Where cycling<em>meets freedom.</em></div>

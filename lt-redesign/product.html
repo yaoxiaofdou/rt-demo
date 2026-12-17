@@ -12,11 +12,11 @@
 
 <!-- ============ BUY ============ -->
 <div class="wrap">
-  <nav class="crumbs pd-crumbs"><a href="#">PRODUCTS</a><span class="sep">/</span><a href="products.html">Road</a><span class="sep">/</span><span class="cur">WR25-50</span></nav>
+  <nav class="crumbs pd-crumbs"><a href="products.html">PRODUCTS</a><span class="sep">/</span><a href="products.html">Road</a><span class="sep">/</span><span class="cur">WR25-50</span></nav>
 </div>
 <section class="wrap pd-top" id="buy">
   <!-- gallery -->
-  <div class="gal" id="gal">
+  <div class="gal" id="gal" tabindex="0" aria-label="Gallery">
     <div class="stage">
       <div class="vp"><div class="track" id="track"></div></div>
       <span class="cnt" id="gcnt"></span>
@@ -73,7 +73,7 @@
 <section class="sec ov" id="overview">
   <div class="wrap">
     <span class="eyebrow rv">OVERVIEW</span>
-    <h2 class="h1 rv" style="margin:18px 0 32px">Aero Road Speed <em>for Sustained Efficiency</em></h2>
+    <h2 class="h2 rv" style="margin:16px 0 32px">Aero Road Speed <em>for Sustained Efficiency</em></h2>
     <p class="stmt rv">A deeper road wheel built for holding speed with less effort on flats and rolling terrain.</p>
     <p class="ov-sub rv">This is the faster option in the road lineup when speed matters. It sacrifices some of the lightweight feel of climbing-focused wheels in exchange for improved aerodynamic efficiency at higher speeds.</p>
     <div class="spec rv"><div class="tk"></div><div class="row">
@@ -237,8 +237,8 @@
       <div class="faces"><span>W</span><span>L</span><span>D</span><span>Y</span><small>Woodrow, Luna, Daisy, Yu Hong</small></div>
       <p>Feel free to leave a comment if you have any questions or suggestions on our products or other issues.</p>
       <form onsubmit="return false">
-        <div class="two"><input placeholder="Your name"><input placeholder="Your email" type="email"></div>
-        <textarea placeholder="Your message" rows="4"></textarea>
+        <div class="two"><input placeholder="Your name" aria-label="Your name"><input placeholder="Your email" aria-label="Your email" type="email"></div>
+        <textarea placeholder="Your message" aria-label="Your message" rows="4"></textarea>
         <button class="btn btn-primary">SUBMIT</button>
       </form>
     </div>
@@ -269,6 +269,7 @@ function go(i){gi=(i+IMGS.length)%IMGS.length;track.style.transform=`translateX(
   document.getElementById('gcnt').textContent=String(gi+1).padStart(2,'0')+' / '+String(IMGS.length).padStart(2,'0');
   document.querySelectorAll('#thumbs button,#gdots i').forEach((b,k)=>b.classList.toggle('on',k%IMGS.length===gi));}
 go(0);
+document.getElementById('gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(gi+1);if(e.key==='ArrowLeft')go(gi-1)});
 let sx=null;track.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 track.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(gi+(d<0?1:-1));sx=null});
 
