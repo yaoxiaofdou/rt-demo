@@ -10,9 +10,9 @@
 <body data-nav="explore">
 <div id="site-header"></div>
 
-<!-- HERO: full-bleed monochrome lab photo -->
-<section class="ph-hero">
-  <img class="bw" src="assets/t-lateral.webp" alt="">
+<!-- HERO: inset, brand-tinted lab photo -->
+<section class="hx">
+  <div class="ph"><img src="assets/t-lateral.webp" alt=""></div>
   <div class="wrap on-dark">
     <nav class="crumbs"><a href="#">EXPLORE</a><span class="sep">/</span><span class="cur">Testing</span></nav>
     <span class="eyebrow">Rim and Wheel Quality Testing</span>
@@ -21,38 +21,46 @@
   </div>
 </section>
 
-<!-- INTRO + KEY FIGURES -->
+<!-- INTRO STATEMENT + SPEC STRIP -->
 <section class="sec">
-  <div class="wrap intro">
-    <p class="rv">This page documents the tests we run in-house: impact resistance drops, vertical and lateral stiffness measurement, fatigue cycling, air-leak integrity, spoke-hole pull-out and more. Each protocol is built around international cycling safety standards, and samples from every production batch are re-tested, so the wheel you unbox performs like the one we validated.</p>
-    <div class="stats4 rv">
-      <div><span class="num">350<small>kgf</small></span><span>Spoke Hole Pull-Out Test</span></div>
-      <div><span class="num">200<small>J</small></span><span>Impact Resistance Test</span></div>
-      <div><span class="num">80<small>°C</small></span><span>Greenhouse Test</span></div>
-      <div><span class="num">120<small>psi</small></span><span>Inflation Pressure Test</span></div>
+  <div class="wrap">
+    <p class="stmt rv">This page documents the tests we run in-house: impact resistance drops, vertical and lateral stiffness measurement, fatigue cycling, air-leak integrity, spoke-hole pull-out and more. Each protocol is built around international cycling safety standards, and samples from every production batch are re-tested, so the wheel you unbox performs like the one we validated.</p>
+    <div class="spec rv">
+      <div class="tk"></div>
+      <div class="row">
+        <div><span class="num">350<small>kgf</small></span><span>Spoke Hole Pull-Out Test</span></div>
+        <div><span class="num">200<small>J</small></span><span>Impact Resistance Test</span></div>
+        <div><span class="num">80<small>°C</small></span><span>Greenhouse Test</span></div>
+        <div><span class="num">120<small>psi</small></span><span>Inflation Pressure Test</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- TESTS: checkerboard -->
-<section id="tests">
-  <div class="wrap" style="padding-bottom:56px">
-    <div class="sec-head rv" style="margin-bottom:0">
+<!-- LAB RECORDS -->
+<section class="sec" id="tests" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
       <div><span class="eyebrow">Tests for rims / wheels</span>
         <h2 class="h2" style="margin-top:14px;max-width:900px">Browse the test reports below to see exactly how we push carbon fibre <em>past its limits.</em></h2></div>
     </div>
+    <div class="recs" id="recs"></div>
   </div>
-  <div class="board" id="board"></div>
 </section>
 
-<!-- RIDER: real-world close -->
-<section class="rider">
-  <img src="assets/rider-tomas.jpg" alt="">
-  <div class="wrap on-dark">
-    <span class="eyebrow">Rider stories</span>
-    <blockquote>“Cycling is my life—I devote almost all my free time to it.”</blockquote>
-    <div class="who"><b>Tomas Svoboda</b>Czech Republic · 13+ years riding<br>Custom logos, and 300 g lighter than his old wheels</div>
-    <a class="btn btn-primary" href="#">Read story <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+<!-- RIDER (inset) -->
+<section style="padding-bottom:112px">
+  <div class="wrap">
+    <div class="rider rv">
+      <img src="assets/rider-tomas.jpg" alt="">
+      <div class="in on-dark">
+        <span class="eyebrow">Rider stories</span>
+        <h3>Custom logos, and 300 g lighter than his old wheels</h3>
+        <blockquote>“Cycling is my life—I devote almost all my free time to it.”</blockquote>
+        <div class="who"><b>Tomas Svoboda</b>Czech Republic · 13+ years riding</div>
+        <a class="btn btn-primary" href="#">Read story <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -92,11 +100,9 @@ const plus='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-wi
 document.getElementById('faq').innerHTML=LT_FAQ.map(([q,a],i)=>`<div class="acc-item ${i?'':'open'}"><button class="acc-q"><span class="n">0${i+1}</span>${q}<span class="pm">${plus}</span></button><div class="acc-a"><div><p>${a}</p><a class="link" href="#">Read more</a></div></div></div>`).join('');
 const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const pad=i=>String(i+1).padStart(2,'0'),N=LT_TESTS.length;
-document.getElementById('board').innerHTML=LT_TESTS.map((t,i)=>`<article class="tile ${i%2?'alt':''}">
-  <a class="im" href="testing-detail.html"><img class="bw bw-hover" src="assets/${t.img}" alt="${t.title}"></a>
-  <div class="tx"><span class="n">${pad(i)} / ${N}</span><h3>${t.title}</h3><p>${t.desc}</p>
-  ${t.k?`<div class="kpi"><span class="num">${t.k}<small>${t.u}</small></span><span>${t.cap}</span></div>`:''}
-  <a class="link" href="testing-detail.html"><span>Learn more</span></a></div></article>`).join('');
+/* rhythm: pairs, with wide feature records on tests that carry a key figure; wide cards alternate photo side */
+const WIDE=[4,9,10];let wi=0;
+document.getElementById('recs').innerHTML=LT_TESTS.map((t,i)=>recCard(t,i,WIDE.includes(i)?('wide'+(wi++%2?' flip':'')):'')).join('');
 renderProducts(document.getElementById('products'));
 </script>
 <script src="js/site.js"></script>

@@ -10,8 +10,8 @@
 <body data-nav="explore">
 <div id="site-header"></div>
 
-<section class="ph-hero sm">
-  <img class="bw" src="assets/t-greenhouse.webp" alt="">
+<section class="hx sm">
+  <div class="ph"><img src="assets/t-greenhouse.webp" alt=""></div>
   <div class="wrap on-dark">
     <nav class="crumbs"><a href="testing.html">PRODUCT TESTING</a><span class="sep">/</span><span class="cur">GREENHOUSE HEAT TEST FOR CARBON WHEELS</span></nav>
     <span class="eyebrow">04 / 11 · Greenhouse Test</span>
@@ -24,12 +24,16 @@
   <article class="d-main">
     <p class="d-lead rv">The rim is placed in a curing oven at <mark>80°C</mark> for <mark>4 hours</mark> with a tire inflated to <mark>65 psi</mark>. Measurements are taken at six evenly spaced points.</p>
 
-    <div class="res-t rv">
-      <div class="hd"><span></span><span>Pass criteria</span><span>Result vs. limit</span></div>
-      <div class="row"><span class="lbl">Outer width change</span><span class="lim num">≤5<small>%</small></span><span class="res num">1.2<small>%</small></span>
-        <div class="bar" style="--w:24%"><i></i><em></em></div></div>
-      <div class="row"><span class="lbl">Spoke tension loss</span><span class="lim num">≤15<small>%</small></span><span class="res num">6<small>%</small></span>
-        <div class="bar" style="--w:40%"><i></i><em></em></div></div>
+    <div class="record rv">
+      <div class="hd"><span>Pass criteria</span><span>Result vs. limit</span></div>
+      <div class="it">
+        <div class="top"><span class="lbl">Outer width change<small>≤5%</small></span><span class="res num">1.2<small>%</small></span></div>
+        <div class="gauge" style="--w:24%"><div class="tk"></div><i></i><b>1.2%</b><span class="z">0</span><span class="l">≤5%</span></div>
+      </div>
+      <div class="it">
+        <div class="top"><span class="lbl">Spoke tension loss<small>≤15%</small></span><span class="res num">6<small>%</small></span></div>
+        <div class="gauge" style="--w:40%"><div class="tk"></div><i></i><b>6%</b><span class="z">0</span><span class="l">≤15%</span></div>
+      </div>
     </div>
 
     <div class="margins rv">
@@ -55,13 +59,13 @@
   </aside>
 </div>
 
-<nav class="pn" id="pn"></nav>
+<div class="wrap" style="padding-bottom:24px"><nav class="pn" id="pn"></nav></div>
 
-<section class="sec">
+<section class="sec" style="padding-top:88px">
   <div class="wrap">
     <div class="sec-head rv"><div><span class="eyebrow">Keep exploring</span><h2 class="h2" style="margin-top:14px">More <em>Lab Tests</em></h2></div>
       <a class="link" href="testing.html">Back to Product Testing <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
-    <div class="more rv" id="more"></div>
+    <div class="recs c4 rv" id="more"></div>
   </div>
 </section>
 
@@ -82,12 +86,12 @@ const pad=i=>String(i+1).padStart(2,'0'),N=LT_TESTS.length;
 const ci=LT_TESTS.findIndex(t=>t.slug==='greenhouse-test');
 document.getElementById('toc').innerHTML=LT_TESTS.map((t,i)=>`<li><a href="${i===ci?'#':'testing-detail.html'}" class="${i===ci?'cur':''}"><b>${pad(i)}</b>${t.title}</a></li>`).join('');
 const pv=LT_TESTS[ci-1],nx=LT_TESTS[ci+1];
-document.getElementById('pn').innerHTML=`<a href="testing-detail.html"><img class="bw bw-hover" src="assets/${pv.img}" alt=""><div class="c"><small>← ${pad(ci-1)} / ${N}</small><strong>${pv.title}</strong></div></a>
- <a class="nx" href="testing-detail.html"><img class="bw bw-hover" src="assets/${nx.img}" alt=""><div class="c"><small>${pad(ci+1)} / ${N} →</small><strong>${nx.title}</strong></div></a>`;
-const more=['wheelset-lateral-stiffness-test','wheel-building-test','rim-cutting-inspection','spoke-hole-pull-out-test'];
-document.getElementById('more').innerHTML=more.map(s=>{const i=LT_TESTS.findIndex(x=>x.slug===s),t=LT_TESTS[i];return `<a class="m-card" href="testing-detail.html"><div class="im"><img class="bw bw-hover" src="assets/${t.img}" alt=""></div><b>${pad(i)} / ${N}</b><h3>${t.title}</h3></a>`}).join('');
+document.getElementById('pn').innerHTML=`<a href="testing-detail.html"><div class="ph"><img src="assets/${pv.img}" alt=""></div><div><small>← ${pad(ci-1)} / ${N}</small><strong>${pv.title}</strong></div></a>
+ <a class="nx" href="testing-detail.html"><div class="ph"><img src="assets/${nx.img}" alt=""></div><div><small>${pad(ci+1)} / ${N} →</small><strong>${nx.title}</strong></div></a>`;
+const more=['wheelset-lateral-stiffness-test','wheel-building-test','impact-resistance-test','spoke-hole-pull-out-test'];
+document.getElementById('more').innerHTML=more.map(sl=>{const i=LT_TESTS.findIndex(x=>x.slug===sl);return recCard(LT_TESTS[i],i,'')}).join('');
 renderProducts(document.getElementById('products'));
-const rt=document.querySelector('.res-t');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){rt.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(rt);
+const rt=document.querySelector('.record');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){rt.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(rt);
 if(location.search.includes('static'))rt.classList.add('in');
 </script>
 <script src="js/site.js"></script>

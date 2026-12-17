@@ -43,3 +43,12 @@ window.renderProducts=function(el){
    <div class="bd"><h3>${p.name}</h3><div class="meta"><span class="price">${p.price}</span>
    <span class="spec"><span>Flyweight <b>${p.fly}</b></span><span>Standard <b>${p.std}</b></span></span></div></div></a>`}).join('');
 };
+
+/* lab record card */
+window.recCard=function(t,i,cls){const n=String(i+1).padStart(2,'0'),N=LT_TESTS.length;
+  const go='<span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>';
+  const rd=t.k?`<div class="v"><span class="num">${t.k}<small>${t.u}</small></span><span class="cap">${t.cap}</span></div>`:`<div class="v"><span class="lm">Learn more</span></div>`;
+  const wide=(cls||'').includes('wide');
+  return `<a class="rec ${cls||''}" href="testing-detail.html"><div class="ph"><img src="assets/${t.img}" alt="${t.title}"></div>
+  <div class="bd"><span class="idx">${n} / ${N}</span><h3>${t.title}</h3><p>${t.desc}</p>${wide?'<div class="tk"></div>':''}<div class="rd">${rd}${go}</div></div></a>`;
+};
