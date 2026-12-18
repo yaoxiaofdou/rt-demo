@@ -25,7 +25,7 @@
     <nav class="nav">${nav.map(([t,d,k])=>`<a href="${({products:'products.html',explore:'testing.html',service:'service.html',oem:'oem.html',contact:'contact.html'})[k]||'#'}" class="${k===active?'active':''}">${t}${d?I.chev:''}</a>`).join('')}</nav>
     <div class="hd-icons">${I.cart}${I.box}</div>
     <button class="burger" aria-label="Menu">${I.menu}</button>
-  </div>${document.body.classList.contains('sig')?'<div class="sruler" aria-hidden="true"><i></i></div>':''}</header>`;
+  </div></header>`;
   const col=(h,items)=>`<div><h4>${h}</h4><ul>${items.map(x=>`<li><a href="${({Road:'products.html','OEM and ODM':'oem.html',Contact:'contact.html','Production line':'production-line.html','Lab testing':'testing.html','5-year warranty':'service-detail.html?q=what-is-your-warranty','Crash replacement':'service-detail.html?q=how-to-use-our-crash-replacement-policy','Technical support':'service-detail.html?q=how-to-get-technical-support',Payment:'service.html#payment',Shipping:'service.html#shipping','Become a dealer':'service-detail.html?q=how-to-be-a-dealer','Choosing a rim':'service-detail.html?q=how-to-choose-the-rim','Choosing a hub':'service-detail.html?q=how-to-choose-the-hub','Choosing spokes':'service-detail.html?q=how-to-choose-spokes'})[x]||'#'}">${x}</a></li>`).join('')}</ul></div>`;
   const footer=`
   <footer class="footer"><div class="wrap">
@@ -58,8 +58,5 @@
   // reveal on scroll
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-  // signature: measuring-tape scroll progress under the header
-  const sr=document.querySelector('.sruler i');
-  if(sr){const u=()=>{const h=document.documentElement.scrollHeight-innerHeight;sr.style.width=(h>0?scrollY/h*100:0)+'%'};addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();}
   if(location.search.includes('static')) document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
 })();
