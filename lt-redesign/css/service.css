@@ -1,0 +1,131 @@
+/* SERVICE hub + question detail — same calm language as PDP v3:
+   hairline rows, no nested boxes, one accent per block, generous spacing */
+
+/* ---------- hub hero ---------- */
+.hx.sv-hx{min-height:400px}
+.hx.sv-hx>.ph img{object-position:50% 45%}
+.hx.sv-hx h1{margin:0}
+
+/* ---------- promises (spec strip, 3 up) ---------- */
+.sv-spec{margin-top:0}
+.sv-spec .row{grid-template-columns:repeat(3,1fr)}
+.sv-spec .row>a{display:block;padding:26px 24px 0 0}
+.sv-spec .row>a span:not(.num){display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;font-weight:600;color:var(--ink);transition:gap .2s var(--ease),color .2s}
+.sv-spec .row>a span svg{width:13px;height:13px;color:var(--blue)}
+.sv-spec .row>a:hover span:not(.num){gap:12px;color:var(--blue)}
+
+/* ---------- two-column body ---------- */
+.sv{display:grid;grid-template-columns:260px minmax(0,1fr);gap:112px;align-items:start}
+.sv-nav{position:sticky;top:112px}
+.sv-nav a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0 9px 16px;font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--muted);border-left:1.5px solid var(--line);transition:color .2s,border-color .2s}
+.sv-nav a i{font-style:normal;font-weight:500;font-size:13px;letter-spacing:0;font-variant-numeric:tabular-nums;opacity:.7}
+.sv-nav a:hover{color:var(--ink)}
+.sv-nav a.on{color:var(--ink);border-color:var(--blue)}
+
+.sv-cat{scroll-margin-top:112px}
+.sv-cat+.sv-cat{margin-top:104px}
+.sv-cat h2{font-size:clamp(28px,2.6vw,38px);font-weight:750;letter-spacing:-.02em;line-height:1.1}
+.sv-cat>p{margin-top:16px;max-width:640px;font-size:17px;line-height:1.65;color:var(--muted)}
+.qs{margin-top:36px;border-top:1px solid var(--line)}
+.qs a{display:flex;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);font-size:19px;font-weight:550;line-height:1.35;letter-spacing:-.005em;transition:color .2s}
+.qs a svg{flex:none;margin-left:auto;width:16px;height:16px;color:var(--muted);transition:transform .25s var(--ease),color .2s}
+.qs a:hover{color:var(--blue)}
+.qs a:hover svg{transform:translateX(4px);color:var(--blue)}
+.qs a.cur{color:var(--blue)}
+
+/* ---------- detail head ---------- */
+.sd-head{padding-top:48px;padding-bottom:64px}
+.sd-head .eyebrow{display:block;margin-top:56px}
+.sd-head h1{margin-top:16px;font-size:clamp(34px,4vw,58px);line-height:1.06;font-weight:750;letter-spacing:-.025em;max-width:1040px}
+.sd-rule{border-top:1px solid var(--line)}
+
+/* ---------- detail body ---------- */
+.sd{display:grid;grid-template-columns:260px minmax(0,1fr);gap:112px;align-items:start;padding-top:72px;padding-bottom:112px}
+.sd-rail{position:sticky;top:112px;max-height:calc(100vh - 140px);overflow:auto;scrollbar-width:none}
+.sd-rail::-webkit-scrollbar{display:none}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted);transition:color .2s,gap .2s var(--ease)}
+.back svg{width:14px;height:14px}
+.back:hover{color:var(--ink);gap:12px}
+.sd-rail .back{margin-bottom:28px}
+.sd-rail .lbl{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--muted);margin-bottom:12px}
+.sd-rail nav a{display:block;padding:8px 0 8px 16px;font-size:14px;line-height:1.4;color:var(--muted);border-left:1.5px solid var(--line);transition:color .2s,border-color .2s}
+.sd-rail nav a:hover{color:var(--ink)}
+.sd-rail nav a.on{color:var(--ink);font-weight:600;border-color:var(--blue)}
+
+/* answer typography */
+.ans{max-width:760px;font-size:17px;line-height:1.75;color:#2b2d31}
+.ans>*+*{margin-top:18px}
+.ans h2{font-size:26px;line-height:1.25;font-weight:700;letter-spacing:-.015em;color:var(--ink);margin-top:56px;scroll-margin-top:112px}
+.ans>h2:first-child,.ans>.kick:first-child{margin-top:0}
+.ans .kick{display:block;margin-top:72px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.ans .kick+h2{margin-top:10px}
+.ans b{font-weight:650;color:var(--ink)}
+.ans a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ans a:hover{text-decoration-thickness:2px}
+.ans ul{list-style:none}
+.ans ul li{position:relative;padding-left:26px}
+.ans ul li+li{margin-top:14px}
+.ans ul li::before{content:"";position:absolute;left:0;top:.86em;width:12px;height:1.5px;background:var(--blue)}
+.ans ul ul{margin-top:12px}
+.ans ul ul li{font-size:16px;color:var(--muted)}
+.ans ul ul li::before{width:6px;background:var(--muted)}
+.ans .tbl{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px;font-variant-numeric:tabular-nums}
+.ans .tbl th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 16px 12px 0;border-bottom:1px solid var(--ink)}
+.ans .tbl th{vertical-align:bottom;white-space:nowrap}
+.ans .tbl th span{display:block;margin-top:4px;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none}
+.ans .tbl td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+.ans .tbl td:first-child{font-weight:650;color:var(--ink)}
+.ans.short{max-width:900px;font-size:clamp(20px,1.8vw,24px);line-height:1.55;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+.ans.short>*+*{margin-top:24px}
+
+.sd-end{max-width:760px;margin-top:72px}
+.sd-more{margin-top:72px}
+.sd-more .lbl{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--muted)}
+.sd-more .qs{margin-top:18px}
+.sd-more .qs a{font-size:17px;padding:18px 0}
+.sd.rail-q .sd-more{display:none}
+
+/* other categories band */
+.sv-band{background:var(--bg-soft);margin:0 12px;border-radius:var(--r-lg);padding:88px 0}
+.sv-band .eyebrow{display:block;margin-bottom:28px}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:32px;border-top:1px solid rgba(22,24,27,.14)}
+.cats a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid rgba(22,24,27,.14);font-size:13px;font-weight:650;letter-spacing:.08em;transition:color .2s}
+.cats a svg{flex:none;width:13px;height:13px;color:var(--muted);transition:transform .25s var(--ease),color .2s}
+.cats a:hover,.cats a.on{color:var(--blue)}
+.cats a:hover svg{transform:translateX(3px);color:var(--blue)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .sv,.sd{grid-template-columns:1fr;gap:0}
+  .sv-nav{position:sticky;top:60px;z-index:30;margin:0 calc(var(--gutter)*-1) 56px;padding:0 var(--gutter);display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .sv-nav::-webkit-scrollbar{display:none}
+  .sv-nav a{flex:none;border-left:0;border-bottom:2px solid transparent;padding:16px 0 14px;font-size:12px;margin-bottom:-1px}
+  .sv-nav a i{display:none}
+  .sv-nav a.on{border-color:var(--blue)}
+  .sv-cat{scroll-margin-top:128px}
+  .sd-rail{display:none}
+  .sd.rail-q .sd-more{display:block}
+  .sd{padding-top:48px;padding-bottom:88px}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:761px) and (max-width:1100px){.sv-nav{top:72px}}
+@media (max-width:760px){
+  .hx.sv-hx{min-height:300px}
+  .sv-spec .row{grid-template-columns:1fr;row-gap:0}
+  .sv-spec .row>a{display:flex;align-items:baseline;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+  .sv-spec .row>a span:not(.num){margin-top:0}
+  .sv-spec .num{font-size:40px}
+  .sv-cat+.sv-cat{margin-top:72px}
+  .sv-cat>p{font-size:16px}
+  .qs{margin-top:24px}
+  .qs a{font-size:17px;padding:18px 0;gap:16px}
+  .sd-head{padding-top:32px;padding-bottom:40px}
+  .sd-head .eyebrow{margin-top:36px}
+  .ans{font-size:16px}
+  .ans .tbl{font-size:14px}.ans .tbl th{font-size:11px;letter-spacing:.06em;white-space:normal}.ans .tbl th span{font-size:11px}
+  .ans h2{font-size:22px;margin-top:44px}
+  .ans .kick{margin-top:56px}
+  .sd-end,.sd-more{margin-top:56px}
+  .sv-band{margin:0 8px;border-radius:18px;padding:56px 0}
+  .cats{grid-template-columns:1fr}
+}
