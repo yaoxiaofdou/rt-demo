@@ -1,5 +1,6 @@
 /* Light Travel — inner-page design system, derived from the live homepage */
 @font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-display:swap;src:url(../assets/fonts/archivo-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/fonts/jetbrains-mono.woff2) format("woff2")}
 @font-face{font-family:Archivo;font-style:italic;font-weight:400 800;font-display:swap;src:url(../assets/fonts/archivo-italic.woff2) format("woff2")}
 
 :root{
@@ -227,3 +228,18 @@ a:hover .ph img{transform:scale(1.035)}
   .spec .row{grid-template-columns:1fr 1fr;row-gap:8px}
   .spec .tk{background-size:40px 12px,8px 6px}
 }
+
+/* ---------- signature layer (measurement language) — opt-in with body.sig while in review ---------- */
+:root{--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.sig .header{border-bottom:0}
+.sruler{position:relative;height:8px;border-bottom:1px solid var(--line);background-image:linear-gradient(90deg,rgba(22,24,27,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(22,24,27,.1) 1px,transparent 1px);background-size:96px 8px,12px 4px;background-repeat:repeat-x;background-position:0 0,0 4px}
+.sruler i{position:absolute;left:0;top:0;bottom:-1px;width:0;border-bottom:1px solid var(--blue);background-image:linear-gradient(90deg,var(--blue) 1px,transparent 1px),linear-gradient(90deg,rgba(47,109,181,.6) 1px,transparent 1px);background-size:96px 8px,12px 4px;background-repeat:repeat-x;background-position:0 0,0 4px}
+.lbl{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.on-dark .lbl{color:var(--blue-on-dark)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+/* dimension line: |←—— text ——→| */
+.dim{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.04em;color:var(--blue);white-space:nowrap}
+.dim::before,.dim::after{content:"";flex:1;min-width:18px;height:9px;border:solid currentColor;border-width:0 0 0 1px;background:linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat;opacity:.7}
+.dim::after{border-width:0 1px 0 0}
+.ph.true img{filter:none}.ph.true::after{display:none}
+@media (max-width:760px){.sruler{height:6px;background-size:48px 6px,8px 3px}.sruler i{background-size:48px 6px,8px 3px}}
