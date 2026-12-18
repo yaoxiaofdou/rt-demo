@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopping Cart | Light Travel</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/cart.css">
+</head>
+<body data-page="cart">
+<div id="site-header"></div>
+
+<header class="wrap ct-head">
+  <nav class="crumbs"><a href="products.html">PRODUCTS</a><span class="sep">/</span><span class="cur">SHOPPING CART</span></nav>
+  <div class="ct-ht">
+    <h1>Shopping <em>Cart</em></h1>
+    <p>Review your items before checkout</p>
+  </div>
+</header>
+
+<div class="wrap cart-w" id="ct">
+  <main class="ct-main">
+    <label class="sall"><input type="checkbox" id="sall"><i></i><span id="sallt"></span></label>
+    <div id="items"></div>
+  </main>
+  <aside class="sum">
+    <div class="sum-in">
+      <h2>ORDER SUMMARY</h2>
+      <dl>
+        <div><dt>Selected Items</dt><dd id="sn"></dd></div>
+        <div class="tot"><dt>Subtotal</dt><dd id="st"></dd></div>
+      </dl>
+      <p class="note">When you confirm the payment, you can choose other currencies</p>
+      <p class="warn" id="warn" hidden>Please select at least one item to checkout</p>
+      <button class="btn btn-primary full" id="pay"></button>
+      <div class="pays"><span>PayPal</span><span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span></div>
+    </div>
+    <ul class="assure">
+      <li><a href="service-detail.html?q=what-is-your-warranty">5-Year Warranty</a></li>
+      <li><a href="service-detail.html?q=how-to-use-our-crash-replacement-policy">Crash Replacement Program</a></li>
+      <li><a href="service-detail.html?q=how-to-get-technical-support">Technical Support</a></li>
+    </ul>
+    <a class="link cs" href="products.html">CONTINUE SHOPPING</a>
+  </aside>
+</div>
+
+<section class="wrap ct-empty" id="empty" hidden>
+  <div class="em">
+    <div class="em-im"><img src="assets/products/wr25-50.webp" alt=""></div>
+    <h2>Your cart is <em>empty</em></h2>
+    <p>Add some items to your cart before checkout</p>
+    <a class="btn btn-primary" href="products.html">CONTINUE SHOPPING</a>
+  </div>
+  <div class="em-rp">
+    <div class="em-rh"><h2 class="h2">Related <em>Products</em></h2></div>
+    <div class="p-grid c4" id="rp"></div>
+  </div>
+</section>
+
+<section class="guides">
+  <div class="wrap gd">
+    <div class="gd-h"><span class="eyebrow">Shopping Assistant</span><h2 class="h2">Buying <em>Guides</em></h2>
+      <p>Custom specifications available. Email us: <a href="mailto:sales@lighttravelcycling.com">sales@lighttravelcycling.com</a> if your required option is not listed.</p></div>
+    <ol class="gd-l" id="gl"></ol>
+  </div>
+</section>
+
+<div class="mdl" id="mdl" hidden>
+  <div class="mdl-in" role="dialog" aria-modal="true" aria-labelledby="mdlt">
+    <h3 id="mdlt">Remove Item?</h3>
+    <p>Are you sure you want to remove this item from your shopping cart?</p>
+    <div class="mdl-a"><button class="btn btn-ghost" data-x>Cancel</button><button class="btn btn-ink" id="rmok">Remove</button></div>
+  </div>
+</div>
+<div class="toast" id="toast">Item removed successfully</div>
+
+<div id="site-footer"></div>
+<script src="js/catalog.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

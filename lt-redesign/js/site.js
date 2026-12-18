@@ -23,7 +23,7 @@
   <header class="header"><div class="wrap">
     <a class="logo" href="#"><img src="assets/logo.png" alt="LIGHT TRAVEL"></a>
     <nav class="nav">${nav.map(([t,d,k])=>`<a href="${({products:'products.html',explore:'testing.html',service:'service.html',oem:'oem.html',contact:'contact.html',about:'about.html'})[k]||'#'}" class="${k===active?'active':''}">${t}${d?I.chev:''}</a>`).join('')}</nav>
-    <div class="hd-icons">${I.cart}${I.box}</div>
+    <div class="hd-icons"><a href="cart.html" aria-label="Shopping cart">${I.cart}</a>${I.box}</div>
     <button class="burger" aria-label="Menu">${I.menu}</button>
   </div></header>`;
   const col=(h,items)=>`<div><h4>${h}</h4><ul>${items.map(x=>`<li><a href="${({Road:'products.html','OEM and ODM':'oem.html',Contact:'contact.html','Production line':'production-line.html','Our culture':'culture.html','Rider stories':'gallery.html','Valve length chart':'article.html?a=presta-valve-length-chart-by-rim-depth-light-travel-cycling','Spoke length guide':'article.html?a=wheel-building-spoke-length-calculation-tools-tips','Lab testing':'testing.html','5-year warranty':'service-detail.html?q=what-is-your-warranty','Crash replacement':'service-detail.html?q=how-to-use-our-crash-replacement-policy','Technical support':'service-detail.html?q=how-to-get-technical-support',Payment:'service.html#payment',Shipping:'service.html#shipping','Become a dealer':'service-detail.html?q=how-to-be-a-dealer','Choosing a rim':'service-detail.html?q=how-to-choose-the-rim','Choosing a hub':'service-detail.html?q=how-to-choose-the-hub','Choosing spokes':'service-detail.html?q=how-to-choose-spokes'})[x]||'#'}">${x}</a></li>`).join('')}</ul></div>`;
@@ -46,7 +46,7 @@
       ${col('ABOUT',['Our culture','Production line','Lab testing','Rider stories','OEM and ODM','Contact'])}
     </div>
     <div class="ft-bottom"><a class="logo" href="#"><img src="assets/logo.png" alt="LIGHT TRAVEL"></a><span>© 2026 Light Travel. All rights reserved.</span>
-      <nav><a href="#">Privacy</a><a href="#">Cookies</a><a href="#">Security</a><a href="#">Terms</a></nav>
+      <nav><a href="legal.html?d=privacy">Privacy</a><a href="legal.html?d=cookies">Cookies</a><a href="legal.html?d=security">Security</a><a href="legal.html?d=terms">Terms</a></nav>
       <div class="pay"><span>PayPal</span><span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span></div></div>
   </div></footer>
   <a class="fab" href="#" aria-label="Contact us">${I.chat}</a>`;
