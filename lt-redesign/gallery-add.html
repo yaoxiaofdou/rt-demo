@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Share Your Ride – Gallery | Light Travel Cycling</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/oem.css">
+<link rel="stylesheet" href="css/gallery.css">
+</head>
+<body data-nav="explore" data-page="add">
+<div id="site-header"></div>
+
+<div class="wrap add">
+  <aside class="add-l">
+    <nav class="crumbs"><a href="gallery.html">Gallery</a><span class="sep">/</span><span class="cur">Share Your Ride</span></nav>
+    <span class="eyebrow">Gallery</span>
+    <h1 class="h-display">Share Your <em>Ride</em></h1>
+    <p class="add-p">Share your riding experiences with us. Your story deserves to be shined in the Light Travel stage. And you might just receive a special reward or an exclusive present.</p>
+    <div class="add-st" aria-hidden="true">
+      <img src="assets/gallery/m-15.webp" alt=""><img src="assets/gallery/s-diego-2.webp" alt=""><img src="assets/gallery/m-07.webp" alt="">
+    </div>
+  </aside>
+
+  <form class="qf qf2" onsubmit="return false">
+    <fieldset>
+      <div class="lg"><span>01</span>About you</div>
+      <div class="two">
+        <label><span>Name</span><input type="text" placeholder="Your Name"></label>
+        <label><span>E-mail</span><input type="email" placeholder="Your Email"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <div class="lg"><span>02</span>About cycling experience</div>
+      <div class="two">
+        <label><span>Date</span><input type="text" placeholder="Select date" onfocus="this.type='date'"></label>
+        <label><span>Cycling events</span><input type="text" placeholder="Your cycling events"></label>
+      </div>
+      <label><span>Riding Age</span><select><option value="" selected disabled>Select riding age</option><option>NEW PADALER(1-3 YEARS)</option><option>EXPERIENCED RIDER(4-7 YEARS)</option><option>VETERAN CYCLIST(8-12 YEARS)</option><option>LIFETIME IN MOTION(13+ YEARS)</option></select></label>
+    </fieldset>
+    <fieldset>
+      <div class="lg"><span>03</span>Upload your best cycling photos</div>
+      <div class="up2">
+        <label class="dz"><input type="file" accept="image/*" multiple hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></svg>
+          <b>Click or drag the file here to upload it.</b>
+        </label>
+        <div class="mob"><svg class="qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/></svg><b>Mobile upload</b></div>
+      </div>
+      <p class="tip">Tips: Scroll down and scan the QR code to upload photos on mobile devices; The photo size should be under 25MB.</p>
+    </fieldset>
+    <fieldset class="qs">
+      <div class="lg"><span>04</span>The Story</div>
+      <label><span>1. Where Has the Ride Taken You?</span><textarea rows="4" maxlength="5000" placeholder="Share your story here"></textarea><i class="cc">0/5000</i></label>
+      <label><span>2. More Than a Ride: How Has Cycling Shaped Your Life?</span><textarea rows="4" maxlength="5000" placeholder="Share your story here"></textarea><i class="cc">0/5000</i></label>
+      <label><span>3. Your Ride, Your Story: How Have LT Wheels Elevated Your Journey?</span><textarea rows="4" maxlength="5000" placeholder="Share your story here"></textarea><i class="cc">0/5000</i></label>
+    </fieldset>
+    <button class="btn btn-primary" type="submit">Submit</button>
+  </form>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/gallery-data.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
