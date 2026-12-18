@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Videos – Product Tests &amp; Rider Footage | Light Travel</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/oem.css">
+<link rel="stylesheet" href="css/news.css">
+<link rel="stylesheet" href="css/videos.css">
+</head>
+<body data-nav="explore" data-page="videos">
+<div id="site-header"></div>
+
+<section class="hx vd-hx">
+  <div class="ph"><img src="assets/videos/xc30-vertical-stiffness-test.webp" alt="Light Travel Cycling XC-30 50kgf Vertical Stiffness Test"></div>
+  <div class="wrap on-dark">
+    <span class="eyebrow">Videos</span>
+    <h1 class="h-display">Product Tests &amp; Rider <em>Footage</em></h1>
+  </div>
+</section>
+
+<div class="ntabs-w"><nav class="wrap ntabs" id="vtabs" aria-label="Video categories">
+  <a href="#" data-f="all" class="on">All<sup>02</sup></a>
+  <a href="#" data-f="test">Product tests<sup>01</sup></a>
+  <a href="#" data-f="cust">Customer footage<sup>01</sup></a>
+</nav></div>
+
+<main class="wrap vd-main">
+
+  <article class="vr rv" data-k="test">
+    <div class="vp">
+      <video preload="none" playsinline poster="assets/videos/xc30-poster-v.webp" src="assets/videos/xc30-vertical-stiffness-test.mp4"></video>
+      <button class="play" aria-label="Play video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      <span class="dur">0:18</span>
+    </div>
+    <div class="vt">
+      <span class="n">01</span>
+      <span class="eyebrow">Product tests</span>
+      <h2>Light Travel Cycling XC-30 50kgf Vertical <em>Stiffness</em> Test</h2>
+      <p>We pushed the XC-30 Carbon Rim to its limit with an extreme 50kgf vertical stiffness test. Every kilogram of force, every millimeter of deflection — the whole process captured on video. It's not just about stiffness; it's about trust on every trail, every descent. Watch how resilience is born. See the rim that refuses to back down.</p>
+      <div class="vx">
+        <img src="assets/videos/xc30-vertical-stiffness-test.webp" alt="">
+        <a class="link" href="testing.html">Lab testing <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="vr flip rv" data-k="cust">
+    <div class="vp">
+      <video preload="none" playsinline poster="assets/videos/peter-toth-unboxes-r25-60.webp" src="assets/videos/peter-toth-unboxes-r25-60.mp4"></video>
+      <button class="play" aria-label="Play video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      <span class="dur">0:18</span>
+    </div>
+    <div class="vt">
+      <span class="n">02</span>
+      <span class="eyebrow">Customer footage</span>
+      <h2>Péter Tóth Unboxes R25-60 | Customer Unboxing &amp; First <em>Impressions</em></h2>
+      <p>In this video, our customer Péter Tóth shares his unboxing experience with the R25-60. Watch as he opens the package, takes a first look at the product, and shares his initial impressions.</p>
+      <div class="vx" id="vprod"></div>
+    </div>
+  </article>
+
+</main>
+
+<section class="osec vd-next">
+  <div class="wrap">
+    <div class="nexts rv">
+      <a href="testing.html"><div class="ph"><img src="assets/contact/contact-lab-tension.webp" alt="Light Travel carbon wheel lab testing"></div><h3>Lab testing <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h3><p>Impact, fatigue, brake heat and environmental tests on Light Travel carbon wheels — see our 10x-beyond-industry testing process.</p></a>
+      <a href="gallery.html"><div class="ph"><img src="assets/gallery/m-16.webp" alt="Rider stories"></div><h3>Rider Stories &amp; Carbon Wheel Builds <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h3><p>Tell Us Your Riding Story</p></a>
+      <a href="news.html"><div class="ph"><img src="assets/oem/rim-profile-cross-sections-array.webp" alt="Cycling news"></div><h3>Cycling News &amp; Product Updates <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h3><p>How We Test Our Lightweight Carbon Wheels</p></a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/catalog.js"></script>
+<script>
+(function(){
+  const p=LT_ROAD.find(x=>x.id==='r25-60');
+  document.getElementById('vprod').innerHTML=`<img src="assets/${p.img}" alt="${p.name}"><a class="link" href="product.html">${p.name} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>`;
+  document.querySelectorAll('.vp').forEach(v=>{const vid=v.querySelector('video');
+    v.querySelector('.play').addEventListener('click',()=>{document.querySelectorAll('.vp video').forEach(o=>{if(o!==vid)o.pause()});vid.controls=true;vid.play();v.classList.add('on');});
+    vid.addEventListener('pause',()=>{if(vid.ended)v.classList.remove('on')});});
+  const tabs=[...document.querySelectorAll('#vtabs a')];
+  tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();tabs.forEach(t=>t.classList.toggle('on',t===a));
+    const rs=[...document.querySelectorAll('.vr')];rs.forEach(r=>{r.hidden=a.dataset.f!=='all'&&r.dataset.k!==a.dataset.f;r.classList.remove('first')});(rs.find(r=>!r.hidden)||{}).classList?.add('first');rs.forEach(r=>r.classList.add('in'));}));
+})();
+</script>
+<script src="js/site.js"></script>
+</body>
+</html>

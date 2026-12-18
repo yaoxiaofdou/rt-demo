@@ -7,7 +7,7 @@ const AL='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-widt
 const CATS=[['all','All'],['guides-tips','Guides & Tips'],['tools-calculators','Tools & Calculators'],['ltc-videos','LTC Videos'],['brand-stories','Brand Stories']];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const url=a=>`article.html?a=${a.s}`;
-const catURL=c=>c==='all'?'news.html':c==='ltc-videos'?'#':`news.html?c=${c}`;
+const catURL=c=>c==='all'?'news.html':c==='ltc-videos'?'videos.html':`news.html?c=${c}`;
 const two=n=>String(n).padStart(2,'0');
 
 if(page==='news'){
