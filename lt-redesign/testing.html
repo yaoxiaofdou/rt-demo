@@ -14,7 +14,7 @@
 <section class="hx">
   <div class="ph"><img src="assets/t-lateral.webp" alt=""></div>
   <div class="wrap on-dark">
-    <nav class="crumbs"><a href="#">EXPLORE</a><span class="sep">/</span><span class="cur">Testing</span></nav>
+    <nav class="crumbs"><a href="testing.html">EXPLORE</a><span class="sep">/</span><span class="cur">Testing</span></nav>
     <span class="eyebrow">Rim and Wheel Quality Testing</span>
     <h1 class="h-display">Carbon wheel testing <em>beyond industry standards</em></h1>
     <p class="lead-1">Every Light Travel carbon rim and wheelset must earn its place on the trail — on our own lab bench first.</p>
@@ -58,7 +58,7 @@
         <h3>Custom logos, and 300 g lighter than his old wheels</h3>
         <blockquote>“Cycling is my life—I devote almost all my free time to it.”</blockquote>
         <div class="who"><b>Tomas Svoboda</b>Czech Republic · 13+ years riding</div>
-        <a class="btn btn-primary" href="#">Read story <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn btn-primary" href="story.html?s=tomas">Read story <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
   </div>
@@ -80,7 +80,7 @@
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">Tested on our wheels</span><h2 class="h2" style="margin-top:14px">Carbon Wheels Built to <em>This Standard</em></h2></div>
-      <a class="btn btn-ghost" href="#">Explore all carbon wheels <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn btn-ghost" href="products.html">Explore all carbon wheels <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
     <div class="p-grid rv" id="products"></div>
   </div>
@@ -98,7 +98,7 @@ window.LT_FAQ=[
  ['How do stiffness test results translate to ride feel?','Vertical stiffness governs how much the wheel deflects under rider weight and bumps, while lateral stiffness determines how precisely it tracks through corners and sprints. We measure both on a fixture and tune the layup so wheels stay laterally stiff for accurate handling without becoming vertically harsh — the difference between a wheel that feels "fast" and one that simply feels "stiff".']
 ];
 const plus='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg>';
-document.getElementById('faq').innerHTML=LT_FAQ.map(([q,a],i)=>`<div class="acc-item ${i?'':'open'}"><button class="acc-q"><span class="n">0${i+1}</span>${q}<span class="pm">${plus}</span></button><div class="acc-a"><div><p>${a}</p><a class="link" href="#">Read more</a></div></div></div>`).join('');
+document.getElementById('faq').innerHTML=LT_FAQ.map(([q,a],i)=>`<div class="acc-item ${i?'':'open'}"><button class="acc-q"><span class="n">0${i+1}</span>${q}<span class="pm">${plus}</span></button><div class="acc-a"><div><p>${a}</p><a class="link" href="service.html#testing-faq">Read more</a></div></div></div>`).join('');
 const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const pad=i=>String(i+1).padStart(2,'0'),N=LT_TESTS.length;
 /* rhythm: pairs, with wide feature records on tests that carry a key figure; wide cards alternate photo side */

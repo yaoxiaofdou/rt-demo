@@ -303,8 +303,8 @@ document.getElementById('tire').innerHTML=`<div class="tr"><i style="left:0;righ
 document.getElementById('rel').innerHTML=['wr25-38','wr25-60','war25-50','r25-50'].map(id=>pcCard(LT_ROAD.find(p=>p.id===id))).join('');
 
 /* ---------- buying guides (live) ---------- */
-document.getElementById('guides').innerHTML=['How to choose rim tape?','How to choose a valve?','How to choose spokes?','How to choose the hub?','How to choose the rim?','How to get a discount?']
- .map((t,i)=>`<li><a href="#"><b>${String(i+1).padStart(2,'0')}</b><span>${t}</span><i>${IC.r}</i></a></li>`).join('');
+document.getElementById('guides').innerHTML=[['How to choose rim tape?','how-to-choose-rim-tape'],['How to choose a valve?','how-to-choose-valve'],['How to choose spokes?','how-to-choose-spokes'],['How to choose the hub?','how-to-choose-the-hub'],['How to choose the rim?','how-to-choose-the-rim'],['How to get a discount?','how-to-get-discount']]
+ .map(([t,q],i)=>`<li><a href="service-detail.html?q=${q}"><b>${String(i+1).padStart(2,'0')}</b><span>${t}</span><i>${IC.r}</i></a></li>`).join('');
 </script>
 <script src="js/site.js"></script>
 </body>

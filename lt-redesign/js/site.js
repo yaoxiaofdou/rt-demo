@@ -21,16 +21,16 @@
   const header=`
   <div class="announce"><span class="dot"></span><span>HAND-BUILT · 15-DAY BUILD · TESTED TO ISO 4210 · 5-YEAR WARRANTY</span><a class="hide-m" href="oem.html">Brands &amp; shops: OEM / ODM</a><span class="x">✕</span></div>
   <header class="header"><div class="wrap">
-    <a class="logo" href="#"><img src="assets/logo.png" alt="LIGHT TRAVEL"></a>
+    <a class="logo" href="index.html"><img src="assets/logo.png" alt="LIGHT TRAVEL"></a>
     <nav class="nav">${nav.map(([t,d,k])=>`<a href="${({products:'products.html',explore:'testing.html',service:'service.html',oem:'oem.html',contact:'contact.html',about:'about.html'})[k]||'#'}" class="${k===active?'active':''}">${t}${d?I.chev:''}</a>`).join('')}</nav>
     <div class="hd-icons"><a href="cart.html" aria-label="Shopping cart">${I.cart}</a>${I.box}</div>
     <button class="burger" aria-label="Menu">${I.menu}</button>
   </div></header>`;
-  const col=(h,items)=>`<div><h4>${h}</h4><ul>${items.map(x=>`<li><a href="${({Road:'products.html','OEM and ODM':'oem.html',Contact:'contact.html','Production line':'production-line.html','Our culture':'culture.html','Rider stories':'gallery.html','Valve length chart':'article.html?a=presta-valve-length-chart-by-rim-depth-light-travel-cycling','Spoke length guide':'article.html?a=wheel-building-spoke-length-calculation-tools-tips','Lab testing':'testing.html','5-year warranty':'service-detail.html?q=what-is-your-warranty','Crash replacement':'service-detail.html?q=how-to-use-our-crash-replacement-policy','Technical support':'service-detail.html?q=how-to-get-technical-support',Payment:'service.html#payment',Shipping:'service.html#shipping','Become a dealer':'service-detail.html?q=how-to-be-a-dealer','Choosing a rim':'service-detail.html?q=how-to-choose-the-rim','Choosing a hub':'service-detail.html?q=how-to-choose-the-hub','Choosing spokes':'service-detail.html?q=how-to-choose-spokes'})[x]||'#'}">${x}</a></li>`).join('')}</ul></div>`;
+  const col=(h,items)=>`<div><h4>${h}</h4><ul>${items.map(x=>`<li><a href="${({Road:'products.html',Climbing:'products.html',Gravel:'products.html',XC:'products.html','All-mountain':'products.html',Enduro:'products.html',Downhill:'products.html','E-bike':'products.html','Rims only':'products.html','How custom works':'service-detail.html?q=how-to-make-a-customization','OEM and ODM':'oem.html',Contact:'contact.html','Production line':'production-line.html','Our culture':'culture.html','Rider stories':'gallery.html','Valve length chart':'article.html?a=presta-valve-length-chart-by-rim-depth-light-travel-cycling','Spoke length guide':'article.html?a=wheel-building-spoke-length-calculation-tools-tips','Lab testing':'testing.html','5-year warranty':'service-detail.html?q=what-is-your-warranty','Crash replacement':'service-detail.html?q=how-to-use-our-crash-replacement-policy','Technical support':'service-detail.html?q=how-to-get-technical-support',Payment:'service.html#payment',Shipping:'service.html#shipping','Become a dealer':'service-detail.html?q=how-to-be-a-dealer','Choosing a rim':'service-detail.html?q=how-to-choose-the-rim','Choosing a hub':'service-detail.html?q=how-to-choose-the-hub','Choosing spokes':'service-detail.html?q=how-to-choose-spokes'})[x]||'#'}">${x}</a></li>`).join('')}</ul></div>`;
   const footer=`
   <footer class="footer"><div class="wrap">
     <div class="ft-top"><div class="ft-big">Where cycling<em>meets freedom.</em></div>
-      <div class="ft-follow"><span class="eyebrow">Follow the ride</span><div class="socials"><a href="#">${I.chat}</a><a href="#">${I.fb}</a><a href="#">${I.ig}</a><a href="#">${I.yt}</a><a href="#">${I.li}</a></div></div></div>
+      <div class="ft-follow"><span class="eyebrow">Follow the ride</span><div class="socials"><a href="https://api.whatsapp.com/send?phone=8618020752032" target="_blank" rel="noopener" aria-label="WhatsApp">${I.chat}</a><a href="https://www.facebook.com/profile.php?id=61583384315226" target="_blank" rel="noopener" aria-label="Facebook">${I.fb}</a><a href="https://www.instagram.com/light.travel.cycling" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a><a href="https://www.youtube.com/@LightTravelCycling" target="_blank" rel="noopener" aria-label="YouTube">${I.yt}</a><a href="https://www.linkedin.com/in/wenfeng-wu-2333b3393/" target="_blank" rel="noopener" aria-label="LinkedIn">${I.li}</a></div></div></div>
     <div class="ruler"></div>
     <div class="ft-cols">
       <div><h4>TALK TO US</h4>
@@ -45,11 +45,11 @@
       ${col('SERVICE',['5-year warranty','Crash replacement','Technical support','Payment','Shipping','Become a dealer'])}
       ${col('ABOUT',['Our culture','Production line','Lab testing','Rider stories','OEM and ODM','Contact'])}
     </div>
-    <div class="ft-bottom"><a class="logo" href="#"><img src="assets/logo.png" alt="LIGHT TRAVEL"></a><span>© 2026 Light Travel. All rights reserved.</span>
+    <div class="ft-bottom"><a class="logo" href="index.html"><img src="assets/logo.png" alt="LIGHT TRAVEL"></a><span>© 2026 Light Travel. All rights reserved.</span>
       <nav><a href="legal.html?d=privacy">Privacy</a><a href="legal.html?d=cookies">Cookies</a><a href="legal.html?d=security">Security</a><a href="legal.html?d=terms">Terms</a></nav>
       <div class="pay"><span>PayPal</span><span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span></div></div>
   </div></footer>
-  <a class="fab" href="#" aria-label="Contact us">${I.chat}</a>`;
+  <a class="fab" href="contact.html" aria-label="Contact us">${I.chat}</a>`;
   document.getElementById('site-header').outerHTML=header;
   document.getElementById('site-footer').outerHTML=footer;
 

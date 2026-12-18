@@ -6,7 +6,7 @@ const n=i=>String(i+1).padStart(2,'0');
 const R='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const em=t=>t.replace(/ (\S+)$/,' <em>$1</em>');
 document.title=P.title+' - Light Travel Cycling';
-document.getElementById('crumbs').innerHTML=`<a href="#">HOME</a><span class="sep">/</span><span class="cur">${P.title.toUpperCase()}</span>`;
+document.getElementById('crumbs').innerHTML=`<a href="index.html">HOME</a><span class="sep">/</span><span class="cur">${P.title.toUpperCase()}</span>`;
 document.getElementById('lt').innerHTML=em(P.title);
 document.getElementById('upd').textContent=P.upd;
 document.getElementById('tabs').innerHTML=D.map(p=>`<a href="legal.html?d=${p.k}" class="${p===P?'on':''}">${p.label}</a>`).join('');
