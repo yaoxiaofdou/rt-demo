@@ -91,8 +91,8 @@ document.getElementById('tabs').innerHTML=['ALL','Climbing','Road','Gravel','BMX
 
 /* filter groups (live labels and options) */
 const G=[
- {k:'size',t:'SIZE',chips:1,o:['700C','32er','29er','650B','20inch'],f:p=>[p.size]},
- {k:'iw',t:'INNER WIDTH',chips:1,o:['19-23mm','24mm','25-28mm','29-30mm','31-34mm','35-39mm','40-50mm'],f:p=>[p.iw]},
+ {k:'size',t:'SIZE',o:['700C','32er','29er','650B','20inch'],f:p=>[p.size]},
+ {k:'iw',t:'INNER WIDTH',o:['19-23mm','24mm','25-28mm','29-30mm','31-34mm','35-39mm','40-50mm'],f:p=>[p.iw]},
  {k:'type',t:'TYPE',o:['clincher','tubular'],f:p=>[p.type]},
  {k:'cat',t:'CATEGORY',o:['Rims Only','Same-Size Wheelset','Quick Buy Wheelset'],f:p=>p.cat},
  {k:'disc',t:null,o:['Climbing'],f:p=>p.climb?['Climbing']:[]}
@@ -106,7 +106,7 @@ function renderFilters(){
   const open=new Set([...document.querySelectorAll('.fg.open')].map(e=>e.dataset.k));
   const first=!document.querySelector('.fg');
   document.getElementById('groups').innerHTML=G.filter(g=>g.t).map(g=>`<div class="fg ${g.chips?'chipset':''} ${first||open.has(g.k)?'open':''}" data-k="${g.k}"><button>${g.t}${ICO.chev}</button><div class="ops">${
-    g.o.map(o=>{const c=LT_ROAD.filter(p=>match(p,g.k)&&g.f(p).includes(o)).length;
+    g.o.filter(o=>LT_ROAD.some(p=>g.f(p).includes(o))).map(o=>{const c=LT_ROAD.filter(p=>match(p,g.k)&&g.f(p).includes(o)).length;
       return `<button class="op ${S[g.k].has(o)?'on':''}" data-k="${g.k}" data-v="${o}" ${c||S[g.k].has(o)?'':'disabled'}><span class="bx">${ICO.chk}</span>${o}<span class="c">${c}</span></button>`}).join('')}</div></div>`).join('')
    +LINKS.map(([t,o])=>`<div class="fg sub ${open.has(t)?'open':''}" data-k="${t}"><button>${t}${ICO.chev}</button><div class="ops">${o.map(x=>`<a class="op lk" href="#">${x}</a>`).join('')}</div></div>`).join('');
 }
