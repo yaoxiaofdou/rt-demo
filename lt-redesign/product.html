@@ -53,7 +53,7 @@
 
 <!-- ============ SECTION NAV ============ -->
 <div class="snav" id="snav"><div class="wrap">
-  <nav id="stabs"><a href="#overview" class="on">OVERVIEW</a><a href="#specs">SPECS</a><a href="#warranty">WARRANTY</a><a href="#inbox">IN THE BOX</a></nav>
+  <nav id="stabs"><a href="#overview" class="on">OVERVIEW</a><a href="#tech">TECHNOLOGY</a><a href="#specs">SPECS</a><a href="#warranty">WARRANTY</a><a href="#inbox">IN THE BOX</a></nav>
   <div class="sbuy"><span class="nm">LTC WR25-50</span><span class="sp" id="sub2"></span><a href="#buy" class="btn btn-primary">CUSTOMIZE &amp; BUY</a></div>
 </div></div>
 
@@ -106,6 +106,21 @@
 </section>
 
 <!-- built for real riding -->
+<!-- ============ TECHNOLOGY (draft copy compiled from Light Travel's own published pages) ============ -->
+<section class="sec tc" id="tech">
+  <div class="wrap">
+    <div class="tc-h">
+      <div><span class="eyebrow">TECHNOLOGY</span>
+      <h2 class="h2">Inside the <em>Rim</em></h2></div>
+      <p>Carbon preparation, layup, molding and curing, drilling, and finishing all happen under one roof, which lets us control quality at every step instead of outsourcing critical stages.</p>
+    </div>
+    <div class="tc-g">
+      <ol class="tc-l" id="tcl"></ol>
+      <div class="tc-d" id="tcd"></div>
+    </div>
+  </div>
+</section>
+
 <section class="real">
   <div class="ph"><img src="assets/t-wheel-building.webp" alt=""></div>
   <div class="wrap on-dark">
@@ -124,34 +139,12 @@
 
 <!-- ============ SPECS ============ -->
 <section class="sec" id="specs">
-  <div class="wrap sx">
-    <div class="sx-side">
-      <span class="eyebrow">SPECS</span>
-      <h2 class="h2">Technical <em>Specifications</em></h2>
-      <p>Built with DT Swiss/ Chris King/ H-works / Extralite/ Tune/ Carbon TI, etc. Hubs</p>
+  <div class="wrap">
+    <div class="sp-h">
+      <div><span class="eyebrow">SPECS</span><h2 class="h2">Technical <em>Specifications</em></h2></div>
+      <p>Custom specifications available. Email us: <a href="mailto:sales@lighttravelcycling.com">sales@lighttravelcycling.com</a> if your required option is not listed.</p>
     </div>
-    <div class="sx-main rv">
-      <h4>Rim</h4>
-      <dl>
-        <div><dt>Rim model</dt><dd>WR25-50</dd></div>
-        <div><dt>Specs</dt><dd>inner width 25mm, external width 30.94mm, Depth 50mm</dd></div>
-        <div><dt>Weight</dt><dd>Flyweight: 335+/-10 g<br>Standard: 365+/-10 g</dd></div>
-        <div><dt>Construction</dt><dd>carbon</dd></div>
-        <div><dt>Performance</dt><dd>Impact test: 105J (UCI reference standard: 40J)<br>UV-Flow construction for reduced drag and increased impact resistance</dd></div>
-      </dl>
-      <h4>Hubs</h4>
-      <dl>
-        <div><dt>Custom Hub Options</dt><dd>Choose from premium hub brands to match your build:<br><span class="mut">LTC 215 · LTC 235 · H-works · DT Swiss (180 / 240 EXP / 350) · Chris King · Extralite · Tune · Carbon-Ti · Bitex (BX212F / BX212R)</span><br>Custom colors and configurations available upon request.</dd></div>
-        <div><dt>Freehub compatibility</dt><dd>Shimano HG 10/11S · Shimano Micro Spline · SRAM XDR</dd></div>
-      </dl>
-      <h4>Build Options &amp; Components</h4>
-      <dl>
-        <div><dt>Axle compatibility</dt><dd>Front 12*100, Rear 12*142; QR</dd></div>
-        <div><dt>Hole Count</dt><dd>20H</dd></div>
-        <div><dt>Spokes</dt><dd>Carbon spoke 1.9g, Carbon 2.7g</dd></div>
-        <div><dt>Nipples</dt><dd>Titanium, Aluminum</dd></div>
-      </dl>
-    </div>
+    <div class="sp-g" id="spg"></div>
   </div>
 </section>
 
@@ -271,6 +264,54 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('#thumbs button');if(t){go(+t.dataset.i);return}
 });
 renderCfg();
+
+
+/* ---------- technology: claims compiled from our production-line, OEM and testing pages ---------- */
+const TECH=[
+ ['UV-Flow Construction','105J','Impact test · UCI reference standard: 40J','UV-Flow construction for reduced drag and increased impact resistance. Tested for stiffness and impact resistance (105J).','t-impact.png','Impact resistance test','testing.html'],
+ ['Validated Prepreg','100%','Raw-material validation','100% validation of T700 / T800 / T1000 prepreg batches on arrival. Carbon sheets are precision-cut by CNC-controlled machines, with fiber angles calibrated to match the rim’s structural requirements.','oem/step1-material-inspection.webp','Manufacturing','oem-manufacturing.html'],
+ ['Hand-Laid Layup','FEA','Layup schedule','Technicians place each carbon fiber layer by hand, following a layup schedule developed through finite element analysis and real-world testing — material is concentrated where loads are highest, such as spoke beds and bead seats.','line/layup.webp','Carbon preparation and layup','production-step.html?s=carbon-preparation-and-layup'],
+ ['Bladder-Assisted Molding','120–180°C','Cure cycle · 5–8 bar','Bladder-assisted layup removes trapped air before the mould closes. Internal bladder pressure is held throughout the cure cycle to consolidate the laminate and keep walls uniform.','line/molding.webp','Molding and curing','production-step.html?s=molding-and-curing'],
+ ['Precision Drilling','±0.05mm','Hole repeatability','Spoke and drainage holes are placed with ±0.05mm repeatability and chamfered in the same setup, then deburred and reinforced so spoke tension loads the laminate evenly.','line/drilling.webp','Drilling of spoke holes','production-step.html?s=drilling-of-spoke-holes-drainage-holes'],
+ ['Cross-Section Inspection','','','Wall thickness around the spoke holes is measured, and reinforcement patches and the connections between the groove base and the rim sidewalls are verified.','line/inspection.webp','Cross-sectional inspection','production-step.html?s=cross-sectional-inspection-of-cut-pieces'],
+ ['Lab-Tested to ISO 4210','ISO 4210','Impact · fatigue · stiffness','Prototype layup plus internal impact and fatigue testing against ISO 4210 / EN thresholds, and lateral stiffness testing of assembled wheels.','t-lateral.webp','Lab testing','testing.html'],
+ ['100% Final Inspection','QR','Traceability per rim','Finished wheels go through a final 100% inspection — true, spoke tension, air-leak and visual — before packing. A unique QR code on each rim tracks the prepreg batch, operator ID, molding parameters, and final QC data.','oem/rim-runout-inspection-dial-gauge.webp','Quality infrastructure','oem-manufacturing.html']
+];
+let ti=0;
+function renderTech(){
+ document.getElementById('tcl').innerHTML=TECH.map((t,i)=>`<li><button class="${i===ti?'on':''}" data-t="${i}"><span>${String(i+1).padStart(2,'0')}</span>${t[0]}</button></li>`).join('');
+ const t=TECH[ti];
+ document.getElementById('tcd').innerHTML=`<div class="tc-im"><img src="assets/${t[4]}" alt="${t[0]}"></div>
+  <div class="tc-tx">${t[1]?`<div class="tc-k"><b>${t[1]}</b><small>${t[2]}</small></div>`:''}<h3>${t[0]}</h3><p>${t[3]}</p>
+  <a class="link" href="${t[6]}">${t[5]} ${IC.r}</a></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){ti=+b.dataset.t;renderTech()}});
+renderTech();
+
+/* ---------- specs: values from the live product page, configurator and catalogue ---------- */
+const OP=a=>`<span class="ops">${a.map(x=>`<i>${x}</i>`).join('')}</span>`;
+const SPEC=[
+ ['Rim','Backed by a 5-year warranty and crash replacement support',[
+  ['Rim model','WR25-50'],['Size','700C'],['Discipline','Road'],
+  ['Inner / external width','25mm / 30.94mm'],['Depth','50mm'],
+  ['Rim weight','Flyweight 335+/-10g<br>Standard 365+/-10g'],
+  ['Construction','carbon · UV-Flow construction'],['Weave',OP(['3K','UD'])],['Finish',OP(['paintless','matte','glossy','satin'])],
+  ['Bead','Hook'],['Hole count','20H'],['Drain hole',OP(['No Drain Holes','With Drain Holes'])],['Access holes',OP(['Access Holes','without Access Holes'])],
+  ['Rider weight limit','110 kg / 242 lbs (Flyweight)<br>130 kg / 286 lbs (Standard)'],
+  ['Tire range','Optimized for 30c–60c'],
+  ['Impact test','105J <span class="mut">(UCI reference standard: 40J)</span>']]],
+ ['Hubs','Built with DT Swiss/ Chris King/ H-works / Extralite/ Tune/ Carbon TI, etc. Hubs',[
+  ['Brand',OP(['DT SWISS 240','LTC 215','LTC 235','SR 270'])],
+  ['Front axle','12*100'],['Rear axle','12*142'],['Brake system','Center lock'],
+  ['Ratchet',OP(['36T','54T'])],['Free body',OP(['Shimano HG','XDR','MSR','CP N3W'])],['Hub color',OP(['Silver','Black'])]]],
+ ['Spokes & Nipples','Optional spare spokes/nipples (upon request)',[
+  ['Spokes',OP(['1.8g carbon spoke','3.3g carbon spoke','Sapim cx-ray 5.5g'])],['Spoke head','straight pull'],
+  ['Nipple hole',OP(['External Hole','Internal Hole'])],['Nipples','Titanium, Aluminum'],
+  ['Spare spokes',OP(['+3 Spokes','+6 Spokes'])],['Valve stem',OP(['None','Apply Black Valve Stem'])],['Tubeless tape',OP(['None','Apply Tubeless Tape'])]]]
+];
+const grp=(g,i)=>`<div class="spc"><div class="spc-h"><span>${String(i+1).padStart(2,'0')}</span><h3>${g[0]}</h3></div><p class="spc-i">${g[1]}</p>
+  <dl>${g[2].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`;
+document.getElementById('spg').innerHTML=`<div>${grp(SPEC[0],0)}</div><div>${grp(SPEC[1],1)}${grp(SPEC[2],2)}</div>`;
 
 /* ---------- section nav: active tab ---------- */
 const tabs=[...document.querySelectorAll('#stabs a')];
