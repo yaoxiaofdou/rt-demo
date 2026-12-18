@@ -20,48 +20,30 @@
   </div>
 </section>
 
-<div class="ntabs-w"><nav class="wrap ntabs" id="vtabs" aria-label="Video categories">
-  <a href="#" data-f="all" class="on">All<sup>02</sup></a>
-  <a href="#" data-f="test">Product tests<sup>01</sup></a>
-  <a href="#" data-f="cust">Customer footage<sup>01</sup></a>
-</nav></div>
+<div class="ntabs-w"><nav class="wrap ntabs" id="vtabs" aria-label="Video categories"></nav></div>
 
 <main class="wrap vd-main">
-
-  <article class="vr rv" data-k="test">
-    <div class="vp">
-      <video preload="none" playsinline poster="assets/videos/xc30-poster-v.webp" src="assets/videos/xc30-vertical-stiffness-test.mp4"></video>
-      <button class="play" aria-label="Play video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
-      <span class="dur">0:18</span>
-    </div>
-    <div class="vt">
-      <span class="n">01</span>
-      <span class="eyebrow">Product tests</span>
-      <h2>Light Travel Cycling XC-30 50kgf Vertical <em>Stiffness</em> Test</h2>
-      <p>We pushed the XC-30 Carbon Rim to its limit with an extreme 50kgf vertical stiffness test. Every kilogram of force, every millimeter of deflection — the whole process captured on video. It's not just about stiffness; it's about trust on every trail, every descent. Watch how resilience is born. See the rim that refuses to back down.</p>
-      <div class="vx">
-        <img src="assets/videos/xc30-vertical-stiffness-test.webp" alt="">
-        <a class="link" href="testing.html">Lab testing <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      </div>
-    </div>
-  </article>
-
-  <article class="vr flip rv" data-k="cust">
-    <div class="vp">
-      <video preload="none" playsinline poster="assets/videos/peter-toth-unboxes-r25-60.webp" src="assets/videos/peter-toth-unboxes-r25-60.mp4"></video>
-      <button class="play" aria-label="Play video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
-      <span class="dur">0:18</span>
-    </div>
-    <div class="vt">
-      <span class="n">02</span>
-      <span class="eyebrow">Customer footage</span>
-      <h2>Péter Tóth Unboxes R25-60 | Customer Unboxing &amp; First <em>Impressions</em></h2>
-      <p>In this video, our customer Péter Tóth shares his unboxing experience with the R25-60. Watch as he opens the package, takes a first look at the product, and shares his initial impressions.</p>
-      <div class="vx" id="vprod"></div>
-    </div>
-  </article>
-
+  <div class="vfeat rv" id="vfeat"></div>
+  <div id="vshelves"></div>
+  <div id="vgrid" hidden></div>
 </main>
+
+<section class="yt">
+  <div class="yt-in">
+    <div class="yt-strip" aria-hidden="true" id="ytstrip"></div>
+    <div class="yt-t">
+      <span class="eyebrow">Follow the ride</span>
+      <h2 class="h2">@LightTravelCycling</h2>
+      <p>61 videos</p>
+      <a class="btn btn-primary" href="https://www.youtube.com/@LightTravelCycling" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>YouTube</a>
+    </div>
+  </div>
+</section>
+
+<div class="vlb" id="vlb" hidden role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="vlb-x" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  <div class="vlb-in"><div class="vlb-p"></div><div class="vlb-t"></div></div>
+</div>
 
 <section class="osec vd-next">
   <div class="wrap">
@@ -74,18 +56,10 @@
 </section>
 
 <div id="site-footer"></div>
-<script src="js/catalog.js"></script>
+<script src="js/videos-data.js"></script>
+<script src="js/videos.js"></script>
 <script>
-(function(){
-  const p=LT_ROAD.find(x=>x.id==='r25-60');
-  document.getElementById('vprod').innerHTML=`<img src="assets/${p.img}" alt="${p.name}"><a class="link" href="product.html">${p.name} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>`;
-  document.querySelectorAll('.vp').forEach(v=>{const vid=v.querySelector('video');
-    v.querySelector('.play').addEventListener('click',()=>{document.querySelectorAll('.vp video').forEach(o=>{if(o!==vid)o.pause()});vid.controls=true;vid.play();v.classList.add('on');});
-    vid.addEventListener('pause',()=>{if(vid.ended)v.classList.remove('on')});});
-  const tabs=[...document.querySelectorAll('#vtabs a')];
-  tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();tabs.forEach(t=>t.classList.toggle('on',t===a));
-    const rs=[...document.querySelectorAll('.vr')];rs.forEach(r=>{r.hidden=a.dataset.f!=='all'&&r.dataset.k!==a.dataset.f;r.classList.remove('first')});(rs.find(r=>!r.hidden)||{}).classList?.add('first');rs.forEach(r=>r.classList.add('in'));}));
-})();
+document.getElementById('ytstrip').innerHTML=[0,1].map(()=>'<div>'+LT_VID.filter(v=>!v.v&&!v.site).slice(0,16).map(v=>`<img src="assets/videos/${v.img}.webp" alt="">`).join('')+'</div>').join('');
 </script>
 <script src="js/site.js"></script>
 </body>
