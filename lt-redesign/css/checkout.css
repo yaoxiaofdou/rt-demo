@@ -12,6 +12,10 @@
 .stp .done a:hover{color:var(--blue)}
 .stp .now{color:var(--blue)}
 .stp .now::before{opacity:.8}
+.stp .sc{display:grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:50%;border:1px solid #d9dce0;color:#9a9ea5;--ia:#b9bdc3}
+.stp .sc .ic{width:16px;height:16px}
+.stp .done .sc{border-color:transparent;background:var(--blue-soft);color:var(--ink);--ia:var(--blue)}
+.stp .now .sc{border-color:transparent;background:var(--blue);color:#fff;--ia:#fff}
 
 .co-w{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:72px;align-items:start;padding-top:8px;padding-bottom:120px}
 
@@ -135,7 +139,10 @@
   .stp span{margin:0;font-size:12px}
   .stp .now{font-size:11px}
   .stp .now span{margin-right:8px}
-  .stp li+li::before{width:28px;margin:0 10px}
+  .stp li+li::before{width:20px;margin:0 8px}
+  .stp:has(.sc) span{display:none}
+  .stp .sc{margin-right:0}
+  .stp .now .sc{margin-right:8px}
   .cs{padding:32px 0 36px}
   .g2{grid-template-columns:1fr}
   .li{flex-wrap:wrap;gap:10px 14px;padding:14px 16px}
@@ -147,4 +154,78 @@
   .mbar b{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}
   .mbar .btn{margin-left:auto;height:48px;padding:0 20px;font-size:14px}
   .toast{bottom:96px}
+}
+
+/* ===== brand kit for the checkout flow (js/lt-icons.js) ===== */
+.ic{flex:none;width:20px;height:20px}
+.it{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--blue-soft);color:var(--ink)}
+.it .ic{width:22px;height:22px}
+
+/* wheel emblem: tyre, rim band filling with the state colour, 24 two-cross spokes lighting up */
+.wh{position:relative;flex:none;width:168px;aspect-ratio:1;--wc:var(--blue);--p:1}
+.wh-s{display:block;width:100%;height:100%;overflow:visible}
+.wh .ty{fill:none;stroke:var(--ink);stroke-width:4}
+.wh .rb{fill:none;stroke:#2a2d32;stroke-width:9}
+.wh .rp{fill:none;stroke:var(--wc);stroke-width:2.6;stroke-dasharray:var(--c);stroke-dashoffset:var(--c);transform:rotate(-90deg)}
+.wh.go .rp{transition:stroke-dashoffset 1.1s var(--ease);stroke-dashoffset:calc(var(--c) * (1 - var(--p)))}
+.wh .sp{stroke:#d9dde2;stroke-width:1.1}
+.wh.go .sp{animation:wh-lit .25s calc(var(--i) * 32ms) forwards}
+.wh .fl{fill:#fff;stroke:var(--ink);stroke-width:1.4}
+.wh .hub{position:absolute;inset:0;margin:auto;width:28%;height:28%;border-radius:50%;background:var(--wc);color:#fff;--ia:#fff;display:grid;place-items:center;transform:scale(0)}
+.wh.go .hub{animation:wh-pop .45s .8s var(--ease) forwards}
+.wh .hub svg{width:56%;height:56%}
+.wh .hub:empty{display:none}
+@keyframes wh-lit{to{stroke:var(--wc);stroke-width:1.4}}
+@keyframes wh-pop{60%{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes wh-roll{from{transform:rotate(-140deg)}}
+@keyframes wh-spin{to{transform:rotate(360deg)}}
+.wh.ok.go .wh-s{animation:wh-roll 1.2s var(--ease)}
+.wh.warn{--wc:#c48a1f;--p:.625}
+.wh.warn.go .sp:nth-child(n+16){animation:none}
+.wh.bad{--wc:#c2412d;--p:0}
+.wh.bad .ty{stroke:#b9bdc3}.wh.bad .rb{stroke:#d5d8dc}
+.wh.bad.go .sp{animation:none}
+.wh.info{--wc:var(--ink-2);--p:.5}
+.wh.info.go .sp:nth-child(n+13){animation:none}
+.wh.wait{--p:.22}
+.wh.wait .wh-s{animation:wh-spin 1.4s linear infinite}
+.wh.wait.go .sp{animation:none}
+.wh.wait .sp:nth-child(-n+6){stroke:var(--blue);stroke-width:1.4}
+.wh.sm{width:92px}
+.wh.on-dark .ty{stroke:#fff}.wh.on-dark .rb{stroke:rgba(255,255,255,.22)}.wh.on-dark .sp{stroke:rgba(255,255,255,.18)}.wh.on-dark .fl{fill:var(--dark);stroke:#fff}
+
+/* faint wheel drawn into the dark summary card */
+.sum-in{position:relative;overflow:hidden;isolation:isolate}
+.sum-in>.wm{position:absolute;z-index:-1;right:-120px;bottom:-120px;width:300px;opacity:.07;pointer-events:none}
+.sum-in>.wm .rp{display:none}.sum-in>.wm .sp{animation:none!important}
+.sum-in>.wm .ty,.sum-in>.wm .fl{stroke:#fff}.sum-in>.wm .rb{stroke:#fff;stroke-width:1.2}.sum-in>.wm .sp{stroke:#fff}.sum-in>.wm .fl{fill:none}
+@media (prefers-reduced-motion:reduce){.wh *{animation:none!important;transition:none!important}.wh .hub{transform:none}.wh.go .sp{stroke:var(--wc)}}
+.wh.info.full{--p:1}
+.wh.info.full.go .sp:nth-child(n+13){animation:wh-lit .25s calc(var(--i) * 32ms) forwards}
+.cs-h:has(.it){align-items:center}
+.cs.bad .it{background:#fbe9e6;color:#c2412d;--ia:#c2412d}
+.tc{--ia:#9a9ea5}
+.tc:has(input:checked){--ia:var(--blue)}
+.tc:has(input:checked) svg{color:var(--ink)}
+.li .pm-ic{color:var(--ink);--ia:var(--blue)}
+.li:has(input:checked) .pm-ic{background:var(--blue-soft)}
+.tr p:first-child{display:flex;align-items:center;gap:8px;font-weight:600}
+.tr .ic{width:18px;height:18px;--ia:var(--blue)}
+.ins .ic{color:var(--ink-2);--ia:var(--blue)}
+.ship-e .ic{--ia:#9a9ea5}
+.ovl-in .wh{margin:0 auto}
+
+/* the form as a route: section icons are stops on a ruler-tick spine; a stop turns blue once filled */
+.co-main .cs{position:relative;padding-left:72px;border-bottom:0;background:linear-gradient(var(--line),var(--line)) 72px 100%/calc(100% - 72px) 1px no-repeat}
+.co-main .cs-h .it{position:absolute;left:0;top:34px;width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid #d9dce0;color:var(--ink-2);--ia:var(--blue);transition:background .3s,border-color .3s,color .3s}
+.co-main .cs-h{min-height:28px}
+.co-main .cs:not(:last-child)::after{content:"";position:absolute;left:21px;top:92px;bottom:-34px;width:6px;color:#cfd2d7;background:repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 6px) left top/5px 100% no-repeat,linear-gradient(currentColor,currentColor) left top/1px 100% no-repeat;transition:color .3s}
+.co-main .cs.ok .it{background:var(--blue);border-color:var(--blue);color:#fff;--ia:#fff}
+.co-main .cs.ok:not(:last-child)::after{color:var(--blue)}
+.co-main .cs.bad .it{background:#fbe9e6;border-color:#f0c4bb;color:#c2412d;--ia:#c2412d}
+@media (max-width:760px){
+  .co-main .cs{padding-left:54px;background-position:54px 100%;background-size:calc(100% - 54px) 1px}
+  .co-main .cs-h .it{width:38px;height:38px;top:28px}
+  .co-main .cs-h .it .ic{width:19px;height:19px}
+  .co-main .cs:not(:last-child)::after{left:16px;top:74px;bottom:-28px}
 }

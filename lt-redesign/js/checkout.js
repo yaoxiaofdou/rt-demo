@@ -14,8 +14,8 @@ const items=[
 const countries=['Australia','Austria','Belgium','Canada','Denmark','France','Germany','Ireland','Italy','Japan','Netherlands','New Zealand','Norway','Poland','Singapore','Spain','Sweden','Switzerland','United Kingdom','United States'];
 // sample quotes, cheapest first (the live API sorts by fee and pre-selects the first)
 const quotes=[
- {id:'ems',name:'EMS',days:15,fee:86,detail:'Volumetric: USD 80.00 flat rate + USD 6.00 surcharge'},
- {id:'dhl',name:'DHL Express',days:6,fee:128,detail:'Chargeable weight: 6.4kg × USD 20.00/kg = USD 128.00'}
+ {id:'ems',icon:'box',name:'EMS',days:15,fee:86,detail:'Volumetric: USD 80.00 flat rate + USD 6.00 surcharge'},
+ {id:'dhl',icon:'plane',name:'DHL Express',days:6,fee:128,detail:'Chargeable weight: 6.4kg × USD 20.00/kg = USD 128.00'}
 ];
 const currencies=[['USD',1],['CNY',6.71]];
 const st={ship:null,cur:'USD',disc:0};
@@ -45,7 +45,7 @@ function totals(){
 
 /* shipping options: load after a country is chosen, like the live page */
 function shipEmpty(){
- $('shipOpts').innerHTML=`<div class="ship-e"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 17s5.5-4.6 5.5-9A5.5 5.5 0 0 0 4.5 8c0 4.4 5.5 9 5.5 9z"/><circle cx="10" cy="8" r="2"/></svg>Country *</div>`;
+ $('shipOpts').innerHTML=`<div class="ship-e"><svg class="ic"><use href="#i-pin"/></svg>Country *</div>`;
  $('transit').hidden=true;st.ship=null;totals();
 }
 let shipT;
@@ -54,14 +54,14 @@ function loadShip(){
  $('shipSpin').hidden=false;$('shipOpts').innerHTML='<div class="li sk"></div><div class="li sk"></div>';
  clearTimeout(shipT);shipT=setTimeout(()=>{
   $('shipSpin').hidden=true;
-  $('shipOpts').innerHTML=quotes.map((q,i)=>`<label class="li"><input type="radio" name="ship" value="${q.id}" ${i===0?'checked':''}><i class="rd"></i>
+  $('shipOpts').innerHTML=quotes.map((q,i)=>`<label class="li"><input type="radio" name="ship" value="${q.id}" ${i===0?'checked':''}><i class="rd"></i><span class="pm-ic"><svg class="ic"><use href="#i-${q.icon}"/></svg></span>
    <span class="li-b"><b>${q.name}</b><span>~${q.days} days</span></span><span class="li-p">${usd(q.fee)}</span></label>`).join('');
-  pickShip(quotes[0].id);
+  pickShip(quotes[0].id);stops();
  },650);
 }
 function pickShip(id){
  st.ship=id;const q=quotes.find(x=>x.id===id);
- $('trTime').textContent='Estimated delivery: ~'+q.days+' days';
+ $('trTime').innerHTML='<svg class="ic"><use href="#i-truck"/></svg>'+'Estimated delivery: ~'+q.days+' days';
  $('trPrice').textContent=q.detail+' → '+usd(q.fee);
  $('transit').hidden=false;$('shipEr').textContent='';$('s-ship').classList.remove('bad');totals();
 }
@@ -94,6 +94,16 @@ function syncType(){
  ['cName','cCompany'].forEach(id=>{const fd=$(id).closest('.fd');fd.classList.remove('bad');fd.querySelector('.er').textContent=''});
 }
 
+/* route stops: a section's icon turns blue once everything it asks for is filled */
+const filled=id=>!!$(id).value.trim();
+function stops(){
+ const em=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('cEmail').value.trim());
+ const ok={'s-contact':em&&(ctype()==='company'?filled('cCompany'):filled('cName')),
+  's-delivery':['dCountry','dCity','dState','dZip','dStreet','dPhone'].every(filled),
+  's-ship':!!st.ship,'s-pay':!!document.querySelector('[name=pay]:checked'),'s-notes':filled('oNotes')};
+ Object.entries(ok).forEach(([id,v])=>{const c=$(id);c.classList.toggle('ok',v&&!c.classList.contains('bad'))});
+}
+document.addEventListener('input',stops);document.addEventListener('change',stops);
 /* events */
 document.addEventListener('change',e=>{
  const t=e.target;
@@ -112,9 +122,9 @@ $('smTg').addEventListener('click',()=>{const o=$('coSum').classList.toggle('ope
 const steps=['Creating your order...','Connecting to payment gateway...','Redirecting to payment...'];
 function proceed(){
  if(!validate())return;
- $('ovl').hidden=false;let i=0;$('ovlT').textContent=steps[0];
+ $('ovl').hidden=false;LT.wheel($('ovlW'),{state:'wait',cls:'sm'});let i=0;$('ovlT').textContent=steps[0];
  const tk=setInterval(()=>{i++;if(i<steps.length){$('ovlT').textContent=steps[i];return}
-  clearInterval(tk);setTimeout(()=>{location.href='payment-result.html'},700) // the live page goes to PayPal, which returns to /order/payment-result},1100);
+  clearInterval(tk);setTimeout(()=>{location.href='payment-result.html'},700)},1100); // live: goes to PayPal, which returns to /order/payment-result
 }
 $('go').addEventListener('click',proceed);$('go2').addEventListener('click',proceed);
 
@@ -125,7 +135,7 @@ const addr={country:'Germany',city:'Berlin',state:'Berlin',zip:'10117',street:'F
 function closeAddr(){$('addrMdl').hidden=true}
 $('addrYes').addEventListener('click',()=>{
  $('dCountry').value=addr.country;$('dCity').value=addr.city;$('dState').value=addr.state;$('dZip').value=addr.zip;$('dStreet').value=addr.street;$('dPhone').value=addr.phone;
- closeAddr();loadShip();
+ closeAddr();loadShip();stops();
 });
 $('addrNo').addEventListener('click',closeAddr);
 $('addrMdl').addEventListener('click',e=>{if(e.target.id==='addrMdl')closeAddr()});
@@ -135,5 +145,6 @@ if(!/[?&]noaddr/.test(location.search))setTimeout(()=>{$('addrMdl').hidden=false
 /* keep a tall summary fully reachable while sticky */
 function fitSticky(){const s=$('coSum');if(getComputedStyle(s).position!=='sticky')return;s.style.top=Math.min(112,innerHeight-s.offsetHeight-24)+'px'}
 addEventListener('resize',fitSticky);
-shipEmpty();totals();requestAnimationFrame(fitSticky);
+LT.wheel($('wm'),{state:'idle',cls:'wm'});
+shipEmpty();totals();stops();requestAnimationFrame(fitSticky);
 })();

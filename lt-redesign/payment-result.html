@@ -15,24 +15,51 @@
 
 <header class="wrap ct-head co-head pr-head">
   <ol class="stp" aria-label="Checkout steps">
-    <li class="done"><span>01</span>SHOPPING CART</li>
-    <li class="done"><span>02</span>ORDER CONFIRMATION</li>
-    <li class="now" aria-current="step"><span>03</span>PAYMENT RESULT</li>
+    <li class="done"><i class="sc"><svg class="ic"><use href="#i-cart"/></svg></i><span>01</span>SHOPPING CART</li>
+    <li class="done"><i class="sc"><svg class="ic"><use href="#i-clip"/></svg></i><span>02</span>ORDER CONFIRMATION</li>
+    <li class="now" aria-current="step"><i class="sc"><svg class="ic"><use href="#i-rimok"/></svg></i><span>03</span>PAYMENT RESULT</li>
   </ol>
-  <div class="ct-ht" aria-live="polite">
-    <div class="pr-t"><span class="mk" id="mk" aria-hidden="true"></span><h1 id="rsH"></h1></div>
-    <p id="rsP"></p>
+  <div class="pr-r" aria-live="polite">
+    <div class="wh" id="wh"></div>
+    <div class="pr-tx">
+      <h1 id="rsH"></h1>
+      <p id="rsP"></p>
+      <div class="rs-a" id="rsA"></div>
+    </div>
   </div>
+  <ol class="trk" id="trk" aria-label="Order progress" hidden></ol>
 </header>
 
-<div class="wrap pr-w" id="prW">
-  <section class="band" id="band" aria-label="Order">
-    <div class="b-c"><p class="b-l">Order Number</p><p class="b-v" id="vNo"></p></div>
-    <div class="b-c"><p class="b-l" id="lAmt">Amount Paid</p><p class="b-v big" id="vAmt"></p></div>
-    <div class="b-a" id="sumA"></div>
-  </section>
-  <div class="rs-a" id="rsA"></div>
-  <a class="link pr-cs" href="products.html">Continue Shopping</a>
+<div class="wrap co-w pr-w" id="prW">
+  <div class="pr-main">
+    <section class="cs" id="s-items">
+      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-wheel"/></svg></span><h2>Items Ordered</h2></header>
+      <ul class="oi" id="oi"></ul>
+    </section>
+    <section class="cs" id="s-dlv">
+      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-truck"/></svg></span><h2>Delivery Information</h2></header>
+      <dl class="kv" id="dlv"></dl>
+    </section>
+    <section class="cs" id="s-addr">
+      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-pin"/></svg></span><h2>Shipping Address</h2></header>
+      <div class="ad" id="addr"></div>
+    </section>
+  </div>
+
+  <aside class="sum pr-sum" id="prSum">
+    <div class="sum-in">
+      <div class="wm" id="wm"></div>
+      <dl>
+        <div class="no"><dt>Order Number</dt><dd id="vNo"></dd></div>
+        <div><dt>Item Subtotal</dt><dd id="vSub"></dd></div>
+        <div><dt>Discount Amount</dt><dd id="vDis"></dd></div>
+        <div><dt>Shipping Cost</dt><dd id="vShip"></dd></div>
+        <div class="tot"><dt id="lAmt">Amount Paid</dt><dd id="vAmt"></dd></div>
+      </dl>
+      <div id="sumA"></div>
+    </div>
+    <a class="link cs-l" href="products.html">Continue Shopping</a>
+  </aside>
 </div>
 
 <div class="mdl" id="cxMdl" hidden>
@@ -48,6 +75,7 @@
 <nav class="rv" id="rv" aria-label="Review states"></nav>
 
 <div id="site-footer"></div>
+<script src="js/lt-icons.js"></script>
 <script src="js/payment.js"></script>
 <script src="js/site.js"></script>
 </body>

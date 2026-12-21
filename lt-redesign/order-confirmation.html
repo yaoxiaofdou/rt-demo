@@ -14,9 +14,9 @@
 
 <header class="wrap ct-head co-head">
   <ol class="stp" aria-label="Checkout steps">
-    <li class="done"><a href="cart.html"><span>01</span>SHOPPING CART</a></li>
-    <li class="now" aria-current="step"><span>02</span>ORDER CONFIRMATION</li>
-    <li><span>03</span>PAYMENT RESULT</li>
+    <li class="done"><a href="cart.html"><i class="sc"><svg class="ic"><use href="#i-cart"/></svg></i><span>01</span>SHOPPING CART</a></li>
+    <li class="now" aria-current="step"><i class="sc"><svg class="ic"><use href="#i-clip"/></svg></i><span>02</span>ORDER CONFIRMATION</li>
+    <li><i class="sc"><svg class="ic"><use href="#i-rimok"/></svg></i><span>03</span>PAYMENT RESULT</li>
   </ol>
   <div class="ct-ht">
     <h1>Order <em>Confirmation</em></h1>
@@ -28,12 +28,12 @@
   <form class="co-main" id="coForm" novalidate>
 
     <section class="cs" id="s-contact">
-      <header class="cs-h"><span class="cs-n">01</span><h2>Contact Information</h2></header>
+      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-user"/></svg></span><h2>Contact Information</h2></header>
       <div class="cs-b">
         <p class="fl-l">Type *</p>
         <div class="typ" role="radiogroup" aria-label="Type">
-          <label class="tc"><input type="radio" name="ctype" value="individual" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.9 3.8-6 7.5-6s6.6 2.1 7.5 6"/></svg>Individual</span></label>
-          <label class="tc"><input type="radio" name="ctype" value="company"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V5.5L12 3v17M12 9h8v11M4 20h17M7 8h2M7 11.5h2M7 15h2M15 12.5h2M15 16h2"/></svg>Company</span></label>
+          <label class="tc"><input type="radio" name="ctype" value="individual" checked><span><svg class="ic"><use href="#i-user"/></svg>Individual</span></label>
+          <label class="tc"><input type="radio" name="ctype" value="company"><span><svg class="ic"><use href="#i-company"/></svg>Company</span></label>
         </div>
         <div class="g2">
           <div class="fd"><label for="cName" id="lName">Name *</label><input id="cName" autocomplete="name"><p class="er"></p></div>
@@ -44,7 +44,7 @@
     </section>
 
     <section class="cs" id="s-delivery">
-      <header class="cs-h"><span class="cs-n">02</span><h2>Your Delivery Information</h2></header>
+      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-pin"/></svg></span><h2>Your Delivery Information</h2></header>
       <div class="cs-b g2">
         <div class="fd"><label for="dCountry">Country *</label><select id="dCountry"><option value="" selected disabled hidden></option></select><p class="er"></p></div>
         <div class="fd"><label for="dCity">City *</label><input id="dCity" autocomplete="address-level2"><p class="er"></p></div>
@@ -56,17 +56,17 @@
     </section>
 
     <section class="cs" id="s-ship">
-      <header class="cs-h"><span class="cs-n">03</span><h2>Shipping Option *</h2><span class="spin" id="shipSpin" hidden></span></header>
+      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-truck"/></svg></span><h2>Shipping Option *</h2><span class="spin" id="shipSpin" hidden></span></header>
       <div class="cs-b">
         <div class="ls" id="shipOpts" role="radiogroup" aria-label="Shipping Option"></div>
         <p class="er" id="shipEr"></p>
         <div class="tr" id="transit" hidden><p id="trTime"></p><p id="trPrice"></p></div>
-        <p class="ins"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2.5 4 4.8v4.6c0 3.8 2.6 6.7 6 8.1 3.4-1.4 6-4.3 6-8.1V4.8z"/><path d="m7.3 10 1.9 1.9 3.6-3.7"/></svg>Your order has been covered by insurance for any essential damage or loss</p>
+        <p class="ins"><svg class="ic"><use href="#i-shield"/></svg>Your order has been covered by insurance for any essential damage or loss</p>
       </div>
     </section>
 
     <section class="cs" id="s-pay">
-      <header class="cs-h"><span class="cs-n">04</span><h2>Payment Option</h2></header>
+      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-card"/></svg></span><h2>Payment Option</h2></header>
       <div class="cs-b">
         <div class="ls" role="radiogroup" aria-label="Payment Option">
           <label class="li"><input type="radio" name="pay" value="paypal" checked><i class="rd"></i>
@@ -79,7 +79,7 @@
     </section>
 
     <section class="cs" id="s-notes">
-      <header class="cs-h"><span class="cs-n">05</span><h2>Order Notes</h2></header>
+      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-pen"/></svg></span><h2>Order Notes</h2></header>
       <div class="cs-b">
         <div class="fd"><label for="oNotes">Add any special instructions or notes for your order</label><textarea id="oNotes" rows="4" maxlength="1200"></textarea><p class="cnt"><span id="nCnt">0</span> / 1200</p></div>
       </div>
@@ -88,6 +88,7 @@
 
   <aside class="sum co-sum" id="coSum">
     <div class="sum-in">
+      <div class="wm" id="wm"></div>
       <button class="sm-tg" id="smTg" type="button" aria-expanded="false" aria-controls="smBody"><h2>ORDER SUMMARY</h2><span class="sm-t" id="smT"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 6 4 4 4-4"/></svg></button>
       <h2 class="sm-h">ORDER SUMMARY</h2>
       <div class="sm-b" id="smBody">
@@ -126,7 +127,7 @@
 
 <div class="ovl" id="ovl" hidden>
   <div class="ovl-in" role="status" aria-live="polite">
-    <span class="ring"></span>
+    <div class="wh sm" id="ovlW"></div>
     <h3 id="ovlT">Processing your order...</h3>
     <p>Please wait, do not close this page...</p>
   </div>
@@ -134,6 +135,7 @@
 <div class="toast" id="toast"></div>
 
 <div id="site-footer"></div>
+<script src="js/lt-icons.js"></script>
 <script src="js/checkout.js"></script>
 <script src="js/site.js"></script>
 </body>
