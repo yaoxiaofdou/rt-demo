@@ -42,8 +42,9 @@ function status(){
  $('meta').innerHTML=`<b>Order #${o.order_id}</b><span>${LT.date(o.create_time)}</span>`;
  $('stT').innerHTML=head(LT.STATUS[s]);
  $('stS').textContent=LT.MSG[s]||'';$('stS').hidden=!LT.MSG[s];
- /* the four stops, each with its icon; Delivered carries the estimate until it lands */
- const reach={paid:0,pending_shipment:0,shipped:1,in_transit:2,customs_clearance:2,delivered:3,completed:3}[s];
+ /* the four stops, each with its icon; Delivered carries the estimate until it lands.
+    reach = stops already passed (filled, ticked); the next stop is the one in progress (ringed). */
+ const reach={paid:1,pending_shipment:1,shipped:2,in_transit:2,customs_clearance:2,delivered:4,completed:4}[s];
  const M=$('ms');M.hidden=reach===undefined;
  if(reach!==undefined){
   const steps=[['card','Paid',sd(o.pay_time)],['box','Shipped',sd(o.ship_time)],['truck',s==='customs_clearance'?'Customs Clearance':'In Transit',''],
