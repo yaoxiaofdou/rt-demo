@@ -1,10 +1,11 @@
-/* Order Details v3 (calm) — copy, blocks, summary lines, actions and their rules verbatim from pages/order/detail.vue:
+/* Order Details v4 — copy, blocks, summary lines, actions and their rules verbatim from pages/order/detail.vue:
    ORDER DETAILS · Order # • date · status; Items Ordered; Delivery Information (Shipping Method, Tracking Number /
    "Not yet shipped", Shipment Date / N/A, Estimated Delivery = ship_time + 10 days / "Calculating...", Track Package → 17track);
    Contact Information; Order Notes; Refund History; Shipping Address; ORDER SUMMARY (Item Subtotal, Discount Amount when > 0,
    Shipping Cost, Exchange Rate, TOTAL COST, Refunded / PAID when refunded); Pay Now · Cancel Order · Confirm Receipt ·
    Complete Order · Apply After-Sale · Back to Orders. Manual (installment) orders are not drawn here yet.
-   Layout: the Order Confirmation skeleton — title, one meta line, content left, the dark summary card right. */
+   Layout (account v4): the dark page band, the status row, then 8 + 4 columns — content and the dark summary card.
+   Facts are label-over-value stacks on the grid, never label-left/value-right rows. */
 (function(){
 const $=id=>document.getElementById(id);
 const ALL=window.LT_ORDERS;
@@ -28,22 +29,22 @@ const SERVICE={refund_only:'Refund Only',return_refund:'Return & Refund',exchang
 const refundTitle=r=>r.source==='after_sale'?SERVICE[r.service_type]||'After-Sale Refund':REASON[r.reason_type]||'Refund';
 const rDate=t=>t?new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):'-';
 const eta0=t=>{const d=new Date(t);d.setDate(d.getDate()+10);return d};
-const eta=t=>t?eta0(t).toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'Calculating...';
 const sd=t=>t?new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):'';
 const row=(k,v,mu)=>`<div><dt>${k}</dt><dd${mu?' class="mu"':''}>${v}</dd></div>`;
+const sDate=t=>t?new Date(t).toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'}):'';
 const MAP=['shipped','in_transit','customs_clearance']; // the route is news only while the wheels are moving
 
 /* status: dot + word, one sentence, the milestones, the next step */
 function status(){
  const o=order,s=o.order_status;
  $('stT').innerHTML=`<i class="dot ${LT.tone(s)}"></i>${LT.STATUS[s]}`;
- $('stS').innerHTML=LT.MSG[s]?`<p>${LT.MSG[s]}</p>`:'';
+ $('stS').textContent=LT.MSG[s]||'';$('stS').hidden=!LT.MSG[s];
  /* Paid, Shipped, In Transit (relabelled during customs), Delivered with the estimate until it lands */
  const reach={paid:0,pending_shipment:0,shipped:1,in_transit:2,customs_clearance:2,delivered:3,completed:3}[s];
  const M=$('ms');M.hidden=reach===undefined;
  if(reach!==undefined){
   const steps=[['Paid',sd(o.pay_time)],['Shipped',sd(o.ship_time)],[s==='customs_clearance'?'Customs Clearance':'In Transit',''],
-   ['Delivered',o.deliver_time?sd(o.deliver_time):o.ship_time?`Estimated Delivery ${sd(eta0(o.ship_time))}`:'']];
+   ['Delivered',o.deliver_time?sd(o.deliver_time):o.ship_time?`Estimated Delivery<br>${sd(eta0(o.ship_time))}`:'']];
   M.innerHTML=steps.map(([l,t],k)=>`<li class="${k<reach?'done':k===reach?'now':''}"${k===reach?' aria-current="step"':''}>
    <b>${l}</b>${t?`<small>${t}</small>`:''}</li>`).join('');
  }
@@ -53,26 +54,26 @@ function status(){
  if(LT.can.complete(s))b.push(`<button class="btn btn-primary" type="button" id="aDone">Complete Order</button>`);
  if(tn&&!['delivered','completed','cancelled','refunded'].includes(s))b.push(`<a class="btn btn-ghost" href="https://www.17track.net/en?nums=${tn}" target="_blank" rel="noopener">Track Package</a>`);
  if(LT.can.afterSale(s))b.push(`<a class="btn btn-ghost" href="after-sale-apply.html?id=${o.order_id}">Apply After-Sale</a>`);
- if(LT.can.cancel(s))b.push(`<button class="ac-tx" type="button" id="aCx">Cancel Order</button>`);
+ if(LT.can.cancel(s))b.push(`<button class="u4-tx" type="button" id="aCx">Cancel Order</button>`);
  $('act').innerHTML=b.join('');$('act').hidden=!b.length;
 }
 
 function render(){
  const o=order,s=o.order_status,cur=o.currency||'USD';
  $('meta').innerHTML=`<b>Order #${o.order_id}</b><span>${LT.date(o.create_time)}</span>`;
- $('st').className='ac-st '+LT.tone(s);
+ $('st').className='u4-st '+LT.tone(s);
  status();
  $('oi').innerHTML=o.orderItems.map(it=>`<li><span class="im"><img src="${it.headerImg}" alt=""></span>
   <div><h3>${it.product_name}</h3>${it.parsed_attrs&&it.parsed_attrs.length?`<p class="at">${it.parsed_attrs.map(a=>`<span>${a.attr_name}: <b>${a.value}</b></span>`).join('')}</p>`:''}
-  <p class="mt"><span>Quantity: ${it.quantity}</span><span>Unit Price: ${LT.money(it.price)}</span></p></div>
+  <p class="mt">Quantity: ${it.quantity} · Unit Price: ${LT.money(it.price)}</p></div>
   <p class="p">${LT.money(it.total_price,cur)}</p></li>`).join('');
  /* delivery: facts in rows; the route map beside them only while shipping */
  const tn=o.tracking_number,noDl=['pending_payment','cancelled'].includes(s),map=MAP.includes(s);
- $('sDl').hidden=noDl;$('route').hidden=!map;$('dlW').classList.toggle('one',!map);
+ $('sDl').hidden=noDl;$('route').hidden=!map;
  $('dlv').innerHTML=row('Shipping Method',o.delivery_info.shipping_option)
   +row('Tracking Number',tn||'Not yet shipped',!tn)
-  +row('Shipment Date',LT.date(o.ship_time),!o.ship_time)
-  +row('Estimated Delivery',eta(o.ship_time),!o.ship_time);
+  +row('Shipment Date',o.ship_time?sDate(o.ship_time):'N/A',!o.ship_time)
+  +row('Estimated Delivery',o.ship_time?sDate(eta0(o.ship_time)):'Calculating...',!o.ship_time);
  $('addr').innerHTML=LT.address(o.address_info);
  const c=o.contact_info||{};
  $('ctc').innerHTML=row('Contact Type',c.type==='company'?'Company':'Individual')+row('Contact Name',c.type==='company'?c.company_name:c.name)
@@ -84,13 +85,14 @@ function render(){
  /* summary: the confirmation page's dark card; the exchange rate only when it is not dollars */
  const refunded=rf.filter(r=>r.status==='completed').reduce((t,r)=>t+Number(r.amount),0);
  const net=Math.max(0,Math.round((o.converted_total-refunded)*100)/100);
- $('sumW').hidden=false;$('sumW').classList.toggle('off',s==='cancelled');
+ $('sum').classList.toggle('off',s==='cancelled');
  $('sum').innerHTML=`<h2>ORDER SUMMARY</h2><dl>${row('Item Subtotal',LT.money(o.total_amount))}
   ${o.discount_amount>0?row('Discount Amount','- '+LT.money(o.discount_amount)):''}
   ${row('Shipping Cost',LT.money(o.shipping_fee))}
   ${cur!=='USD'?row('Exchange Rate',`1 USD = ${(o.exchange_rate||1).toFixed(4)} ${cur}`):''}
-  <div class="tot"><dt>TOTAL COST</dt><dd>${LT.money(o.converted_total,cur)}</dd></div>
-  ${refunded>0?`<div class="rfd"><dt>Refunded</dt><dd>- ${cur} ${refunded.toFixed(2)}</dd></div><div class="net"><dt>PAID</dt><dd>${cur} ${net.toFixed(2)}</dd></div>`:''}</dl>`;
+  ${refunded>0?`<div class="rfd"><dt>Refunded</dt><dd>- ${cur} ${refunded.toFixed(2)}</dd></div>`:''}</dl>
+  <div class="tot"><span>TOTAL COST</span><b>${LT.money(o.converted_total,cur)}</b></div>
+  ${refunded>0?`<p class="net"><span>PAID</span><b>${cur} ${net.toFixed(2)}</b></p>`:''}`;
  if(map)requestAnimationFrame(()=>LT.route($('route'),o.address_info,{done:false}));
  document.querySelectorAll('.rv a').forEach(x=>x.classList.toggle('on',x.dataset.s===(q.get('s')||'')));
 }

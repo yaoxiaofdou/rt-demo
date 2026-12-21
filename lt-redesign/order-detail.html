@@ -15,54 +15,55 @@
 <div id="site-header"></div>
 
 <!-- copy: pages/order/detail.vue -->
-<div class="wrap ac" id="od">
-  <a class="ax-bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
-  <header class="ck-t ac-t">
-    <h1>Order <em>Details</em></h1>
-    <p id="meta"><span class="sk" style="width:260px"></span></p>
+<div class="wrap u4" id="od">
+  <!-- page band: the homepage's dark inset card, our own rim photo, the footer ruler on its edge -->
+  <header class="u4-band">
+    <img class="u4-band-im" src="assets/gallery/c-10.webp" alt="">
+    <div class="u4-band-in">
+      <a class="u4-bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
+      <h1>Order <em>Details</em></h1>
+      <p class="u4-meta" id="meta"><span class="sk" style="width:260px;opacity:.3"></span></p>
+    </div>
+    <div class="tk u4-tk"></div>
   </header>
 
-  <div class="ac-w">
-    <main class="ac-m">
-      <div class="ax-ld" id="ld"><span class="ring"></span><p>Loading order details...</p></div>
-      <div id="pg" hidden>
-        <!-- where the order is, and the next step -->
-        <section class="ac-st" id="st">
-          <h2 id="stT"></h2>
-          <div id="stS"></div>
-          <ol class="ac-ms" id="ms" aria-label="Order status"></ol>
-          <div class="ac-act" id="act"></div>
-        </section>
-
-        <section class="ac-sec">
-          <h2>Items Ordered</h2>
-          <ul class="oi ac-oi" id="oi"></ul>
-        </section>
-        <section class="ac-sec" id="sDl">
-          <h2>Delivery Information</h2>
-          <div class="ac-dl" id="dlW">
-            <figure class="route" id="route" aria-label="Shipping route"></figure>
-            <dl class="ac-rows" id="dlv"></dl>
-          </div>
-        </section>
-        <section class="ac-sec ac-two">
-          <div><h2>Shipping Address</h2><div class="ad" id="addr"></div></div>
-          <div><h2>Contact Information</h2><dl class="ac-rows" id="ctc"></dl></div>
-        </section>
-        <section class="ac-sec" id="sNote" hidden>
-          <h2>Order Notes</h2>
-          <p class="ac-p" id="note"></p>
-        </section>
-        <section class="ac-sec" id="sRf" hidden>
-          <h2>Refund History</h2>
-          <table class="ac-rf"><thead><tr><th>Date</th><th>Type</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody id="rf"></tbody></table>
-        </section>
+  <div class="u4-ld" id="ld"><span class="ring"></span><p>Loading order details...</p></div>
+  <div id="pg" hidden>
+    <!-- status: where the order is and the next step, then the four stops -->
+    <section class="u4-st" id="st">
+      <div class="u4-st-h">
+        <div><h2 id="stT"></h2><p id="stS"></p></div>
+        <div class="u4-act" id="act"></div>
       </div>
-    </main>
+      <ol class="u4-ms" id="ms" aria-label="Order status"></ol>
+    </section>
 
-    <aside class="sum ac-sum" id="sumW" hidden>
-      <div class="sum-in" id="sum"></div>
-    </aside>
+    <div class="u4-grid">
+      <main class="u4-main">
+        <section class="u4-sec">
+          <h2>Items Ordered</h2>
+          <ul class="u4-it" id="oi"></ul>
+        </section>
+        <section class="u4-sec" id="sDl">
+          <h2>Delivery Information</h2>
+          <dl class="u4-facts" id="dlv"></dl>
+          <figure class="route u4-map" id="route" aria-label="Shipping route"></figure>
+        </section>
+        <section class="u4-sec u4-two">
+          <div><h2>Shipping Address</h2><div class="u4-adr" id="addr"></div></div>
+          <div><h2>Contact Information</h2><dl class="u4-facts u4-f2" id="ctc"></dl></div>
+        </section>
+        <section class="u4-sec" id="sNote" hidden>
+          <h2>Order Notes</h2>
+          <p class="u4-p" id="note"></p>
+        </section>
+        <section class="u4-sec" id="sRf" hidden>
+          <h2>Refund History</h2>
+          <table class="u4-rf"><thead><tr><th>Date</th><th>Type</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody id="rf"></tbody></table>
+        </section>
+      </main>
+      <aside class="u4-sum" id="sum"></aside>
+    </div>
   </div>
 </div>
 
