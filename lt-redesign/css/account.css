@@ -430,3 +430,88 @@
 .ax-bar-in{padding-right:76px}
 @media (max-width:760px){.ax-bar-in{padding-right:62px}}
 .ax-ms li:not(.done):not(.now):not(.bad) b em{color:inherit}
+
+/* =====================================================================
+   Account v3 — calm. The Order Confirmation skeleton for every account
+   and after-sale page: back link · title (.ck-t, 52px max) · one meta line
+   · content left, the dark summary card (.sum) right.
+   Type budget: 52 title · 24 status · 20 section · 18 money · 15–16 body ·
+   13–14 meta. Weights 400 / 600 / 700 / 750. No light giant numerals,
+   no section numbers, eyebrows only inside the dark card.
+   ===================================================================== */
+.ac{padding-bottom:120px}
+.ac-t{padding-top:28px;padding-bottom:40px}
+.ac-t p{display:flex;flex-wrap:wrap;gap:4px 20px;font-variant-numeric:tabular-nums}
+.ac-t p b{font-weight:600;color:var(--ink-2)}
+.ac-w{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:72px;align-items:start}
+.ac-m{min-width:0}
+
+/* status: dot + word, a sentence, the milestones, the next step */
+.ac-st{padding:32px 36px 34px;border-radius:var(--r-lg);background:var(--bg-soft)}
+.ac-st h2{display:flex;align-items:center;gap:12px;font-size:24px;line-height:1.2;font-weight:750;letter-spacing:-.02em}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.dot.go{box-shadow:0 0 0 4px rgba(47,109,181,.15)}
+.dot.ok{background:var(--green)}.dot.warn{background:#c48a1f}.dot.off{background:#b3b7bd}.dot.ref{background:var(--ink-2)}.dot.bad{background:#c2412d}
+.ac-st p{margin-top:10px;max-width:560px;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.ac-ms{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;margin-top:28px}
+.ac-ms li{padding-top:12px;border-top:2px solid #d9dce0;font-size:14px;color:#8d9198}
+.ac-ms li.done,.ac-ms li.now{border-top-color:var(--blue);color:var(--ink)}
+.ac-ms b{display:block;font-weight:600}
+.ac-ms li.now b{color:var(--blue)}
+.ac-ms small{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
+.ac-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:28px}
+.ac-act .btn{height:48px;padding:0 24px;font-size:15px}
+.ac-act .btn-ghost{background:#fff}
+.ac-tx{margin-left:8px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c9cdd3}
+.ac-tx:hover{color:var(--ink)}
+
+/* sections: hairlines, a plain 20px title */
+.ac-sec{padding:40px 0 44px;border-bottom:1px solid var(--line)}
+.ac-sec:last-child{border-bottom:0}
+.ac-sec h2{margin-bottom:24px;font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.ac-oi .p{font-weight:700}
+.ac-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.ac-rows>div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+.ac-rows>div:first-child{border-top:0;padding-top:0}
+.ac-rows dt{color:var(--muted)}
+.ac-rows dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ac-rows dd.mu{font-weight:400;color:var(--muted)}
+.ac-dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.ac-dl.one{grid-template-columns:1fr}
+.ac-dl .route{min-height:260px;margin:0}
+.ac-p{font-size:16px;line-height:1.65;color:var(--ink-2);white-space:pre-line}
+.ac-rf{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.ac-rf th{padding:0 12px 12px 0;border-bottom:1px solid var(--line);text-align:left;font-size:13px;font-weight:600;color:var(--muted)}
+.ac-rf td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.ac-rf .r{text-align:right}
+.ac-rf .neg{color:#c2412d;font-weight:600}
+
+/* summary: the confirmation card */
+.ac-sum .rfd dd{color:#f0a493}
+.ac-sum .net dt{color:#fff;font-weight:600}
+.ac-sum .net dd{font-size:18px;font-weight:700}
+.ac-sum.off .tot dd{color:rgba(255,255,255,.45);text-decoration:line-through;text-decoration-thickness:2px}
+
+@media (max-width:1100px){
+  .ac-w{grid-template-columns:1fr;gap:8px}
+  .ac-sum{position:static}
+  .ac-dl{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .ac-t{padding-top:20px;padding-bottom:28px}
+  .ac-st{padding:24px 20px 24px;border-radius:var(--r)}
+  .ac-st h2{font-size:21px}
+  .ac-st p{font-size:15px}
+  .ac-ms{grid-template-columns:1fr 1fr;row-gap:18px}
+  .ac-act{display:grid;grid-template-columns:1fr}
+  .ac-act .btn{justify-content:center}
+  .ac-tx{justify-self:center;margin:6px 0 0}
+  .ac-sec{padding:32px 0 36px}
+  .ac-sec h2{font-size:18px;margin-bottom:18px}
+  .ac-two{grid-template-columns:1fr;gap:32px}
+  .ac-dl .route{min-height:200px}
+  .ac-rf thead{display:none}
+  .ac-rf tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .ac-rf td{padding:0;border:0}
+}
+.ac-sec:not(:has(~ .ac-sec:not([hidden]))){border-bottom:0}

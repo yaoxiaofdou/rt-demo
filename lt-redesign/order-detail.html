@@ -15,54 +15,54 @@
 <div id="site-header"></div>
 
 <!-- copy: pages/order/detail.vue -->
-<div class="wrap ax" id="od">
+<div class="wrap ac" id="od">
   <a class="ax-bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
-  <div class="ax-ld" id="ld"><span class="ring"></span><p>Loading order details...</p></div>
+  <header class="ck-t ac-t">
+    <h1>Order <em>Details</em></h1>
+    <p id="meta"><span class="sk" style="width:260px"></span></p>
+  </header>
 
-  <div id="pg" hidden>
-    <!-- first screen: where the order is and what to do next, beside the wheels -->
-    <section class="ax-hero" id="hero">
-      <div class="ax-ht">
-        <p class="ax-ey">ORDER DETAILS</p>
-        <p class="ax-id"><b id="mNo"></b><span id="mDt"></span></p>
-        <h1 id="hT"></h1>
-        <div id="hS"></div>
-        <ol class="ax-ms" id="ms" aria-label="Order status"></ol>
-        <div class="ax-act" id="act"></div>
-      </div>
-      <figure class="ax-stage" id="stage"></figure>
-    </section>
+  <div class="ac-w">
+    <main class="ac-m">
+      <div class="ax-ld" id="ld"><span class="ring"></span><p>Loading order details...</p></div>
+      <div id="pg" hidden>
+        <!-- where the order is, and the next step -->
+        <section class="ac-st" id="st">
+          <h2 id="stT"></h2>
+          <div id="stS"></div>
+          <ol class="ac-ms" id="ms" aria-label="Order status"></ol>
+          <div class="ac-act" id="act"></div>
+        </section>
 
-    <section class="ax-sec">
-      <header class="ax-sh"><span class="n"></span><h2>Items Ordered</h2></header>
-      <ul class="ax-it" id="oi"></ul>
-    </section>
-    <section class="ax-sec" id="sDl">
-      <header class="ax-sh"><span class="n"></span><h2>Delivery Information</h2></header>
-      <div class="ax-dl">
-        <figure class="route" id="route" aria-label="Shipping route"></figure>
-        <div class="ax-tn" id="dlv"></div>
+        <section class="ac-sec">
+          <h2>Items Ordered</h2>
+          <ul class="oi ac-oi" id="oi"></ul>
+        </section>
+        <section class="ac-sec" id="sDl">
+          <h2>Delivery Information</h2>
+          <div class="ac-dl" id="dlW">
+            <figure class="route" id="route" aria-label="Shipping route"></figure>
+            <dl class="ac-rows" id="dlv"></dl>
+          </div>
+        </section>
+        <section class="ac-sec ac-two">
+          <div><h2>Shipping Address</h2><div class="ad" id="addr"></div></div>
+          <div><h2>Contact Information</h2><dl class="ac-rows" id="ctc"></dl></div>
+        </section>
+        <section class="ac-sec" id="sNote" hidden>
+          <h2>Order Notes</h2>
+          <p class="ac-p" id="note"></p>
+        </section>
+        <section class="ac-sec" id="sRf" hidden>
+          <h2>Refund History</h2>
+          <table class="ac-rf"><thead><tr><th>Date</th><th>Type</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody id="rf"></tbody></table>
+        </section>
       </div>
-    </section>
-    <section class="ax-sec">
-      <header class="ax-sh"><span class="n"></span><h2>Shipping Address</h2></header>
-      <div class="ax-two">
-        <div class="ax-adr" id="addr"></div>
-        <div><h3 class="ax-ey">Contact Information</h3><dl class="ax-rows" id="ctc"></dl></div>
-      </div>
-    </section>
-    <section class="ax-sec" id="sNote" hidden>
-      <header class="ax-sh"><span class="n"></span><h2>Order Notes</h2></header>
-      <p class="ax-note" id="note"></p>
-    </section>
-    <section class="ax-sec" id="sRf" hidden>
-      <header class="ax-sh"><span class="n"></span><h2>Refund History</h2></header>
-      <table class="ax-rf"><thead><tr><th>Date</th><th>Type</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody id="rf"></tbody></table>
-    </section>
-    <section class="ax-sec">
-      <header class="ax-sh"><span class="n"></span><h2>Order Summary</h2></header>
-      <div class="ax-sum" id="sum"></div>
-    </section>
+    </main>
+
+    <aside class="sum ac-sum" id="sumW" hidden>
+      <div class="sum-in" id="sum"></div>
+    </aside>
   </div>
 </div>
 
