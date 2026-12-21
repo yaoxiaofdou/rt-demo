@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Details – Light Travel</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/checkout.css">
+<link rel="stylesheet" href="css/order-blocks.css">
+<link rel="stylesheet" href="css/orders.css">
+<link rel="stylesheet" href="css/order-detail.css">
+</head>
+<body data-page="cart">
+<div id="site-header"></div>
+
+<!-- copy: pages/order/detail.vue -->
+<div class="wrap" id="od">
+  <div class="od-ld od-ld-p" id="ld"><span class="ring"></span><p>Loading order details...</p></div>
+
+  <div id="pg" hidden>
+    <header class="dt-head">
+      <a class="dt-bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
+      <h1>Order <em>Details</em></h1>
+      <p class="dt-m"><span id="mNo"></span><span class="sep">&bull;</span><span id="mDt"></span><span id="mSt"></span></p>
+    </header>
+
+    <!-- where the order is: one segment per shipping status -->
+    <section class="dt-tr" id="tr" aria-label="Order status"></section>
+
+    <div class="co-w dt-w">
+      <main class="dt-main">
+        <section class="cs">
+          <header class="cs-h"><h2>Items Ordered</h2></header>
+          <ul class="oi" id="oi"></ul>
+        </section>
+        <section class="cs">
+          <div class="dv">
+            <div class="dv-t">
+              <header class="cs-h"><h2>Delivery Information</h2></header>
+              <dl class="kv" id="dlv"></dl>
+              <div id="trk"></div>
+              <header class="cs-h"><h2>Shipping Address</h2></header>
+              <div class="ad" id="addr"></div>
+            </div>
+            <figure class="route" id="route" aria-label="Shipping route"></figure>
+          </div>
+        </section>
+        <section class="cs">
+          <header class="cs-h"><h2>Contact Information</h2></header>
+          <dl class="kv kv4" id="ctc"></dl>
+        </section>
+        <section class="cs" id="sNote" hidden>
+          <header class="cs-h"><h2>Order Notes</h2></header>
+          <p class="dt-note" id="note"></p>
+        </section>
+        <section class="cs" id="sRf" hidden>
+          <header class="cs-h"><h2>Refund History</h2></header>
+          <table class="dt-tb"><thead><tr><th>Date</th><th>Type</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody id="rf"></tbody></table>
+        </section>
+      </main>
+
+      <aside class="sum dt-sum" id="sum">
+        <div class="sum-in">
+          <h2>ORDER SUMMARY</h2>
+          <dl id="sl"></dl>
+          <div class="dt-a" id="act"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="mdl" id="cxMdl" hidden>
+  <div class="mdl-in" role="dialog" aria-modal="true" aria-labelledby="cxT">
+    <h3 id="cxT">Cancel This Order?</h3>
+    <p>This action cannot be undone. The order will be permanently cancelled and you will not be able to restore it.</p>
+    <div class="mdl-a"><button class="btn btn-ghost" type="button" data-no>Keep Order</button><button class="btn btn-ink" type="button" data-yes>Yes, Cancel Order</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- review only, not part of the page -->
+<nav class="rv" id="rv" aria-label="Review states"></nav>
+
+<div id="site-footer"></div>
+<script src="js/lt-icons.js"></script>
+<script src="js/order-data.js"></script>
+<script src="js/order-blocks.js"></script>
+<script src="js/order-detail.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
    One brand moment: the outcome in the site's type next to the wheels the customer just bought,
    on the soft studio panel used across the site. Then the order in the order-detail page's blocks,
    with the shipping route from Xiamen drawn on the dotted world map.
-   cart.css: .sum .mdl .toast · checkout.css: chrome, .cs, .co-w, .ic */
+   cart.css: .sum .mdl .toast · checkout.css: chrome, .cs, .co-w, .ic · order-blocks.css: .oi .kv .ad .route .rv */
 
 /* hero */
 .pr-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:72px;align-items:center;padding:48px 0 72px;border-bottom:1px solid var(--line)}
@@ -29,7 +29,6 @@
 .pr-a .btn .ic{width:19px;height:19px;--ia:currentColor}
 .pr-a .tx{font-size:14px;font-weight:600;color:var(--muted);padding:6px 0;border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s}
 .pr-a .tx:hover{color:#c2412d;border-color:#c2412d}
-.btn .spn{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:rt .8s linear infinite}
 
 /* stage: the wheels bought, on the site's soft studio panel */
 .stage{position:relative;aspect-ratio:5/4;border-radius:var(--r-lg);background:var(--bg-soft);overflow:hidden}
@@ -50,67 +49,19 @@
 .pr-w{padding-top:16px}
 .pr-w.off{display:none}
 .pr-main .cs:last-child{border-bottom:0}
-.oi{list-style:none}
-.oi li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:24px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
-.oi li:first-child{border-top:0;padding-top:0}
-.oi .im{display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r);background:var(--bg-soft);overflow:hidden}
-.oi .im img{width:84%;height:84%;object-fit:contain;mix-blend-mode:multiply;transition:transform 1.2s var(--ease)}
-.oi li:hover .im img{transform:rotate(-20deg)}
-.oi h3{font-size:16.5px;line-height:1.4;font-weight:650}
-.oi .at{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:13px;line-height:1.55;color:var(--muted)}
-.oi .at b{font-weight:600;color:var(--ink-2)}
-.oi .mt{margin-top:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.oi .mt span+span::before{content:"·";margin:0 8px;color:#c4c7cc}
-.oi .p{font-size:18px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
-
-.dv{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:40px;align-items:stretch}
-.dv-t .cs-h:not(:first-child){margin-top:36px}
-.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
-.kv dt{font-size:13px;color:var(--muted)}
-.kv dd{margin-top:5px;font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums}
-.kv dd.mu{font-weight:500;color:var(--muted)}
-.ad b{display:block;font-size:16px;font-weight:650}
-.ad p{font-size:14.5px;line-height:1.7;color:var(--ink-2)}
-.ad .ln{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0 10px}
-.ad .ln span{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
-.ad .ln .ic{width:16px;height:16px;--ia:var(--blue)}
-
-/* route: dotted world (Natural Earth, public domain), Xiamen → destination */
-.route{position:relative;min-height:320px;border-radius:var(--r-lg);background:#f5f6f8;overflow:hidden}
-.route svg{position:absolute;inset:0;width:100%;height:100%}
-.route .arc{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
-.route.in .arc{animation:draw 1.6s .3s var(--ease) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.route .arc-t{fill:none;stroke:var(--blue);stroke-opacity:.14;stroke-width:7;stroke-linecap:round}
-.route .o{fill:var(--ink)}
-.route .d{fill:var(--blue)}
-.route .halo{fill:var(--blue);transform-box:fill-box;transform-origin:center;animation:halo 2.4s ease-out infinite}
-@keyframes halo{from{transform:scale(.6);opacity:.35}to{transform:scale(2.6);opacity:0}}
-.route .pin{position:absolute;transform:translate(-50%,calc(-100% - 12px));padding:7px 13px;border-radius:var(--pill);background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
-.route .pin.o2{background:#fff;color:var(--ink);box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}
-
 /* summary card */
 .pr-sum .sum-in dl{margin-top:20px}
 .pr-sum #vDis{color:rgba(255,255,255,.6)}
 .pr-sum.void .tot dd{color:rgba(255,255,255,.45)}
 
-.sk{display:inline-block;height:14px;border-radius:7px;background:linear-gradient(90deg,#e6e8eb,#f3f4f6,#e6e8eb) 0 0/200% 100%;animation:sh 1.2s linear infinite;vertical-align:middle}
 .pr-w.go .cs,.pr-w.go .pr-sum{animation:up .55s var(--ease) both}
 .pr-w.go .cs:nth-child(2){animation-delay:.08s}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
-
-/* review-only state switcher */
-.rv{position:fixed;left:16px;bottom:16px;z-index:95;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100% - 32px));padding:8px;border-radius:14px;background:rgba(22,24,27,.92);backdrop-filter:blur(8px);font:600 11px/1 system-ui,sans-serif}
-.rv b{width:100%;padding:2px 4px 6px;color:rgba(255,255,255,.5);font-weight:600}
-.rv a{padding:6px 8px;border-radius:7px;color:rgba(255,255,255,.75)}
-.rv a:hover{background:rgba(255,255,255,.1)}
-.rv a.on{background:#fff;color:var(--ink)}
 
 @media (max-width:1100px){
   .pr-hero{grid-template-columns:1fr;gap:40px}
   .stage{aspect-ratio:4/3;max-width:640px}
   .pr-sum{position:static;margin-top:8px}
-  .dv{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .pr-hero{padding:32px 0 48px;gap:32px}
@@ -125,9 +76,4 @@
   .stage .tk{left:18px;right:18px;bottom:72px}
   .stage figcaption b{font-size:13px}
   .stage .more span{width:44px;height:44px}
-  .oi li{grid-template-columns:80px minmax(0,1fr);gap:16px}
-  .oi .p{grid-column:2;font-size:16px}
-  .oi h3{font-size:15px}
-  .route{min-height:220px}
-  .rv{left:8px;right:8px;bottom:8px;max-width:none}
 }
