@@ -59,9 +59,10 @@ LT.route=function(el,a,opt){
  const cx=mx-dy*.28*Math.sign(dx||1),cy=my-Math.abs(dx)*.28-20;
  /* opt.left (0…1): share of the box covered on the left by a panel — the route centres in what is left */
  const L=Math.min(Math.max(opt.left||0,0),.7);
+ const air=opt.air||120; // world units of map kept above and below the route
  const cw=el.clientWidth||600,ch=el.clientHeight||320,asp=cw*(1-L)/ch;
  let vw=Math.max(Math.abs(dx)*1.7,300),vh=vw/asp;
- if(vh<Math.abs(dy)*1.8+120){vh=Math.abs(dy)*1.8+120;vw=vh*asp}
+ if(vh<Math.abs(dy)*1.8+air){vh=Math.abs(dy)*1.8+air;vw=vh*asp}
  const VW=vw/(1-L);
  /* opt.at (0…1): where the parcel is on the arc — the drawn part is behind it, the rest dashed ahead */
  const at=opt.at,lp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
@@ -78,7 +79,7 @@ LT.route=function(el,a,opt){
  const sc=Math.max(cw/VW,ch/vh),ox=(cw-VW*sc)/2,oy=(ch-vh*sc)/2;
  const px=([x,y])=>[(x-vx)*sc+ox,(y-vy)*sc+oy];
  const [ax,ay]=px(o),[bx,by]=px(d);
- el.insertAdjacentHTML('beforeend',`<span class="pin o2${at===0&&opt.img&&opt.mark!==false?' hi':''}" style="left:${ax}px;top:${ay}px">Xiamen</span><span class="pin${at===1&&opt.img?' hi':''}" style="left:${bx}px;top:${by}px">${a.city}</span>`);
+ el.insertAdjacentHTML('beforeend',`<span class="pin o2${d[0]>o[0]?' lt':''}${at===0&&opt.img&&opt.mark!==false?' hi':''}" style="left:${ax}px;top:${ay}px">Xiamen</span><span class="pin${at===1&&opt.img?' hi':''}" style="left:${bx}px;top:${by}px">${a.city}</span>`);
  /* the marker: the wheels bought (opt.img, turning while they travel) or an icon */
  if(at!=null&&opt.mark!==false){const [kx,ky]=px(bp);el.insertAdjacentHTML('beforeend',opt.img
   ?`<span class="pos wh${at>0&&at<1?' go':''}" style="left:${kx}px;top:${ky}px"><img src="${opt.img}" alt=""></span>`

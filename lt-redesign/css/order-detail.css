@@ -1,0 +1,168 @@
+/* Order Details — one idea: the wheel the customer bought rises out of the first screen, and the line that
+   runs around its rim is the order's progress. Everything below stays quiet, on one 12-column grid.
+   Type   12 · 14 · 16 · 20 · 32 · 80 (headline)     Weight 400 · 600 · 750
+   Space  8 · 16 · 24 · 32 · 48 · 64 · 96            Radius 24 panels · 16 tiles · pill buttons
+   Uses   site.css tokens · cart.css .btn .mdl .toast · checkout.css .ring .spn · order-blocks.css .route .rv */
+
+.od{--mu:var(--muted);--track:#c6cad1}
+.od-bk{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-2);transition:color .2s}
+.od-bk:hover{color:var(--blue)}
+.od-bk svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.od-ld{display:flex;align-items:center;gap:16px;min-height:50vh;font-size:16px;color:var(--mu)}
+.od-ld .ring{margin:0;width:24px;height:24px;border-width:2px}
+
+/* ---------- first screen ---------- */
+.od-h{position:relative;height:clamp(440px,calc(100vh - 300px),760px);margin:12px 12px 0;border-radius:var(--r-lg);background:var(--bg-soft);overflow:hidden}
+.od-h .od-bk{position:absolute;z-index:3;left:36px;top:28px}
+.od-t{position:relative;z-index:2;padding:56px 24px 0;text-align:center}
+.od-t h1{font-size:clamp(44px,5.6vw,80px);line-height:1;font-weight:750;letter-spacing:-.04em}
+.od-t h1 em{padding-right:.04em}
+.od-t p{margin-top:16px;font-size:16px;line-height:1.5;color:var(--mu)}
+/* the wheel and the line: placed by order-detail.js (arc) from one centre and one radius */
+.od-w{position:absolute;max-width:none;mix-blend-mode:multiply;animation:wheel 1.8s var(--ease) both}
+@keyframes wheel{from{opacity:0;transform:rotate(-50deg)}}
+.od-h.void .od-w{opacity:.3}
+.od-h.void .od-w{animation:none}
+.od-arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.od-arc path{fill:none;stroke-linecap:round}
+.od-arc .t{stroke:var(--track);stroke-width:2}
+.od-arc .p{stroke:var(--blue);stroke-width:4;stroke-dasharray:1;animation:line 1.8s var(--ease) both}
+@keyframes line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.od-arc .s{fill:var(--bg-soft);stroke:var(--track);stroke-width:2}
+.od-arc .s.on{fill:var(--blue);stroke:var(--blue)}
+.od-arc .b{fill:#fff;stroke:var(--blue);stroke-width:4;animation:bead .5s 1.3s var(--ease) both}
+.od-arc .h{fill:var(--blue);fill-opacity:.14;animation:bead .5s 1.3s var(--ease) both}
+@keyframes bead{from{opacity:0}}
+.od-st{list-style:none}
+.od-st li{position:absolute;z-index:2;font-size:14px;line-height:1.45;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}
+.od-st b{display:block;font-size:16px;font-weight:600}
+.od-st .on b{color:var(--ink)}
+.od-st .now b{color:var(--blue)}
+
+/* which order, and what to do next */
+.od-bar{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;padding:28px 0;border-bottom:1px solid var(--line)}
+.od-id b{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.od-id span{font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums}
+.od-act{display:flex;align-items:center;gap:12px 16px}
+.od-act .btn{padding:0 28px;white-space:nowrap}
+.od-act .tx{order:-1;margin-right:16px;font-size:16px;font-weight:600;color:var(--mu);white-space:nowrap;transition:color .2s}
+.od-act .tx:hover{color:var(--ink)}
+.od-act #aCx:hover{color:#c2412d}
+.od a:focus-visible,.od button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ---------- content ---------- */
+.od-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;padding-top:80px}
+.od h2{font-size:32px;line-height:1.15;font-weight:750;letter-spacing:-.025em}
+
+/* items: the wheel, its build sheet, its price */
+.od-items{grid-column:1/span 7}
+.od-it{list-style:none;margin-top:32px}
+.od-it li{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px}
+.od-it li+li{margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+.od-it .im{display:grid;place-items:center;align-self:start;aspect-ratio:1;border-radius:16px;background:var(--bg-soft)}
+.od-it .im img{width:86%;mix-blend-mode:multiply;transition:transform 1.2s var(--ease)}
+.od-it li:hover .im img{transform:rotate(-20deg)}
+.od-it .tx-c{display:flex;flex-direction:column}
+.od-it h3{font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+.od-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
+.od-f dt{font-size:14px;line-height:1.5;color:var(--mu)}
+.od-f dd{font-size:16px;line-height:1.5;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.od-f dd.mu{font-weight:400;color:var(--mu)}
+.od-f.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.od-it .od-f{margin-top:20px}
+.od-it .qp{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-top:auto;padding-top:24px;font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums}
+.od-it .qp span+span{margin-left:16px}
+.od-it .qp b{font-size:20px;font-weight:600;color:var(--ink)}
+
+/* the dark receipt */
+.od-sum{grid-column:9/span 4;padding:40px;border-radius:var(--r-lg);background:var(--dark);color:#fff}
+.od-sum h2{font-size:12px;line-height:1.5;font-weight:600;letter-spacing:.14em;color:var(--blue-on-dark)}
+.od-sum dl{display:grid;gap:16px;margin-top:32px;font-size:16px;line-height:1.5}
+.od-sum dl>div{display:flex;justify-content:space-between;gap:16px}
+.od-sum dt{color:rgba(255,255,255,.64)}
+.od-sum dd{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.od-sum .rfd dd{color:#f0a493}
+.od-sum .tot{margin-top:32px;padding-top:32px;border-top:1px solid rgba(255,255,255,.16)}
+.od-sum .tot span,.od-sum .net span{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.64)}
+.od-sum .tot b{display:block;margin-top:8px;font-size:clamp(32px,3.4vw,48px);line-height:1.05;font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.od-sum .net{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px}
+.od-sum .net b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.od-sum.off .tot b{color:rgba(255,255,255,.4);text-decoration:line-through;text-decoration-thickness:2px}
+
+/* delivery: the route across the page, the facts under it on four columns */
+.od-sec{padding-top:96px}
+.od-sec .route{height:clamp(300px,32vw,440px);min-height:0;margin-top:32px}
+.od-sec .route .pin{font-size:14px}
+.od-q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px;margin-top:32px}
+.od-ppl{margin-top:48px;padding-top:48px;border-top:1px solid var(--line)}
+.od-sec.solo .od-ppl{margin-top:0}
+.od-q h3{margin-bottom:16px;font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+.od-q .s2{grid-column:span 2}
+.od-ad{font-size:16px;line-height:1.6;color:var(--ink-2)}
+.od-ad b{font-weight:600;color:var(--ink)}
+.od-ad .ln{display:none} /* phone and e-mail stand in Contact Information beside it */
+.od-n{font-size:16px;line-height:1.6;color:var(--ink-2);white-space:pre-line}
+.route .pos.wh{width:72px;height:72px;margin:-36px 0 0 -36px}
+.route .pos.wh img{width:84%;mix-blend-mode:multiply}
+.route .pos.wh.go img{animation:turn 6s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+/* city names: the destination above its dot, Xiamen beside it, on the side the line does not leave from */
+.route .pin.hi{transform:translate(-50%,calc(-100% - 48px))}
+.od-sec .pin.o2{transform:translate(20px,-50%)}
+.od-sec .pin.o2.hi{transform:translate(52px,-50%)}
+.od-sec .pin.o2.lt{transform:translate(calc(-100% - 20px),-50%)}
+.od-sec .pin.o2.lt.hi{transform:translate(calc(-100% - 52px),-50%)}
+
+.od-rf{width:100%;margin-top:32px;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.od-rf th{padding:0 16px 16px 0;border-bottom:1px solid var(--line);text-align:left;font-size:14px;font-weight:400;color:var(--mu)}
+.od-rf td{width:25%;padding:20px 16px 20px 0;border-bottom:1px solid var(--line)}
+.od-rf .neg{color:#c2412d;font-weight:600}
+.od-end{height:112px}
+
+@media (max-width:1100px){
+  .od-h{max-height:600px}
+  .od-bar{flex-direction:column;align-items:flex-start}
+  .od-items,.od-sum{grid-column:1/-1}
+  .od-sum{margin-top:48px}
+  .od-q{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .od-it li{grid-template-columns:200px minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .od-h{height:500px;margin:8px 8px 0}
+  .od-h .od-bk{left:20px;top:20px}
+  .od-t{padding-top:72px}
+  .od-t h1{font-size:44px}
+  .od-t p{max-width:280px;margin:12px auto 0}
+  .od-st li{width:84px;font-size:12px;line-height:1.35;white-space:normal;text-align:center}
+  .od-st b{font-size:14px}
+  .od-bar{padding:24px 0}
+  .od-act{flex-direction:column;align-items:stretch;width:100%}
+  .od-act .btn{justify-content:center}
+  .od-act .btn-primary{order:-1}
+  .od-act .tx{order:0;margin:8px auto 0}
+  .od-g{padding-top:56px}
+  .od h2{font-size:24px}
+  .od .od-sum h2{font-size:12px}
+  .od-it{margin-top:24px}
+  .od-it li{grid-template-columns:minmax(0,1fr);gap:24px}
+  .od-it .im{aspect-ratio:4/3}
+  .od-it .im img{width:auto;height:88%;min-height:0;max-height:240px}
+  .od-f{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .od-sum{padding:28px 24px}
+  .od-sec{padding-top:64px}
+  .od-sec .route{height:280px;margin-top:24px}
+  .od-sec .route .pin{padding:5px 11px;font-size:12px}
+  .od-sec .pin.o2,.od-sec .pin.o2.lt{transform:translate(-50%,16px)}
+  .od-sec .pin.o2.hi,.od-sec .pin.o2.lt.hi{transform:translate(-50%,38px)}
+  .route .pos.wh{width:56px;height:56px;margin:-28px 0 0 -28px}
+  .route .pin.hi{transform:translate(-50%,calc(-100% - 38px))}
+  .od-ppl{margin-top:32px;padding-top:32px}
+  .od-ppl>div{grid-column:1/-1}
+  .od-rf thead{display:none}
+  .od-rf tr{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .od-rf td{width:auto;padding:0;border:0}
+  .od-end{height:72px}
+}
+@media (prefers-reduced-motion:reduce){
+  .od-w,.od-arc *,.route .pos.wh.go img{animation:none!important}
+}

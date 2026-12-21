@@ -9,56 +9,56 @@
 <link rel="stylesheet" href="css/cart.css">
 <link rel="stylesheet" href="css/checkout.css">
 <link rel="stylesheet" href="css/order-blocks.css">
-<link rel="stylesheet" href="css/payment.css">
 <link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/order-detail.css">
 </head>
 <body data-page="cart">
 <div id="site-header"></div>
 
 <!-- copy: pages/order/detail.vue -->
-<div class="wrap u4" id="od">
-  <a class="u4-bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
-
-  <div class="u4-ld" id="ld"><span class="ring"></span><p>Loading order details...</p></div>
+<div class="od" id="od">
+  <div class="wrap od-ld" id="ld"><span class="ring"></span><p>Loading order details...</p></div>
   <div id="pg" hidden>
-    <!-- first screen: one object. The route from Xiamen fills the card, with the wheels bought riding on it where
-         the parcel is now (the wheels on the stage instead when the order stops); a white panel floats on it with the
-         status, its sentence, the next step and the four stops. -->
-    <section class="od-cv" id="st">
-      <figure class="od-bg" id="vis"></figure>
-      <div class="od-p" id="pnl">
-        <p class="od-meta" id="meta"></p>
-        <h1 id="stT"></h1>
-        <p class="od-m" id="stS"></p>
-        <div class="pr-a" id="act"></div>
-        <ol class="trk" id="ms" aria-label="Order status"></ol>
-      </div>
+    <!-- first screen: the wheel bought, as wide as the page allows; the line around its rim is the order's progress -->
+    <section class="od-h" id="st">
+      <a class="od-bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
+      <div class="od-t" id="hd"><h1 id="stT"></h1><p id="stS"></p></div>
+      <img class="od-w" id="whl" alt="">
+      <svg class="od-arc" id="arc" aria-hidden="true"></svg>
+      <ol class="od-st" id="ms" aria-label="Order status"></ol>
     </section>
+    <div class="wrap">
+      <div class="od-bar">
+        <p class="od-id" id="meta"></p>
+        <div class="od-act" id="act"></div>
+      </div>
 
-    <div class="u4-grid">
-      <main class="u4-main">
-        <section class="u4-sec">
+      <div class="od-g">
+        <section class="od-items">
           <h2>Items Ordered</h2>
-          <ul class="u4-it" id="oi"></ul>
+          <ul class="od-it" id="oi"></ul>
         </section>
-        <section class="u4-sec" id="sDl">
+        <aside class="od-sum" id="sum"></aside>
+      </div>
+
+      <section class="od-sec" id="sDl">
+        <div id="dlB">
           <h2>Delivery Information</h2>
-          <dl class="u4-facts" id="dlv"></dl>
-        </section>
-        <section class="u4-sec u4-two">
-          <div><h2>Shipping Address</h2><div class="u4-adr" id="addr"></div></div>
-          <div><h2>Contact Information</h2><dl class="u4-facts u4-f2" id="ctc"></dl></div>
-        </section>
-        <section class="u4-sec" id="sNote" hidden>
-          <h2>Order Notes</h2>
-          <p class="u4-p" id="note"></p>
-        </section>
-        <section class="u4-sec" id="sRf" hidden>
-          <h2>Refund History</h2>
-          <table class="u4-rf"><thead><tr><th>Date</th><th>Type</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody id="rf"></tbody></table>
-        </section>
-      </main>
-      <aside class="u4-sum" id="sum"></aside>
+          <div class="route" id="hRoute"></div>
+          <dl class="od-f od-q" id="dlv"></dl>
+        </div>
+        <div class="od-q od-ppl">
+          <div><h3>Shipping Address</h3><div class="od-ad" id="addr"></div></div>
+          <div class="s2"><h3>Contact Information</h3><dl class="od-f c2" id="ctc"></dl></div>
+          <div id="sNote" hidden><h3>Order Notes</h3><p class="od-n" id="note"></p></div>
+        </div>
+      </section>
+
+      <section class="od-sec" id="sRf" hidden>
+        <h2>Refund History</h2>
+        <table class="od-rf"><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="rf"></tbody></table>
+      </section>
+      <div class="od-end"></div>
     </div>
   </div>
 </div>

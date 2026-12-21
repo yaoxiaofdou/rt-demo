@@ -4,9 +4,8 @@
    Contact Information; Order Notes; Refund History; Shipping Address; ORDER SUMMARY (Item Subtotal, Discount Amount when > 0,
    Shipping Cost, Exchange Rate, TOTAL COST, Refunded / PAID when refunded); Pay Now · Cancel Order · Confirm Receipt ·
    Complete Order · Apply After-Sale · Back to Orders. Manual (installment) orders are not drawn here yet.
-   Layout (account v4): first screen with one focal point — the production status sentence as the headline beside the
-   wheels bought, on white, the ruler under them; then 8 + 3 columns — content and the dark summary card.
-   Facts are label-over-value stacks on the grid, never label-left/value-right rows. */
+   Layout: the wheel bought fills the first screen and the line around its rim is the order's progress (arc);
+   then one 12-column grid — items with their build sheet, the dark receipt, the route across the page, the people. */
 (function(){
 const $=id=>document.getElementById(id);
 const ALL=window.LT_ORDERS;
@@ -36,59 +35,69 @@ const sDate=t=>t?new Date(t).toLocaleDateString('en-US',{weekday:'short',year:'n
 
 /* first screen */
 const head=t=>{const w=t.split(' '),l=w.pop();return (w.length?w.join(' ')+' ':'')+'<em>'+l+'</em>'};
-/* where the wheels sit on the arc: waiting at Xiamen, on the way, at the door; not paid yet = the route ahead, nothing on it */
-const AT={pending_payment:0,paid:0,pending_shipment:0,shipped:.14,in_transit:.56,customs_clearance:.84,delivered:1,completed:1};
+/* large cut-out of the first wheel. Live: the headerImg original (2690px and up) — here a normalised copy, rim radius 46% of the side */
+const large=src=>src.replace('products/','products/lg/');
+const RIM=.46;
+
+/* how far along the four stops (0 Paid … 3 Delivered) the order is; half-way = on its way to the next stop */
+const AT={pending_payment:-1,paid:0,pending_shipment:.5,shipped:1,in_transit:2,customs_clearance:2,delivered:3,completed:3};
+function arc(){
+ const s=order.order_status,box=$('st'),W=box.clientWidth,H=box.clientHeight,m=W<700,at=AT[s];
+ const g=m?18:26,hd=$('hd'),top=hd.offsetTop+hd.offsetHeight+(at===undefined?40:m?92:72)+($('stS').hidden&&!m?24:0);
+ const R=m?W*.88:Math.min(W*.4,680),cx=W/2,cy=top+R,side=R/RIM;
+ const w=$('whl');w.style.cssText=`width:${side}px;height:${side}px;left:${cx-side/2}px;top:${cy-side/2}px`;
+ const A=$('arc'),L=$('ms');A.innerHTML='';L.hidden=at===undefined;if(at===undefined)return;
+ A.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ /* the outer stops sit as far round the rim as the screen shows them with their labels */
+ const far=m?22:Math.min(54,Math.acos(1-Math.max(60,H-top-56)/(R+g))*180/Math.PI,Math.asin(Math.min(1,(cx-148)/(R+g)))*180/Math.PI),ang=[-far,-far/3,far/3,far],deg=t=>{const i=Math.min(Math.floor(t),2);return ang[i]+(ang[i+1]-ang[i])*(t-i)};
+ const pt=(d,r)=>{const a=d*Math.PI/180;return [(cx+r*Math.sin(a)).toFixed(1),(cy-r*Math.cos(a)).toFixed(1)]};
+ const Q=R+g,seg=(a,b)=>`M${pt(a,Q)} A${Q},${Q} 0 0 1 ${pt(b,Q)}`,c=(d,r,k)=>{const [x,y]=pt(d,Q);return `<circle class="${k}" cx="${x}" cy="${y}" r="${r}"/>`};
+ A.innerHTML=`<path class="t" d="${seg(ang[0],ang[3])}"/>${at>0?`<path class="p" pathLength="1" d="${seg(ang[0],deg(at))}"/>`:''}`
+  +ang.map((d,i)=>c(d,m?4:5,'s'+(i<=at?' on':''))).join('')
+  +(at>=0&&s!=='completed'?c(deg(at),m?13:18,'h')+c(deg(at),m?6:8,'b'):'');
+ [...L.children].forEach((li,i)=>{
+  const [x,y]=pt(ang[i],Q+(m?16:20)),lf=i<2,inn=i===1||i===2;
+  li.style.cssText=`left:${+x+(m?(inn?0:lf?-10:10):inn?(lf?-8:10):0)}px;top:${y}px;transform:translate(${m?'-50%,-100%':(lf?'-100%':'0')+','+(inn?'calc(-100% + 12px)':'-50%')});text-align:${m?'center':lf?'right':'left'}`;
+ });
+}
+/* the delivery map: the wheels waiting at Xiamen, on the way, at the door */
+const ON={paid:0,pending_shipment:0,shipped:.14,in_transit:.56,customs_clearance:.84,delivered:1,completed:1};
 function drawRoute(){
- const s=order.order_status,el=$('hRoute');if(!el)return;
- const p=$('pnl'),side=getComputedStyle(p).position==='absolute';
- LT.route(el,order.address_info,{at:AT[s],img:order.orderItems[0].headerImg,mark:s!=='pending_payment',done:AT[s]===1,
-  left:side?(p.offsetLeft+p.offsetWidth)/el.clientWidth:0});
+ const s=order.order_status,el=$('hRoute');
+ if(ON[s]===undefined){el.hidden=true;return}
+ LT.route(el,order.address_info,{at:ON[s],img:order.orderItems[0].headerImg,done:ON[s]===1,air:60});
 }
 function status(){
- const o=order,s=o.order_status;
+ const o=order,s=o.order_status,at=AT[s];
  $('meta').innerHTML=`<b>Order #${o.order_id}</b><span>${LT.date(o.create_time)}</span>`;
  $('stT').innerHTML=head(LT.STATUS[s]);
  $('stS').textContent=LT.MSG[s]||'';$('stS').hidden=!LT.MSG[s];
- /* the four stops, each with its icon; Delivered carries the estimate until it lands.
-    reach = stops already passed (filled, ticked); the next stop is the one in progress (ringed). */
- const reach={paid:1,pending_shipment:1,shipped:2,in_transit:2,customs_clearance:2,delivered:4,completed:4}[s];
- const M=$('ms');M.hidden=reach===undefined;
- if(reach!==undefined){
-  const steps=[['card','Paid',sd(o.pay_time)],['box','Shipped',sd(o.ship_time)],['truck',s==='customs_clearance'?'Customs Clearance':'In Transit',''],
-   ['check','Delivered',o.deliver_time?sd(o.deliver_time):o.ship_time?`Estimated Delivery<br>${sd(eta0(o.ship_time))}`:'']];
-  M.innerHTML=steps.map(([ic,l,t],k)=>`<li class="${k<reach?'done':k===reach?'now':''}"${k===reach?' aria-current="step"':''}>
-   <span class="n">${LT.ic(k<reach?'check':ic)}</span><b>${l}</b>${t?`<small>${t}</small>`:''}</li>`).join('');
- }
- /* the canvas: the route with the wheels on it for every live order; the wheels on the stage when it stops */
- const [m,...rest]=o.orderItems,v=$('vis');
- if(AT[s]!==undefined){v.className='od-bg';v.innerHTML='<div class="route" id="hRoute"></div>';requestAnimationFrame(drawRoute)}
- else{
-  v.className='od-bg stage'+(s==='cancelled'?'':' in');
-  v.innerHTML=`<img class="hero-im" src="${m.headerImg}" alt="${m.product_name}"><div class="tk"></div>
-   <figcaption><b>${m.product_name}</b>${rest.length?`<span class="more">${rest.map(r=>`<span><img src="${r.headerImg}" alt=""><i>${r.quantity}</i></span>`).join('')}</span>`:''}</figcaption>`;
- }
+ $('whl').src=large(o.orderItems[0].headerImg);$('whl').alt=o.orderItems[0].product_name;
  $('st').classList.toggle('void',s==='cancelled');
- $('st').classList.toggle('short',reach===undefined); // no stops to show: the panel hugs its content
+ /* the four stops with their dates; Delivered carries the estimate until it lands */
+ const steps=[['Paid',sd(o.pay_time)],['Shipped',sd(o.ship_time)],[s==='customs_clearance'?'Customs Clearance':'In Transit',''],
+  ['Delivered',o.deliver_time?sd(o.deliver_time):o.ship_time?`Estimated Delivery<br>${sd(eta0(o.ship_time))}`:'']];
+ $('ms').innerHTML=at===undefined?'':steps.map(([l,t],i)=>`<li class="${i<=at?'on':''}${i===at&&s!=='completed'?' now':''}"${i===at?' aria-current="step"':''}><b>${l}</b>${t}</li>`).join('');
  const b=[],tn=o.tracking_number;
- if(LT.can.pay(s)&&['paypal','alipay'].includes(o.payment_method))b.push(`<button class="btn btn-primary" type="button" id="aPay">${LT.ic('card')}Pay Now</button>`);
- if(LT.can.confirm(s))b.push(`<button class="btn btn-primary" type="button" id="aRc">${LT.ic('check')}Confirm Receipt</button>`);
- if(LT.can.complete(s))b.push(`<button class="btn btn-primary" type="button" id="aDone">${LT.ic('check')}Complete Order</button>`);
- if(tn&&!['delivered','completed','cancelled','refunded'].includes(s))b.push(`<a class="btn btn-ghost" href="https://www.17track.net/en?nums=${tn}" target="_blank" rel="noopener">${LT.ic('truck')}Track Package</a>`);
- if(LT.can.afterSale(s))b.push(`<a class="${b.length?'link':'btn btn-ghost'}" href="after-sale-apply.html?id=${o.order_id}">${b.length?'':LT.ic('shield')}Apply After-Sale</a>`);
+ if(tn&&!['delivered','completed','cancelled','refunded'].includes(s))b.push(`<a class="btn btn-ghost" href="https://www.17track.net/en?nums=${tn}" target="_blank" rel="noopener">Track Package</a>`);
+ if(LT.can.pay(s)&&['paypal','alipay'].includes(o.payment_method))b.push(`<button class="btn btn-primary" type="button" id="aPay">Pay Now</button>`);
+ if(LT.can.confirm(s))b.push(`<button class="btn btn-primary" type="button" id="aRc">Confirm Receipt</button>`);
+ if(LT.can.complete(s))b.push(`<button class="btn btn-primary" type="button" id="aDone">Complete Order</button>`);
+ if(LT.can.afterSale(s))b.push(`<a class="${b.length?'tx':'btn btn-ghost'}" href="after-sale-apply.html?id=${o.order_id}">Apply After-Sale</a>`);
  if(LT.can.cancel(s))b.push(`<button class="tx" type="button" id="aCx">Cancel Order</button>`);
  $('act').innerHTML=b.join('');$('act').hidden=!b.length;
+ arc();
 }
 
 function render(){
  const o=order,s=o.order_status,cur=o.currency||'USD';
  status();
- $('oi').innerHTML=o.orderItems.map(it=>`<li><span class="im"><img src="${it.headerImg}" alt=""></span>
-  <div><h3>${it.product_name}</h3>${it.parsed_attrs&&it.parsed_attrs.length?`<p class="at">${it.parsed_attrs.map(a=>`<span>${a.attr_name}: <b>${a.value}</b></span>`).join('')}</p>`:''}
-  <p class="mt">Quantity: ${it.quantity} · Unit Price: ${LT.money(it.price)}</p></div>
-  <p class="p">${LT.money(it.total_price,cur)}</p></li>`).join('');
- /* delivery: facts in rows; the route map beside them only while shipping */
+ $('oi').innerHTML=o.orderItems.map(it=>{const n=(it.parsed_attrs||[]).length;return `<li><span class="im"><img src="${it.headerImg}" alt=""></span>
+  <div class="tx-c"><h3>${it.product_name}</h3>${n?`<dl class="od-f${n%3===0?'':' c2'}">${it.parsed_attrs.map(a=>row(a.attr_name,a.value)).join('')}</dl>`:''}
+  <p class="qp"><span><span>Quantity: ${it.quantity}</span><span>Unit Price: ${LT.money(it.price)}</span></span><b>${LT.money(it.total_price,cur)}</b></p></div></li>`}).join('');
+ /* delivery: the route across the page, its facts under it; before payment and after a cancel only the people */
  const tn=o.tracking_number,noDl=['pending_payment','cancelled'].includes(s);
- $('sDl').hidden=noDl;
+ $('dlB').hidden=noDl;$('sDl').classList.toggle('solo',noDl);if(!noDl)drawRoute();
  $('dlv').innerHTML=row('Shipping Method',o.delivery_info.shipping_option)
   +row('Tracking Number',tn||'Not yet shipped',!tn)
   +row('Shipment Date',o.ship_time?sDate(o.ship_time):'N/A',!o.ship_time)
@@ -99,7 +108,7 @@ function render(){
   +row('Phone Number',(o.delivery_info&&o.delivery_info.phone)||o.address_info.phone)+row('E-mail',c.email||o.address_info.email);
  const n=o.order_notes||o.remark;$('sNote').hidden=!n;$('note').textContent=n||'';
  const rf=o.refunds||[];$('sRf').hidden=!rf.length;
- $('rf').innerHTML=rf.map(r=>`<tr><td>${rDate(r.refunded_at)}</td><td>${refundTitle(r)}</td><td class="r neg">- ${r.currency} ${Number(r.amount).toFixed(2)}</td>
+ $('rf').innerHTML=rf.map(r=>`<tr><td>${rDate(r.refunded_at)}</td><td>${refundTitle(r)}</td><td class="neg">- ${r.currency} ${Number(r.amount).toFixed(2)}</td>
   <td><span class="sw ${r.status==='completed'?'ref':'warn'}"><i></i>${r.status==='completed'?'Refunded':'Processing'}</span></td></tr>`).join('');
  /* summary: the confirmation page's dark card; the exchange rate only when it is not dollars */
  const refunded=rf.filter(r=>r.status==='completed').reduce((t,r)=>t+Number(r.amount),0);
@@ -124,7 +133,7 @@ $('act').addEventListener('click',e=>{
  if(t.id==='aRc')busy(t,()=>{order.order_status='delivered';order.deliver_time=new Date().toISOString();LT.toast('Receipt confirmed successfully');render()});
  if(t.id==='aDone')busy(t,()=>{order.order_status='completed';LT.toast('Order completed successfully');render()});
 });
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(order&&AT[order.order_status]!==undefined)drawRoute()},150)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(order){arc();if(!$('dlB').hidden)drawRoute()}},150)});
 
 /* review-only switcher */
 const RV=['loading'].concat(Object.keys(base));
