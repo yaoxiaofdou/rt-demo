@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment Result – Light Travel</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/checkout.css">
+<link rel="stylesheet" href="css/payment.css">
+</head>
+<body data-page="cart">
+<div id="site-header"></div>
+
+<header class="wrap ct-head co-head">
+  <ol class="stp" aria-label="Checkout steps">
+    <li class="done"><span>01</span>SHOPPING CART</li>
+    <li class="done"><span>02</span>ORDER CONFIRMATION</li>
+    <li class="now" aria-current="step"><span>03</span>PAYMENT RESULT</li>
+  </ol>
+  <div class="ct-ht">
+    <h1>Payment <em>Result</em></h1>
+  </div>
+</header>
+
+<div class="wrap pr-w" id="prW">
+  <section class="rs" id="rs" aria-live="polite">
+    <span class="mk" id="mk" aria-hidden="true"></span>
+    <h2 id="rsH"></h2>
+    <p id="rsP"></p>
+    <div class="rs-a" id="rsA"></div>
+    <a class="link rs-l" href="products.html">Continue Shopping</a>
+  </section>
+
+  <aside class="sum pr-sum" id="prSum">
+    <div class="sum-in">
+      <dl>
+        <div><dt>Order Number</dt><dd id="vNo"></dd></div>
+        <div class="tot"><dt id="lAmt">Amount Paid</dt><dd id="vAmt"></dd></div>
+      </dl>
+      <div id="sumA"></div>
+    </div>
+    <a class="link cs-l" href="products.html">Continue Shopping</a>
+  </aside>
+</div>
+
+<div class="mdl" id="cxMdl" hidden>
+  <div class="mdl-in" role="dialog" aria-modal="true" aria-labelledby="cxT">
+    <h3 id="cxT">Cancel This Order?</h3>
+    <p>This action cannot be undone. The order will be permanently cancelled and you will not be able to restore it.</p>
+    <div class="mdl-a"><button class="btn btn-ghost" type="button" id="cxNo">Keep Order</button><button class="btn btn-ink" type="button" id="cxYes">Yes, Cancel Order</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- review only, not part of the page: switch between the states the live page can show -->
+<nav class="rv" id="rv" aria-label="Review states"></nav>
+
+<div id="site-footer"></div>
+<script src="js/payment.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

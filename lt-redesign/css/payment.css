@@ -1,0 +1,81 @@
+/* Checkout · Payment result — the third step. Same grid, header and dark summary card as the
+   cart and order confirmation, so the three pages read as one flow. The outcome is stated on the
+   left in plain type; the card on the right holds the order number, the amount and the next action.
+   cart.css supplies .ct-head, .sum, .mdl, .toast, .pays; checkout.css supplies .stp, .ring. */
+
+.pr-w{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:72px;align-items:start;padding-top:56px;padding-bottom:140px}
+.pr-w.solo{grid-template-columns:minmax(0,1fr)}
+.pr-w.solo .pr-sum{display:none}
+
+/* outcome statement */
+.rs{max-width:560px;padding-top:8px}
+.mk{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;color:#fff;background:var(--blue)}
+.mk svg{width:26px;height:26px}
+.mk.ok{background:var(--blue)}
+.mk.warn{background:#c48a1f}
+.mk.bad{background:#c2412d}
+.mk.info{background:var(--ink-2)}
+.mk.wait{background:none}
+.mk.wait .ring{width:56px;height:56px;border-width:3px}
+.mk svg path{stroke-dasharray:40;stroke-dashoffset:0}
+.mk.in{animation:mk-in .5s var(--ease) both}
+.mk.in svg path{animation:mk-draw .5s .18s var(--ease) both}
+@keyframes mk-in{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes mk-draw{from{stroke-dashoffset:40}}
+
+.rs h2{margin-top:28px;font-size:clamp(28px,2.6vw,38px);line-height:1.15;font-weight:750;letter-spacing:-.025em}
+.rs>p{margin-top:12px;font-size:17px;line-height:1.6;color:var(--muted)}
+.rs-a{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.rs-a:empty{display:none}
+.rs-l{display:none;margin-top:40px}
+.pr-w.solo .rs-l{display:inline-flex}
+
+/* summary card: the cart's card, holding this order */
+.pr-sum dl{margin-top:0}
+.pr-sum dl>div:first-child{border-top:0;padding-top:0}
+.pr-sum #vNo{font-size:14px;letter-spacing:.02em;text-align:right;overflow-wrap:anywhere}
+.pr-sum dl>div:first-child{gap:16px}
+.pr-sum dt{white-space:nowrap}
+.pr-sum .tot dt{color:rgba(255,255,255,.6)}
+.pr-sum.void .tot dd{color:rgba(255,255,255,.45)}
+.pr-sum .btn{margin-top:28px;height:56px}
+.pr-sum .btn-w{background:#fff;color:var(--ink)}
+.pr-sum .btn-w:hover{background:#e9ebee}
+.pr-sum .tx{display:block;width:100%;margin-top:14px;padding:10px 0;font-size:14px;font-weight:600;color:rgba(255,255,255,.6);text-align:center;transition:color .2s}
+.pr-sum .tx:hover{color:#f0a493}
+.pr-sum .tx:disabled{opacity:.5;cursor:not-allowed}
+.btn .spn{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:rt .8s linear infinite}
+
+/* loading rows */
+.sk{display:inline-block;height:14px;border-radius:7px;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.16),rgba(255,255,255,.08)) 0 0/200% 100%;animation:sk 1.2s linear infinite}
+.tot .sk{height:30px;border-radius:10px}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* card rows ease in once the order has loaded */
+.pr-sum.in dl>div{animation:up .45s var(--ease) both}
+.pr-sum.in dl>div+div{animation-delay:.08s}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+
+/* review-only state switcher */
+.rv{position:fixed;left:16px;bottom:16px;z-index:95;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100% - 32px));padding:8px;border-radius:14px;background:rgba(22,24,27,.92);backdrop-filter:blur(8px);font:600 11px/1 system-ui,sans-serif}
+.rv b{width:100%;padding:2px 4px 6px;color:rgba(255,255,255,.5);font-weight:600}
+.rv a{padding:6px 8px;border-radius:7px;color:rgba(255,255,255,.75)}
+.rv a:hover{background:rgba(255,255,255,.1)}
+.rv a.on{background:#fff;color:var(--ink)}
+
+@media (max-width:1100px){
+  .pr-w{grid-template-columns:1fr;gap:40px;padding-top:40px}
+  .pr-sum{position:static;max-width:560px}
+}
+@media (max-width:760px){
+  .pr-w{padding-top:32px;padding-bottom:120px}
+  .mk,.mk.wait .ring{width:48px;height:48px}
+  .mk svg{width:22px;height:22px}
+  .rs h2{margin-top:22px}
+  .rs>p{font-size:16px}
+  .rs-l{margin-top:28px}
+  .rs-a .btn{flex:1;justify-content:center}
+  .pr-sum dl>div:first-child{flex-direction:column;align-items:flex-start;gap:6px}
+  .pr-sum #vNo{text-align:left}
+  .rv{left:8px;right:8px;bottom:8px;max-width:none}
+}

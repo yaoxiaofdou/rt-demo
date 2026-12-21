@@ -114,7 +114,7 @@ function proceed(){
  if(!validate())return;
  $('ovl').hidden=false;let i=0;$('ovlT').textContent=steps[0];
  const tk=setInterval(()=>{i++;if(i<steps.length){$('ovlT').textContent=steps[i];return}
-  clearInterval(tk);setTimeout(()=>{$('ovl').hidden=true;toast('Redirecting to payment...')},700)},1100);
+  clearInterval(tk);setTimeout(()=>{location.href='payment-result.html'},700) // the live page goes to PayPal, which returns to /order/payment-result},1100);
 }
 $('go').addEventListener('click',proceed);$('go2').addEventListener('click',proceed);
 
