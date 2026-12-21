@@ -36,7 +36,7 @@
       <h2 class="h2">Browse the test reports below to see exactly how we push carbon fibre past its limits.</h2>
       <p>This page documents the tests we run in-house: impact resistance drops, vertical and lateral stiffness measurement, fatigue cycling, air-leak integrity, spoke-hole pull-out and more. Each protocol is built around international cycling safety standards, and samples from every production batch are re-tested, so the wheel you unbox performs like the one we validated.</p>
     </div>
-    <div class="ts" id="recs"></div>
+    <div class="tl" id="tl"><ol id="tlL"></ol><div class="tl-p" id="tlP"></div></div>
   </div>
 </section>
 
@@ -90,11 +90,10 @@ window.LT_FAQ=[
 const plus='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg>';
 document.getElementById('faq').innerHTML=LT_FAQ.map(([q,a],i)=>`<div class="acc-item ${i?'':'open'}"><button class="acc-q">${q}<span class="pm">${plus}</span></button><div class="acc-a"><div><p>${a}</p><a class="link" href="service.html#testing-faq">Read more</a></div></div></div>`).join('');
 const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
-/* photo = previewimg, title, description: GET /website/review/list. The figure is a fixed value per slug, taken from that report; no figure = photo only */
-document.getElementById('recs').innerHTML=LT_TESTS.map(testCard).join('');
 renderProducts(document.getElementById('products'));
 </script>
 <script src="js/press.js"></script>
+<script src="js/test-list.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
