@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/cart.css">
 <link rel="stylesheet" href="css/checkout.css">
 <link rel="stylesheet" href="css/order-blocks.css">
+<link rel="stylesheet" href="css/payment.css">
 <link rel="stylesheet" href="css/account.css">
 </head>
 <body data-page="cart">
@@ -20,16 +21,17 @@
 
   <div class="u4-ld" id="ld"><span class="ring"></span><p>Loading order details...</p></div>
   <div id="pg" hidden>
-    <!-- first screen, one focal point: where the order is, said in the production sentence, beside the wheels bought -->
-    <section class="u4-hero" id="st">
-      <div class="u4-hero-t">
-        <p class="u4-meta" id="meta"></p>
-        <p class="u4-lb" id="stL"></p>
+    <!-- first screen: the payment result page's hero, as approved — the status in the site's type beside the wheels bought -->
+    <section class="pr-hero od-hero" id="st">
+      <div class="pr-l">
+        <span class="bd" id="bd" aria-hidden="true"></span>
         <h1 id="stT"></h1>
+        <p class="pr-m" id="stS"></p>
+        <dl class="pr-kv" id="kv"></dl>
         <ol class="u4-ms" id="ms" aria-label="Order status"></ol>
-        <div class="u4-act" id="act"></div>
+        <div class="pr-a" id="act"></div>
       </div>
-      <figure class="u4-pr" id="pr"></figure>
+      <figure class="stage" id="stage"></figure>
     </section>
 
     <div class="u4-grid">

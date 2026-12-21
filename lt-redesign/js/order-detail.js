@@ -35,12 +35,17 @@ const row=(k,v,mu)=>`<div><dt>${k}</dt><dd${mu?' class="mu"':''}>${v}</dd></div>
 const sDate=t=>t?new Date(t).toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'}):'';
 const MAP=['shipped','in_transit','customs_clearance']; // the route is news only while the wheels are moving
 
-/* status: the word above, the production sentence as the headline (the word itself when there is no sentence),
-   the milestones, the next step */
+/* status: the payment result's hero — badge, the status with its last word in italic, the production sentence,
+   the order number, the four stops, the actions */
+const BD={pending_payment:['warn','card'],paid:['','box'],pending_shipment:['','box'],shipped:['','truck'],in_transit:['','truck'],
+ customs_clearance:['','truck'],delivered:['','check'],completed:['','check'],cancelled:['bad','x'],refunding:['info','refund'],refunded:['info','refund']};
+const head=t=>{const w=t.split(' '),l=w.pop();return (w.length?w.join(' ')+' ':'')+'<em>'+l+'</em>'};
 function status(){
- const o=order,s=o.order_status,msg=LT.MSG[s],dot=`<i class="dot ${LT.tone(s)}"></i>`;
- $('stL').innerHTML=msg?dot+LT.STATUS[s]:'';$('stL').hidden=!msg;
- $('stT').innerHTML=msg||dot+LT.STATUS[s];
+ const o=order,s=o.order_status,[tone,icon]=BD[s]||['info','info'];
+ const bd=$('bd');bd.className='bd '+tone;bd.innerHTML=LT.ic(icon);void bd.offsetWidth;bd.classList.add('in');
+ $('stT').innerHTML=head(LT.STATUS[s]);
+ $('stS').textContent=LT.MSG[s]||'';$('stS').hidden=!LT.MSG[s];
+ $('kv').innerHTML=`<div><dt>Order Number</dt><dd>#${o.order_id}</dd></div><div><dt>&nbsp;</dt><dd class="mu">${LT.date(o.create_time)}</dd></div>`;
  /* Paid, Shipped, In Transit (relabelled during customs), Delivered with the estimate until it lands */
  const reach={paid:0,pending_shipment:0,shipped:1,in_transit:2,customs_clearance:2,delivered:3,completed:3}[s];
  const M=$('ms');M.hidden=reach===undefined;
@@ -50,25 +55,26 @@ function status(){
   M.innerHTML=steps.map(([l,t],k)=>`<li class="${k<reach?'done':k===reach?'now':''}"${k===reach?' aria-current="step"':''}>
    <b>${l}</b>${t?`<small>${t}</small>`:''}</li>`).join('');
  }
+ /* the wheels bought, on the studio panel — the payment result's stage */
+ const [m,...rest]=o.orderItems,st=$('stage');
+ st.className='stage';
+ st.innerHTML=`<img class="hero-im" src="${m.headerImg}" alt="${m.product_name}"><div class="tk"></div>
+  <figcaption><b>${m.product_name}</b>${rest.length?`<span class="more">${rest.map(r=>`<span><img src="${r.headerImg}" alt=""><i>${r.quantity}</i></span>`).join('')}</span>`:''}</figcaption>`;
+ $('st').classList.toggle('void',s==='cancelled');
+ if(s!=='cancelled'){void st.offsetWidth;st.classList.add('in')}
  const b=[],tn=o.tracking_number;
- if(LT.can.pay(s)&&['paypal','alipay'].includes(o.payment_method))b.push(`<button class="btn btn-primary" type="button" id="aPay">Pay Now</button>`);
- if(LT.can.confirm(s))b.push(`<button class="btn btn-primary" type="button" id="aRc">Confirm Receipt</button>`);
- if(LT.can.complete(s))b.push(`<button class="btn btn-primary" type="button" id="aDone">Complete Order</button>`);
- if(tn&&!['delivered','completed','cancelled','refunded'].includes(s))b.push(`<a class="btn btn-ghost" href="https://www.17track.net/en?nums=${tn}" target="_blank" rel="noopener">Track Package</a>`);
- if(LT.can.afterSale(s))b.push(`<a class="btn btn-ghost" href="after-sale-apply.html?id=${o.order_id}">Apply After-Sale</a>`);
- if(LT.can.cancel(s))b.push(`<button class="u4-tx" type="button" id="aCx">Cancel Order</button>`);
+ if(LT.can.pay(s)&&['paypal','alipay'].includes(o.payment_method))b.push(`<button class="btn btn-primary" type="button" id="aPay">${LT.ic('card')}Pay Now</button>`);
+ if(LT.can.confirm(s))b.push(`<button class="btn btn-primary" type="button" id="aRc">${LT.ic('check')}Confirm Receipt</button>`);
+ if(LT.can.complete(s))b.push(`<button class="btn btn-primary" type="button" id="aDone">${LT.ic('check')}Complete Order</button>`);
+ if(tn&&!['delivered','completed','cancelled','refunded'].includes(s))b.push(`<a class="btn btn-ghost" href="https://www.17track.net/en?nums=${tn}" target="_blank" rel="noopener">${LT.ic('truck')}Track Package</a>`);
+ if(LT.can.afterSale(s))b.push(`<a class="${b.length?'link':'btn btn-ghost'}" href="after-sale-apply.html?id=${o.order_id}">${b.length?'':LT.ic('shield')}Apply After-Sale</a>`);
+ if(LT.can.cancel(s))b.push(`<button class="tx" type="button" id="aCx">Cancel Order</button>`);
  $('act').innerHTML=b.join('');$('act').hidden=!b.length;
 }
 
 function render(){
  const o=order,s=o.order_status,cur=o.currency||'USD';
- $('meta').innerHTML=`<b>Order #${o.order_id}</b><span>${LT.date(o.create_time)}</span>`;
- $('st').className='u4-hero '+LT.tone(s);
  status();
- /* the wheels bought: the first item large, the rest as small thumbnails with the count */
- const [it,...more]=o.orderItems;
- $('pr').innerHTML=`<img src="${it.headerImg}" alt=""><div class="tk"></div>
-  <figcaption><b>${it.product_name}${it.quantity>1?` ×${it.quantity}`:''}</b>${more.length?`<span>${more.map(r=>`<img src="${r.headerImg}" alt="">`).join('')}+${more.reduce((t,r)=>t+r.quantity,0)}</span>`:''}</figcaption>`;
  $('oi').innerHTML=o.orderItems.map(it=>`<li><span class="im"><img src="${it.headerImg}" alt=""></span>
   <div><h3>${it.product_name}</h3>${it.parsed_attrs&&it.parsed_attrs.length?`<p class="at">${it.parsed_attrs.map(a=>`<span>${a.attr_name}: <b>${a.value}</b></span>`).join('')}</p>`:''}
   <p class="mt">Quantity: ${it.quantity} · Unit Price: ${LT.money(it.price)}</p></div>

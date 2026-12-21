@@ -448,40 +448,19 @@
 .u4-ld{display:flex;align-items:center;gap:16px;padding:48px 0;font-size:var(--f16);color:var(--mu)}
 .u4-ld .ring{margin:0;width:24px;height:24px;border-width:2px}
 
-/* first screen: one focal point. Text on 7 columns, the wheels on 5, white page, no panel */
-.u4-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding:48px 0 64px;border-bottom:1px solid var(--line)}
-.u4-hero-t{grid-column:1/span 7;min-width:0}
-.u4-meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--f14);color:var(--mu);font-variant-numeric:tabular-nums}
-.u4-meta b{font-weight:600;color:var(--ink)}
-.u4-lb{display:flex;align-items:center;gap:12px;margin-top:48px;font-size:var(--f16);font-weight:600;color:var(--blue)}
-.u4-hero.ok .u4-lb{color:#1f7a4a}.u4-hero.warn .u4-lb{color:#8a5a0a}.u4-hero.off .u4-lb,.u4-hero.ref .u4-lb{color:var(--mu)}
-.u4-hero h1{margin-top:16px;max-width:13em;font-size:var(--f48);line-height:1.08;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
-.u4-lb[hidden]+h1{margin-top:48px}
-.u4-hero h1 .dot{display:inline-block;width:14px;height:14px;margin:0 16px .3em 0;vertical-align:middle}
+/* first screen: payment.css .pr-hero/.stage as approved; only the stops are added */
+.od-hero{padding-top:32px}
+.od-hero .pr-kv dd.mu{font-weight:400;color:var(--mu);letter-spacing:0}
 .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--blue)}
-.dot.go{box-shadow:0 0 0 4px rgba(47,109,181,.16)}
-.dot.ok{background:var(--green)}.dot.warn{background:#c48a1f}.dot.off{background:#b3b7bd}.dot.ref{background:var(--ink)}.dot.bad{background:#c2412d}
-.u4-ms{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px}
-.u4-ms li{padding-top:16px;border-top:2px solid var(--line);font-size:var(--f14);color:var(--mu)}
+.u4-ms{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.u4-ms li{padding-top:14px;border-top:2px solid var(--line);font-size:var(--f14);color:var(--mu)}
 .u4-ms li.done,.u4-ms li.now{border-top-color:var(--blue)}
-.u4-ms b{display:block;font-size:var(--f16);font-weight:600;color:var(--mu)}
+.u4-ms b{display:block;font-size:var(--f14);font-weight:600;color:var(--mu)}
 .u4-ms li.done b{color:var(--ink)}
 .u4-ms li.now b{color:var(--blue)}
-.u4-ms small{display:block;margin-top:8px;font-size:var(--f14);line-height:1.45;font-variant-numeric:tabular-nums}
-.u4-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:48px}
-.u4-act .btn{height:48px;padding:0 24px;font-size:var(--f16)}
-.u4-tx{font-size:var(--f14);font-weight:600;color:var(--mu);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c9cdd3}
-.u4-tx:hover{color:var(--ink)}
-
-/* the wheels bought: product photo on the white page, the ruler under them (the one signature) */
-.u4-pr{grid-column:8/span 5;min-width:0}
-.u4-pr>img{display:block;width:100%;max-width:520px;margin:0 auto;aspect-ratio:1;object-fit:contain;animation:roll 1.4s var(--ease) both}
-.u4-pr .tk{margin-top:24px}
-.u4-pr figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;font-size:var(--f14);color:var(--mu)}
-.u4-pr figcaption b{font-weight:600;color:var(--ink)}
-.u4-pr figcaption span{display:flex;align-items:center;gap:8px;flex:none;font-weight:600}
-.u4-pr figcaption span img{width:40px;height:40px;object-fit:contain;border:1px solid var(--line);border-radius:var(--rs)}
-.u4-hero.off .u4-pr>img{opacity:.4;filter:grayscale(1)}
+.u4-ms small{display:block;margin-top:4px;font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}
+.od-hero .pr-a .btn{height:52px;padding:0 24px}
+.od-hero .pr-a .tx:hover{color:#c2412d;border-color:#c2412d}
 
 /* 12-column body: 8 content + 4 summary */
 .u4-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
@@ -542,25 +521,12 @@
 .u4-sum.off .tot b{color:rgba(255,255,255,.4);text-decoration:line-through;text-decoration-thickness:2px}
 
 @media (max-width:1100px){
-  .u4-hero{grid-template-columns:1fr;row-gap:48px}.u4-hero-t,.u4-pr{grid-column:1}
-  .u4-pr>img{max-width:360px}
   .u4-grid{display:block}
   .u4-sum{position:static;margin-top:16px}
   .u4-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
   .u4{--f48:32px;--f24:20px}
-  .u4-hero{padding:32px 0 48px}
-  .u4-meta{flex-direction:column;gap:4px}
-  .u4-lb{margin-top:32px}.u4-lb[hidden]+h1{margin-top:32px}
-  .u4-ms{margin-top:32px}.u4-act{margin-top:32px}
-  .u4-pr>img{max-width:260px}
-  .u4-act{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
-  .u4-act .btn-primary{grid-column:1/-1}
-  .u4-act .btn{padding:0 12px;font-size:var(--f14)}
-  .u4-tx{grid-column:1/-1}
-  .u4-act .btn{justify-content:center}
-  .u4-tx{justify-self:center;margin-top:8px}
   .u4-ms{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin-top:24px}
   .u4-sec{padding:32px 0}
   .u4-sec h2{margin-bottom:24px}
@@ -575,3 +541,4 @@
   .u4-sum{padding:24px}
 }
 .u4-map .pin{font-size:var(--f12)}
+@media (max-width:760px){.u4-ms{grid-template-columns:1fr 1fr;row-gap:20px}}
