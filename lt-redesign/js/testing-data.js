@@ -31,15 +31,20 @@ window.LT_TESTS=[
   desc:'A rim must tolerate inflation pressure during setup and riding. This matters most for tubeless use, where the tire and rim interface must hold pressure reliably.',
   k:'120',u:'psi',cap:'Every Light Travel road and gravel rim is fitted with a 28c tire and inflated to 120 psi.'}
 ];
-/* Products = the models named in the test reports (copy from the live category cards) */
+/* Products: GET /website/show-product/list, ids picked in the back office (relatedShowIds of page type 3; empty = the site's ranking).
+   No link between a test and a product exists in the interfaces, so cards carry no test tag. */
 window.LT_PRODUCTS=[
- {name:'LTC WR25-50 Disc 700C Aero Carbon Wheelset, 50mm Depth',price:'USD 939+',fly:'969+/-20g',std:'1093+/-20g',img:'products/wr25-50.webp',test:1},
+ {name:'LTC WR25-50 Disc 700C Aero Carbon Wheelset, 50mm Depth',price:'USD 939+',fly:'969+/-20g',std:'1093+/-20g',img:'products/wr25-50.webp'},
  {name:'LTC WG32-45 Disc 700C Wide Gravel Carbon Wheelset, 32mm IW',price:'USD 859+',fly:'1273+/-20g',std:'1333+/-20g',img:'p-wg32-45.webp'},
- {name:'LTC WG32-45 Disc 700C Wide Gravel Carbon Rim, 32mm IW',price:'USD 249+',fly:'365+/-10g',std:'395+/-10g',img:'p-wg32-45-rim.webp',test:9}
+ {name:'LTC WG32-45 Disc 700C Wide Gravel Carbon Rim, 32mm IW',price:'USD 249+',fly:'365+/-10g',std:'395+/-10g',img:'p-wg32-45-rim.webp'}
 ];
 window.renderProducts=function(el){
-  el.innerHTML=LT_PRODUCTS.map(p=>pcCard(p,p.test!=null?[String(p.test+1).padStart(2,'0'),LT_TESTS[p.test].chip]:null)).join('');
+  el.innerHTML=LT_PRODUCTS.map(p=>pcCard(p)).join('');
 };
 window.testPhoto=t=>`assets/tests/${t.img.replace(/^t-|\.\w+$/g,'')}.webp`;
+/* A figure is shown only while the live report still says it. The list interface returns each report's content, so an edited report
+   drops the figure by itself instead of showing an old number. */
+const plain=s=>new DOMParser().parseFromString(s,'text/html').body.textContent.replace(/[\s\u00a0●]+/g,'');
+window.checkFigures=(tests,contentOf)=>tests.map(t=>t.k&&plain(contentOf(t)||'').includes(plain(t.cap))?t:{...t,k:''});
 /* test card; full = with description and figure (testing page), otherwise photo and title (report page) */
 window.testCard=(t,full)=>`<a class="tc rv" href="testing-detail.html?t=${t.slug}"><div class="ph"><img src="${testPhoto(t)}" alt="${t.title}" loading="lazy"${t.pos?` style="object-position:${t.pos}"`:''}></div><div class="tx"><h3>${t.title}</h3>${full?`<p>${t.desc}</p>${t.k?`<div class="f"><b>${t.k}<small>${t.u}</small></b><span>${t.cap}</span></div>`:''}`:''}</div></a>`;

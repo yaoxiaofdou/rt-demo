@@ -79,6 +79,7 @@
 <div id="site-footer"></div>
 <script src="js/catalog.js"></script>
 <script src="js/testing-data.js"></script>
+<script src="js/testing-content.js"></script>
 <script>
 window.LT_FAQ=[
  ['What tests do your carbon wheels undergo before release?','Every rim and wheelset design passes a full battery of in-house lab tests before it reaches riders: impact resistance, vertical and lateral stiffness, fatigue (repeated-load) cycling, rim air-leak integrity, spoke-hole pull-out strength, and inflation pressure validation. Production batches are then sample-tested to the same protocols so the wheel you receive performs like the one we validated.'],
@@ -90,8 +91,8 @@ window.LT_FAQ=[
 const plus='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg>';
 document.getElementById('faq').innerHTML=LT_FAQ.map(([q,a],i)=>`<div class="acc-item ${i?'':'open'}"><button class="acc-q">${q}<span class="pm">${plus}</span></button><div class="acc-a"><div><p>${a}</p><a class="link" href="service.html#testing-faq">Read more</a></div></div></div>`).join('');
 const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
-/* photo = previewimg, title, description: GET /website/review/list. The figure is a fixed value per slug, taken from that report; no figure = photo only */
-document.getElementById('recs').innerHTML=LT_TESTS.map(t=>testCard(t,1)).join('');
+/* photo = previewimg, title, description: GET /website/review/list. Figures are fixed per slug and checked against the report's content */
+document.getElementById('recs').innerHTML=checkFigures(LT_TESTS,t=>LT_REVIEW[t.slug].content).map(t=>testCard(t,1)).join('');
 renderProducts(document.getElementById('products'));
 </script>
 <script src="js/press.js"></script>
