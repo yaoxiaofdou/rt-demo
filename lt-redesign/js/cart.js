@@ -53,6 +53,7 @@ document.addEventListener('click',e=>{
  const q=e.target.closest('[data-q]');if(q){const it=items.find(i=>i.id==q.dataset.id);it.qty=Math.max(1,it.qty+(+q.dataset.q));render();return}
  const r=e.target.closest('[data-rm]');if(r){pend=+r.dataset.rm;$('mdl').hidden=false;return}
  if(e.target.closest('[data-x]')||e.target.id==='mdl'){$('mdl').hidden=true;return}
+ if(e.target.id==='pay'){location.href='order-confirmation.html';return}
  if(e.target.id==='rmok'){items=items.filter(i=>i.id!==pend);$('mdl').hidden=true;render();
    const t=$('toast');t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400);return}
 });
