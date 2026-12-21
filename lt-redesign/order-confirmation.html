@@ -12,39 +12,44 @@
 <body data-page="cart">
 <div id="site-header"></div>
 
-<header class="wrap ct-head co-head">
-  <nav class="crumbs"><a href="cart.html">SHOPPING CART</a><span class="sep">/</span><span class="cur">ORDER CONFIRMATION</span></nav>
-  <ol class="steps" aria-label="Checkout steps">
-    <li class="done"><a href="cart.html"><span class="sn">01</span>SHOPPING CART</a></li>
-    <li class="cur" aria-current="step"><span class="sn">02</span>ORDER CONFIRMATION</li>
-    <li><span class="sn">03</span>PAYMENT RESULT</li>
-  </ol>
-  <div class="ct-ht">
-    <h1>Order <em>Confirmation</em></h1>
-    <p>Please review your order details before proceeding to payment</p>
+<!-- 1 · dark inset hero, steps drawn on the measuring ruler -->
+<section class="co-hero on-dark">
+  <div class="bgp ph"><img src="assets/contact/prod-truing.webp" alt=""></div>
+  <div class="wrap co-hg">
+    <nav class="crumbs"><a href="cart.html">SHOPPING CART</a><span class="sep">/</span><span class="cur">ORDER CONFIRMATION</span></nav>
+    <p class="eyebrow">02 / 03 · Order Confirmation</p>
+    <h1 class="h-display">Order <em>Confirmation</em></h1>
+    <p class="lead-1">Please review your order details before proceeding to payment</p>
+    <ol class="rul" aria-label="Checkout steps">
+      <li class="done"><a href="cart.html"><i></i><span>01</span>SHOPPING CART</a></li>
+      <li class="now" aria-current="step"><i></i><span>02</span>ORDER CONFIRMATION</li>
+      <li><i></i><span>03</span>PAYMENT RESULT</li>
+    </ol>
   </div>
-</header>
+</section>
 
 <div class="wrap co-w">
   <form class="co-main" id="coForm" novalidate>
 
     <section class="cs" id="s-contact">
-      <header class="cs-h"><span class="cs-n">01</span><h2>Contact Information</h2></header>
-      <p class="fl-l">Type *</p>
-      <div class="typ" role="radiogroup" aria-label="Type">
-        <label class="tc"><input type="radio" name="ctype" value="individual" checked><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.9 3.8-6 7.5-6s6.6 2.1 7.5 6"/></svg></i><span>Individual</span></label>
-        <label class="tc"><input type="radio" name="ctype" value="company"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V5.5L12 3v17M12 9h8v11M4 20h17M7 8h2M7 11.5h2M7 15h2M15 12.5h2M15 16h2"/></svg></i><span>Company</span></label>
-      </div>
-      <div class="g2">
-        <div class="fd"><label for="cName" id="lName">Name *</label><input id="cName" autocomplete="name"><p class="er"></p></div>
-        <div class="fd"><label for="cCompany" id="lCompany">Company Name</label><input id="cCompany" autocomplete="organization"><p class="er"></p></div>
-        <div class="fd"><label for="cEmail">E-mail *</label><input id="cEmail" type="email" autocomplete="email"><p class="hint">For order confirmation and tracking.</p><p class="er"></p></div>
+      <header class="cs-h"><span class="cs-n">01</span><h2>Contact <em>Information</em></h2></header>
+      <div class="cs-b">
+        <p class="fl-l">Type *</p>
+        <div class="seg lt typ" role="radiogroup" aria-label="Type">
+          <label><input type="radio" name="ctype" value="individual" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.9 3.8-6 7.5-6s6.6 2.1 7.5 6"/></svg>Individual</span></label>
+          <label><input type="radio" name="ctype" value="company"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V5.5L12 3v17M12 9h8v11M4 20h17M7 8h2M7 11.5h2M7 15h2M15 12.5h2M15 16h2"/></svg>Company</span></label>
+        </div>
+        <div class="g2">
+          <div class="fd"><label for="cName" id="lName">Name *</label><input id="cName" autocomplete="name"><p class="er"></p></div>
+          <div class="fd"><label for="cCompany" id="lCompany">Company Name</label><input id="cCompany" autocomplete="organization"><p class="er"></p></div>
+          <div class="fd sp"><label for="cEmail">E-mail *</label><input id="cEmail" type="email" autocomplete="email"><p class="hint">For order confirmation and tracking.</p><p class="er"></p></div>
+        </div>
       </div>
     </section>
 
     <section class="cs" id="s-delivery">
-      <header class="cs-h"><span class="cs-n">02</span><h2>Your Delivery Information</h2></header>
-      <div class="g2">
+      <header class="cs-h"><span class="cs-n">02</span><h2>Your Delivery <em>Information</em></h2></header>
+      <div class="cs-b g2">
         <div class="fd"><label for="dCountry">Country *</label><select id="dCountry"><option value="" selected disabled hidden></option></select><p class="er"></p></div>
         <div class="fd"><label for="dCity">City *</label><input id="dCity" autocomplete="address-level2"><p class="er"></p></div>
         <div class="fd"><label for="dState">State/Province/Region *</label><input id="dState" autocomplete="address-level1"><p class="er"></p></div>
@@ -55,53 +60,61 @@
     </section>
 
     <section class="cs" id="s-ship">
-      <header class="cs-h"><span class="cs-n">03</span><h2>Shipping Option *</h2><span class="spin" id="shipSpin" hidden></span></header>
-      <div class="opts" id="shipOpts" role="radiogroup" aria-label="Shipping Option"></div>
-      <p class="er" id="shipEr"></p>
-      <div class="tr" id="transit" hidden><p id="trTime"></p><p id="trPrice"></p></div>
-      <p class="ins"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2.5 4 4.8v4.6c0 3.8 2.6 6.7 6 8.1 3.4-1.4 6-4.3 6-8.1V4.8z"/><path d="m7.3 10 1.9 1.9 3.6-3.7"/></svg>Your order has been covered by insurance for any essential damage or loss</p>
+      <header class="cs-h"><span class="cs-n">03</span><h2>Shipping <em>Option</em> *</h2><span class="spin" id="shipSpin" hidden></span></header>
+      <div class="cs-b">
+        <div class="ls" id="shipOpts" role="radiogroup" aria-label="Shipping Option"></div>
+        <p class="er" id="shipEr"></p>
+        <div class="tr" id="transit" hidden><p id="trTime"></p><p id="trPrice"></p></div>
+        <p class="ins"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2.5 4 4.8v4.6c0 3.8 2.6 6.7 6 8.1 3.4-1.4 6-4.3 6-8.1V4.8z"/><path d="m7.3 10 1.9 1.9 3.6-3.7"/></svg>Your order has been covered by insurance for any essential damage or loss</p>
+      </div>
     </section>
 
     <section class="cs" id="s-pay">
-      <header class="cs-h"><span class="cs-n">04</span><h2>Payment Option</h2></header>
-      <div class="opts" role="radiogroup" aria-label="Payment Option">
-        <label class="op pm"><input type="radio" name="pay" value="paypal" checked><i class="rd"></i>
-          <span class="pm-ic"><svg viewBox="0 0 24 24"><path fill="#003087" d="M8.3 21H4.6c-.3 0-.5-.3-.4-.5L7 3.4c0-.3.3-.4.6-.4h6.1c2.9 0 4.8 1.6 4.4 4.3-.5 3.4-2.9 5-6 5H9.7l-1 6.6c0 .3-.2.4-.4.4z"/><path fill="#009cde" d="M19.4 8.1c-.6 3.4-3 5.3-6.2 5.3h-1.4l-1 6.2c0 .2-.2.4-.5.4H8l.2-1.3 1-6.6h2.3c3.2 0 5.6-1.7 6.1-5 .1-.5.1-1 0-1.4 1.2.6 2 1.5 1.8 2.4z"/></svg></span>
-          <span class="op-b"><b>PayPal</b></span>
-          <span class="pays lt"><span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span></span>
-        </label>
+      <header class="cs-h"><span class="cs-n">04</span><h2>Payment <em>Option</em></h2></header>
+      <div class="cs-b">
+        <div class="ls" role="radiogroup" aria-label="Payment Option">
+          <label class="li"><input type="radio" name="pay" value="paypal" checked><i class="rd"></i>
+            <span class="pm-ic"><svg viewBox="0 0 24 24"><path fill="#003087" d="M8.3 21H4.6c-.3 0-.5-.3-.4-.5L7 3.4c0-.3.3-.4.6-.4h6.1c2.9 0 4.8 1.6 4.4 4.3-.5 3.4-2.9 5-6 5H9.7l-1 6.6c0 .3-.2.4-.4.4z"/><path fill="#009cde" d="M19.4 8.1c-.6 3.4-3 5.3-6.2 5.3h-1.4l-1 6.2c0 .2-.2.4-.5.4H8l.2-1.3 1-6.6h2.3c3.2 0 5.6-1.7 6.1-5 .1-.5.1-1 0-1.4 1.2.6 2 1.5 1.8 2.4z"/></svg></span>
+            <span class="li-b"><b>PayPal</b></span>
+            <span class="pays lt"><span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span></span>
+          </label>
+        </div>
       </div>
     </section>
 
     <section class="cs" id="s-notes">
-      <header class="cs-h"><span class="cs-n">05</span><h2>Order Notes</h2></header>
-      <div class="fd"><label for="oNotes">Add any special instructions or notes for your order</label><textarea id="oNotes" rows="4" maxlength="1200"></textarea><p class="cnt"><span id="nCnt">0</span> / 1200</p></div>
+      <header class="cs-h"><span class="cs-n">05</span><h2>Order <em>Notes</em></h2></header>
+      <div class="cs-b">
+        <div class="fd"><label for="oNotes">Add any special instructions or notes for your order</label><textarea id="oNotes" rows="4" maxlength="1200"></textarea><p class="cnt"><span id="nCnt">0</span> / 1200</p></div>
+      </div>
     </section>
   </form>
 
-  <aside class="sum co-sum" id="coSum">
-    <div class="sum-in">
-      <button class="sm-tg" id="smTg" type="button" aria-expanded="false" aria-controls="smBody"><h2>ORDER SUMMARY</h2><span class="sm-t" id="smT"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 6 4 4 4-4"/></svg></button>
-      <h2 class="sm-h">ORDER SUMMARY</h2>
+  <aside class="co-sum" id="coSum">
+    <div class="sh">
+      <button class="sm-tg" id="smTg" type="button" aria-expanded="false" aria-controls="smBody"><span class="eyebrow">ORDER SUMMARY</span><span class="sm-t" id="smT"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 6 4 4 4-4"/></svg></button>
+      <p class="eyebrow sm-h">ORDER SUMMARY</p>
       <div class="sm-b" id="smBody">
         <p class="ol-h">Order List</p>
-        <ul class="ol" id="ol"></ul>
-        <dl>
+        <ol class="ol" id="ol"></ol>
+        <div class="tkd"></div>
+        <dl class="ln">
           <div><dt>Item Subtotal</dt><dd id="vSub"></dd></div>
           <div><dt>Discount Amount</dt><dd id="vDis"></dd></div>
           <div><dt>Shipping Cost</dt><dd id="vShip"></dd></div>
-          <div class="tot"><dt>TOTAL COST</dt><dd id="vTot"></dd></div>
         </dl>
+        <div class="tt"><p>TOTAL COST</p><b id="vTot"></b></div>
         <div class="cxy">
           <p class="cur-l">Which currency to use for settlement *</p>
-          <div class="seg" id="seg" role="radiogroup" aria-label="Which currency to use for settlement"></div>
-          <div class="cv">
-            <div><p>Real-time Exchange Rate</p><b id="vRate"></b></div>
-            <div><p>Total Amount After Conversion</p><b class="big" id="vConv"></b></div>
-          </div>
+          <div class="seg dk" id="seg" role="radiogroup" aria-label="Which currency to use for settlement"></div>
+          <dl class="cv">
+            <div><dt>Real-time Exchange Rate</dt><dd id="vRate"></dd></div>
+            <div><dt>Total Amount After Conversion</dt><dd class="big" id="vConv"></dd></div>
+          </dl>
         </div>
       </div>
-      <button class="btn btn-primary full go" id="go" type="button">PROCEED TO CHECKOUT</button>
+      <button class="btn btn-primary full go" id="go" type="button">PROCEED TO CHECKOUT <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <div class="pays"><span>PayPal</span><span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span></div>
     </div>
     <a class="link cs-l" href="products.html">Continue Shopping</a>
   </aside>
@@ -111,6 +124,7 @@
 
 <div class="mdl" id="addrMdl" hidden>
   <div class="mdl-in" role="dialog" aria-modal="true" aria-labelledby="addrT">
+    <span class="mdl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-5.9 7-11.5A7 7 0 0 0 5 9.5C5 15.1 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
     <h3 id="addrT">Use Default Address?</h3>
     <p>Do you want to use the default shipping address?</p>
     <div class="mdl-a"><button class="btn btn-ghost" type="button" id="addrNo">No</button><button class="btn btn-primary" type="button" id="addrYes">Yes</button></div>

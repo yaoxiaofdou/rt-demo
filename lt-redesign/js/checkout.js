@@ -22,7 +22,7 @@ const st={ship:null,cur:'USD',disc:0};
 
 /* order list */
 $('ol').innerHTML=items.map((it,i)=>`<li>
- <span class="im"><img src="assets/${it.img}" alt=""></span>
+ <span class="ix">${String(i+1).padStart(2,'0')}</span><span class="im"><img src="assets/${it.img}" alt=""></span>
  <div><h3>${it.name}</h3><p class="q">Quantity: ${it.qty}</p>
   <button class="tg" type="button" aria-expanded="false" aria-controls="det${i}" aria-label="Show item options"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 4.5 3 3 3-3"/></svg>${it.det.length}</button></div>
  <p class="pr2">${usd(it.price*it.qty)}<small>${usd(it.price)} / each</small></p>
@@ -51,11 +51,11 @@ function shipEmpty(){
 let shipT;
 function loadShip(){
  if(!$('dCountry').value){shipEmpty();return}
- $('shipSpin').hidden=false;$('shipOpts').innerHTML='<div class="op sk"></div><div class="op sk"></div>';
+ $('shipSpin').hidden=false;$('shipOpts').innerHTML='<div class="li sk"></div><div class="li sk"></div>';
  clearTimeout(shipT);shipT=setTimeout(()=>{
   $('shipSpin').hidden=true;
-  $('shipOpts').innerHTML=quotes.map((q,i)=>`<label class="op"><input type="radio" name="ship" value="${q.id}" ${i===0?'checked':''}><i class="rd"></i>
-   <span class="op-b"><b>${q.name}</b><span>~${q.days} days</span></span><span class="op-p">${usd(q.fee)}</span></label>`).join('');
+  $('shipOpts').innerHTML=quotes.map((q,i)=>`<label class="li"><input type="radio" name="ship" value="${q.id}" ${i===0?'checked':''}><i class="rd"></i>
+   <span class="li-b"><b>${q.name}</b><span>~${q.days} days</span></span><span class="li-p">${usd(q.fee)}</span></label>`).join('');
   pickShip(quotes[0].id);
  },650);
 }
