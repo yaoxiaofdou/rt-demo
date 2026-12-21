@@ -5,16 +5,11 @@
 const $=id=>document.getElementById(id);
 const FILTERS=[['all','All Orders'],['pending_payment','Pending Payment'],['pending_shipment','Pending Shipment'],['shipped','Shipped'],['in_transit','In Transit'],
  ['customs_clearance','Customs Clearance'],['delivered','Delivered'],['completed','Completed'],['cancelled','Cancelled'],['refunding','Refunding'],['refunded','Refunded']];
-const STAGES=['pending_shipment','shipped','in_transit','customs_clearance','delivered','completed'];
 const PER=4;
 const orders=window.LT_ORDERS.map(o=>Object.assign({},o));
 let sel='all',page=1;
 
 $('flt').innerHTML=FILTERS.map(([v,l])=>`<li><button type="button" data-f="${v}">${l}</button></li>`).join('');
-
-/* progress: one segment per shipping status, from paid to completed */
-const bar=s=>{const i=STAGES.indexOf(s==='paid'?'pending_shipment':s);
- return i<0?'':`<div class="pb" role="img" aria-label="${LT.STATUS[s]}">${STAGES.map((_,k)=>`<i class="${k<i||s==='completed'?'d':k===i?'c':''}" style="--k:${k}"></i>`).join('')}</div>`};
 
 function card(o){
  const s=o.order_status,b=[];
@@ -24,7 +19,6 @@ function card(o){
  if(LT.can.afterSale(s))b.push(`<a class="btn btn-ghost" href="after-sale-apply.html?id=${o.order_id}">Apply After-Sale</a>`);
  return `<article class="oc ${LT.tone(s)}" data-go="${o.order_id}">
   <header class="oc-h"><div><h3>Order #${o.order_id}</h3><p>${LT.date(o.create_time)}</p></div>${LT.chip(s)}</header>
-  ${bar(s)}
   <ul class="oi oc-i">${LT.items(o.orderItems,o.currency)}</ul>
   <footer class="oc-f">
    <dl class="oc-t"><div><dt>Subtotal:</dt><dd>${LT.money(o.total_amount)}</dd></div><div><dt>Shipping:</dt><dd>${LT.money(o.shipping_fee)}</dd></div>

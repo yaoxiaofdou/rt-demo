@@ -16,6 +16,8 @@ const base={pending_payment:0,paid:0,pending_shipment:0,shipped:1,in_transit:1,c
 function sample(s){
  const o=JSON.parse(JSON.stringify(ALL[base[s]]));o.order_status=s;
  if(['pending_payment','paid','pending_shipment','cancelled'].includes(s)){o.tracking_number=null;o.ship_time=null}
+ if(s!=='pending_payment'&&s!=='cancelled'&&!o.pay_time)o.pay_time=new Date(new Date(o.create_time).getTime()+6e5).toISOString();
+ if(s==='delivered')o.deliver_time='2026-12-16T14:10:00';
  if(s==='refunding')o.refunds=[{refunded_at:'2026-10-30T09:00:00',source:'after_sale',service_type:'refund_only',currency:'USD',amount:464,status:'processing'}];
  return o;
 }
@@ -28,12 +30,25 @@ const rDate=t=>t?new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'s
 const eta=t=>{if(!t)return'Calculating...';const d=new Date(t);d.setDate(d.getDate()+10);
  return d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})};
 
+/* status: the live status sentence, then four milestones with the times the order document carries.
+   Customs is not a fixed stop (the back office can move an order from customs back to transit), so it
+   relabels the third milestone instead of being a step of its own. Completed is the customer's or the
+   15-day auto confirmation after delivery, not a shipping stop: it shows in the chip and the sentence. */
+const sd=t=>t?new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):'';
 function track(s){
- const el=$('tr'),i=STAGES.indexOf(s==='paid'?'pending_shipment':s);
- if(i<0){el.hidden=true;return}
+ const el=$('tr'),o=order;
+ if(s==='pending_payment'||!LT.MSG[s]){el.hidden=true;return}
  el.hidden=false;
- el.innerHTML=`<div class="pb dt-pb">${STAGES.map((_,k)=>`<i class="${k<i||s==='completed'?'d':k===i?'c':''}" style="--k:${k}"></i>`).join('')}</div>
-  <ol>${STAGES.map((x,k)=>`<li class="${k<i||s==='completed'?'done':''} ${k===i?'now':''}"${k===i?' aria-current="step"':''}>${LT.STATUS[x]}</li>`).join('')}</ol>`;
+ const reach={paid:0,pending_shipment:0,shipped:1,in_transit:2,customs_clearance:2,delivered:3,completed:3}[s];
+ let ms='';
+ if(reach!==undefined){
+  const steps=[['Paid',sd(o.pay_time)],['Shipped',sd(o.ship_time)],[s==='customs_clearance'?'Customs Clearance':'In Transit',''],
+   ['Delivered',o.deliver_time?sd(o.deliver_time):o.ship_time?`Estimated Delivery<br>${eta(o.ship_time)}`:'']];
+  ms=`<ol class="ms">${steps.map(([l,t],k)=>`<li class="${k<reach?'done':k===reach?'now':''}"${k===reach?' aria-current="step"':''}>
+   <span class="mk">${k<=reach?LT.ic('check'):''}</span><b>${l}</b>${t?`<small>${t}</small>`:''}</li>`).join('')}</ol>`;
+ }
+ el.className='dt-st '+LT.tone(s);
+ el.innerHTML=`<p class="dt-sm">${LT.MSG[s]}</p>${ms}`;
 }
 
 function render(){
@@ -84,7 +99,7 @@ $('act').addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.id==='aPay')busy(t,()=>location.href='payment-result.html?s=paid'); // live: goes to the PayPal approval link
  if(t.id==='aCx')cx.open();
- if(t.id==='aRc')busy(t,()=>{order.order_status='delivered';LT.toast('Receipt confirmed successfully');render()});
+ if(t.id==='aRc')busy(t,()=>{order.order_status='delivered';order.deliver_time=new Date().toISOString();LT.toast('Receipt confirmed successfully');render()});
  if(t.id==='aDone')busy(t,()=>{order.order_status='completed';LT.toast('Order completed successfully');render()});
 });
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(order)LT.route($('route'),order.address_info,{done:['delivered','completed'].includes(order.order_status)})},150)});

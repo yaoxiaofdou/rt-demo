@@ -1,6 +1,6 @@
 /* Order Details — account page, full site chrome. The order's blocks as on the payment result page,
-   a segmented bar as its shipping progress (one segment per live status), the cart's dark summary card holding
-   the totals and the actions. order-blocks.css: .oi .kv .ad .route · orders.css: .st .pb .od-ld */
+   the live status sentence with four milestones (Paid, Shipped, In Transit, Delivered), the cart's dark summary card holding
+   the totals and the actions. order-blocks.css: .oi .kv .ad .route · orders.css: .st .od-ld */
 
 .od-ld-p{padding:72px 0 360px}
 .dt-head{padding-top:40px;padding-bottom:36px}
@@ -12,14 +12,24 @@
 .dt-m #mNo{color:var(--ink);font-weight:650;overflow-wrap:anywhere}
 .dt-m #mSt{margin-left:8px}
 
-/* progress: the list page's segmented bar, larger, with each status under its segment */
-.dt-tr{margin-bottom:8px;padding:4px 0 36px;border-bottom:1px solid var(--line)}
-.dt-pb{margin-top:0;gap:6px}
-.dt-pb i{height:6px;border-radius:3px}
-.dt-tr ol{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:14px}
-.dt-tr li{font-size:13.5px;line-height:1.35;color:#9a9ea5}
-.dt-tr li.done{color:var(--ink-2)}
-.dt-tr li.now{color:var(--blue);font-weight:650}
+/* status: one sentence, then four milestones on the studio panel.
+   done = blue disc with a check · now = the latest reached, blue disc with a soft halo · ahead = white ring */
+.dt-st{margin-bottom:16px;padding:32px 36px 34px;border-radius:var(--r-lg);background:var(--bg-soft);animation:up .5s var(--ease) both}
+.dt-sm{font-size:clamp(20px,1.8vw,24px);line-height:1.35;font-weight:700;letter-spacing:-.012em;color:var(--ink)}
+.dt-st.off .dt-sm{color:var(--muted)}
+.ms{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px}
+.ms li{position:relative;padding-top:40px;padding-right:16px}
+.ms li::before{content:"";position:absolute;top:13px;left:34px;right:8px;height:2px;border-radius:1px;background:repeating-linear-gradient(90deg,#c9cdd3 0 6px,transparent 6px 11px)}
+.ms li:last-child::before{display:none}
+.ms li.done::before{background:var(--blue)}
+.ms .mk{position:absolute;top:0;left:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #c9cdd3}
+.ms .mk .ic{width:15px;height:15px;stroke-width:2.4;--ia:#fff;color:#fff;stroke:#fff}
+.ms li.done .mk,.ms li.now .mk{background:var(--blue);border-color:var(--blue)}
+.ms li.now .mk{box-shadow:0 0 0 6px rgba(47,109,181,.16)}
+.ms b{display:block;font-size:15.5px;font-weight:650;color:#8d9197}
+.ms li.done b{color:var(--ink)}
+.ms li.now b{color:var(--blue)}
+.ms small{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
 
 .dt-w{padding-top:8px}
 .dt-main{min-width:0}
@@ -63,10 +73,11 @@
   .dt-m{flex-direction:column;align-items:flex-start;gap:6px}
   .dt-m .sep{display:none}
   .dt-m #mSt{margin:6px 0 0}
-  .dt-tr{padding-bottom:28px}
-  .dt-tr ol{display:block}
-  .dt-tr li{display:none}
-  .dt-tr li.now{display:block;text-align:left;padding:0}
+  .dt-st{padding:24px 20px 22px;border-radius:var(--r)}
+  .ms{grid-template-columns:1fr;margin-top:22px}
+  .ms li{padding:3px 0 22px 44px;min-height:28px}
+  .ms li:last-child{padding-bottom:0}
+  .ms li::before{top:34px;bottom:4px;left:13px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,#c9cdd3 0 6px,transparent 6px 11px)}
   .kv4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dt-tb thead{display:none}
   .dt-tb tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}

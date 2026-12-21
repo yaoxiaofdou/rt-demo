@@ -1,6 +1,6 @@
 /* My Orders — account page, full site chrome. Sibling of the cart and checkout:
    hairline filter list, white bordered order cards with the order's products on the studio panel,
-   and a slim segmented bar as the order's progress from paid to completed.
+   status chips; progress lives on the order detail page only.
    order-blocks.css: .oi .sk .rv · cart.css: .em .mdl .toast · checkout.css: .ring .spn */
 
 .od-head{padding-top:56px;padding-bottom:44px}
@@ -35,15 +35,6 @@
 .st.warn{background:#fbf3e3;color:#7a520c}.st.warn i{background:#c48a1f}
 .st.off{color:var(--muted)}.st.off i{background:#b3b7bd}
 .st.ref i{background:var(--ink-2)}
-
-/* progress: six slim segments, one per shipping status; done in blue, the current one half filled */
-.pb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:22px}
-.pb i{position:relative;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
-.pb i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--blue);transform:scaleX(0);transform-origin:left;animation:seg .5s calc(var(--k) * .08s + .15s) var(--ease) forwards}
-.pb i.d::after{--to:1}
-.pb i.c::after{--to:.5}
-.pb i:not(.d):not(.c)::after{display:none}
-@keyframes seg{to{transform:scaleX(var(--to))}}
 
 .oc-i{margin-top:22px}
 .oc-i li{grid-template-columns:88px minmax(0,1fr) auto;gap:20px;padding:18px 0}

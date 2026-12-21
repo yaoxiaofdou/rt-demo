@@ -16,6 +16,12 @@ LT.STATUS={pending_payment:'Pending Payment',paid:'Paid',pending_shipment:'Pendi
 LT.tone=s=>s==='pending_payment'?'warn':['delivered','completed'].includes(s)?'ok':['cancelled'].includes(s)?'off':['refunding','refunded'].includes(s)?'ref':'go';
 LT.chip=s=>`<span class="st ${LT.tone(s)}"><i></i>${LT.STATUS[s]||s}</span>`;
 
+/* one sentence per status — verbatim from pages/order/payment-result/index.vue (statusMessage and its blocks) */
+LT.MSG={paid:'Your order has been paid and is being processed.',pending_shipment:'Your order is being prepared for shipment.',
+ shipped:'Your order has been shipped.',in_transit:'Your order is on its way to you.',customs_clearance:'Your order is going through customs clearance.',
+ delivered:'Your order has been delivered.',completed:'Your order has been completed.',cancelled:'This order has been cancelled.',
+ refunding:'Your refund request is being processed. Please allow 3\u20115 business days.',refunded:'Your order has been refunded successfully.'};
+
 /* the rules of the live pages */
 LT.can={
  pay:s=>s==='pending_payment',
