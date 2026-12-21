@@ -9,24 +9,24 @@
 <link rel="stylesheet" href="css/cart.css">
 <link rel="stylesheet" href="css/checkout.css">
 <link rel="stylesheet" href="css/order-blocks.css">
-<link rel="stylesheet" href="css/orders.css">
+<link rel="stylesheet" href="css/account.css">
 </head>
 <body data-page="cart">
 <div id="site-header"></div>
 
 <!-- copy: pages/order/index.vue -->
-<header class="wrap od-head">
-  <h1>My <em>Orders</em></h1>
-  <p>Manage your orders and track their status</p>
-</header>
+<div class="wrap ax">
+  <header class="ax-mh">
+    <div>
+      <h1>My <em>Orders</em></h1>
+      <p>Manage your orders and track their status</p>
+    </div>
+    <p class="ax-ct" aria-live="polite"><span class="ax-num" id="ctN">00</span><span class="ax-ey" id="ctL">All Orders</span></p>
+  </header>
 
-<div class="wrap od-w">
-  <nav class="od-f" aria-labelledby="fT">
-    <h2 id="fT">ORDER STATUS</h2>
-    <ul id="flt"></ul>
-  </nav>
+  <nav class="ax-tabs" aria-label="ORDER STATUS"><ul id="flt"></ul></nav>
 
-  <main class="od-l" id="list" aria-live="polite"></main>
+  <main id="list" aria-live="polite"></main>
 </div>
 
 <div class="mdl" id="cxMdl" hidden>

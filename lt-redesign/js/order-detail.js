@@ -1,4 +1,4 @@
-/* Order Details — copy, blocks, summary lines, actions and their rules verbatim from pages/order/detail.vue:
+/* Order Details v2 — copy, blocks, summary lines, actions and their rules verbatim from pages/order/detail.vue:
    ORDER DETAILS · Order # • date · status; Items Ordered; Delivery Information (Shipping Method, Tracking Number /
    "Not yet shipped", Shipment Date / N/A, Estimated Delivery = ship_time + 10 days / "Calculating...", Track Package → 17track);
    Contact Information; Order Notes; Refund History; Shipping Address; ORDER SUMMARY (Item Subtotal, Discount Amount when > 0,
@@ -30,38 +30,61 @@ const rDate=t=>t?new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'s
 const eta=t=>{if(!t)return'Calculating...';const d=new Date(t);d.setDate(d.getDate()+10);
  return d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})};
 
-/* status: the live status sentence, then four milestones with the times the order document carries.
-   Customs is not a fixed stop (the back office can move an order from customs back to transit), so it
-   relabels the third milestone instead of being a step of its own. Completed is the customer's or the
-   15-day auto confirmation after delivery, not a shipping stop: it shows in the chip and the sentence. */
+const num=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const big=(n,c)=>`<span class="ax-num"><span class="ax-cur">${c||'USD'}</span>${num(n)}</span>`;
 const sd=t=>t?new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):'';
-function track(s){
- const el=$('tr'),o=order;
- if(s==='pending_payment'||!LT.MSG[s]){el.hidden=true;return}
- el.hidden=false;
+const head=t=>{const w=t.split(' '),l=w.pop();return (w.length?w.join(' ')+' ':'')+'<em>'+l+'</em>'};
+
+/* hero: the status is the headline, then the live sentence, the milestones and the next step.
+   Milestones: Paid, Shipped, In Transit (relabelled during customs — the back office can move an order
+   from customs back to transit), Delivered with the estimate until it lands. Completed is a confirmation,
+   not a shipping stop, so it is the headline only. */
+function hero(){
+ const o=order,s=o.order_status,cur=o.currency||'USD';
+ $('mNo').textContent='Order #'+o.order_id;$('mDt').textContent=LT.date(o.create_time);
+ $('hT').innerHTML=head(LT.STATUS[s]);
+ $('hero').className='ax-hero '+LT.tone(s);
+ $('hS').innerHTML=s==='pending_payment'
+  ?`<div class="ax-due"><span class="ax-ey">TOTAL COST</span>${big(o.converted_total,cur)}</div>`
+  :`<p class="ax-msg">${LT.MSG[s]||''}</p>`;
  const reach={paid:0,pending_shipment:0,shipped:1,in_transit:2,customs_clearance:2,delivered:3,completed:3}[s];
- let ms='';
+ const M=$('ms');M.hidden=reach===undefined;
  if(reach!==undefined){
   const steps=[['Paid',sd(o.pay_time)],['Shipped',sd(o.ship_time)],[s==='customs_clearance'?'Customs Clearance':'In Transit',''],
-   ['Delivered',o.deliver_time?sd(o.deliver_time):o.ship_time?`Estimated Delivery<br>${eta(o.ship_time)}`:'']];
-  ms=`<ol class="ms">${steps.map(([l,t],k)=>`<li class="${k<reach?'done':k===reach?'now':''}"${k===reach?' aria-current="step"':''}>
-   <span class="mk">${k<=reach?LT.ic('check'):''}</span><b>${l}</b>${t?`<small>${t}</small>`:''}</li>`).join('')}</ol>`;
+   ['Delivered',o.deliver_time?sd(o.deliver_time):o.ship_time?`Estimated Delivery<br>${sd(eta0(o.ship_time))}`:'']];
+  M.innerHTML=steps.map(([l,t],k)=>`<li class="${k<reach?'done':k===reach?'now':''}"${k===reach?' aria-current="step"':''}>
+   <b>${k<=reach?LT.ic('check'):''}${l}</b>${t?`<small>${t}</small>`:''}</li>`).join('');
  }
- el.className='dt-st '+LT.tone(s);
- el.innerHTML=`<p class="dt-sm">${LT.MSG[s]}</p>${ms}`;
+ /* stage: the first wheel big, the rest as thumbnails */
+ const [it,...rest]=o.orderItems;
+ $('stage').innerHTML=`<img src="${it.headerImg}" alt="">${it.quantity>1?`<span class="q">×${it.quantity}</span>`:''}<div class="tk"></div>
+  <figcaption><b>${it.product_name}</b>${rest.length?`<span class="more">${rest.map(r=>`<span><img src="${r.headerImg}" alt="">${r.quantity>1?`<i>${r.quantity}</i>`:''}</span>`).join('')}</span>`:''}</figcaption>`;
+ /* actions: the next step filled, the rest outlined */
+ const b=[],tn=o.tracking_number;
+ if(LT.can.pay(s)&&['paypal','alipay'].includes(o.payment_method))b.push(`<button class="btn btn-primary" type="button" id="aPay">${LT.ic('card')}Pay Now</button>`);
+ if(LT.can.confirm(s))b.push(`<button class="btn btn-primary" type="button" id="aRc">${LT.ic('check')}Confirm Receipt</button>`);
+ if(LT.can.complete(s))b.push(`<button class="btn btn-primary" type="button" id="aDone">${LT.ic('check')}Complete Order</button>`);
+ if(tn&&!['delivered','completed','cancelled','refunded'].includes(s))b.push(`<a class="btn btn-ghost" href="https://www.17track.net/en?nums=${tn}" target="_blank" rel="noopener">${LT.ic('truck')}Track Package</a>`);
+ if(LT.can.cancel(s))b.push(`<button class="btn btn-ghost" type="button" id="aCx">${LT.ic('x')}Cancel Order</button>`);
+ if(LT.can.afterSale(s))b.push(`<a class="btn btn-ghost" href="after-sale-apply.html?id=${o.order_id}">${LT.ic('shield')}Apply After-Sale</a>`);
+ $('act').innerHTML=b.join('');$('act').hidden=!b.length;
 }
+const eta0=t=>{const d=new Date(t);d.setDate(d.getDate()+10);return d};
 
 function render(){
  const o=order,s=o.order_status,cur=o.currency||'USD';
- $('mNo').textContent='Order #'+o.order_id;$('mDt').textContent=LT.date(o.create_time);$('mSt').innerHTML=LT.chip(s);
- track(s);
- $('oi').innerHTML=LT.items(o.orderItems,cur);
- const tn=o.tracking_number;
- $('dlv').innerHTML=`<div><dt>Shipping Method</dt><dd>${o.delivery_info.shipping_option}</dd></div>
-  <div><dt>Tracking Number</dt>${tn?`<dd>${tn}</dd>`:'<dd class="mu">Not yet shipped</dd>'}</div>
+ hero();
+ $('oi').innerHTML=o.orderItems.map(it=>`<li><span class="im"><img src="${it.headerImg}" alt=""></span>
+  <div><h3>${it.product_name}</h3>${it.parsed_attrs&&it.parsed_attrs.length?`<p class="at">${it.parsed_attrs.map(a=>`<span>${a.attr_name}<b>${a.value}</b></span>`).join('')}</p>`:''}
+  <p class="mt">Quantity: ${it.quantity} &nbsp;·&nbsp; Unit Price: ${LT.money(it.price)}</p></div>
+  <p class="p">${LT.money(it.total_price,cur)}</p></li>`).join('');
+ /* delivery: the route, the tracking number large, the facts in rows */
+ const tn=o.tracking_number,noDl=['pending_payment','cancelled'].includes(s);
+ $('sDl').hidden=noDl;
+ $('dlv').innerHTML=`<span class="ax-ey">Tracking Number</span>${tn?`<span class="ax-num">${tn}</span>`:'<span class="ax-num mu">Not yet shipped</span>'}
+  <dl class="ax-rows"><div><dt>Shipping Method</dt><dd>${o.delivery_info.shipping_option}</dd></div>
   <div><dt>Shipment Date</dt><dd${o.ship_time?'':' class="mu"'}>${LT.date(o.ship_time)}</dd></div>
-  <div><dt>Estimated Delivery</dt><dd${o.ship_time?'':' class="mu"'}>${eta(o.ship_time)}</dd></div>`;
- $('trk').innerHTML=tn?`<a class="btn btn-ghost dt-tk" href="https://www.17track.net/en?nums=${tn}" target="_blank" rel="noopener">${LT.ic('truck')}Track Package</a>`:'';
+  <div><dt>Estimated Delivery</dt><dd${o.ship_time?'':' class="mu"'}>${eta(o.ship_time)}</dd></div></dl>`;
  $('addr').innerHTML=LT.address(o.address_info);
  const c=o.contact_info||{};
  $('ctc').innerHTML=`<div><dt>Contact Type</dt><dd>${c.type==='company'?'Company':'Individual'}</dd></div>
@@ -71,25 +94,21 @@ function render(){
  const n=o.order_notes||o.remark;$('sNote').hidden=!n;$('note').textContent=n||'';
  const rf=o.refunds||[];$('sRf').hidden=!rf.length;
  $('rf').innerHTML=rf.map(r=>`<tr><td>${rDate(r.refunded_at)}</td><td>${refundTitle(r)}</td><td class="r neg">- ${r.currency} ${Number(r.amount).toFixed(2)}</td>
-  <td><span class="st ${r.status==='completed'?'ref':'warn'}"><i></i>${r.status==='completed'?'Refunded':'Processing'}</span></td></tr>`).join('');
- /* summary */
+  <td><span class="sw ${r.status==='completed'?'ref':'warn'}"><i></i>${r.status==='completed'?'Refunded':'Processing'}</span></td></tr>`).join('');
+ /* summary: a receipt, the total as its largest line; the exchange rate only when it is not dollars */
  const refunded=rf.filter(r=>r.status==='completed').reduce((t,r)=>t+Number(r.amount),0);
  const net=Math.max(0,Math.round((o.converted_total-refunded)*100)/100);
- $('sl').innerHTML=`<div><dt>Item Subtotal</dt><dd>${LT.money(o.total_amount)}</dd></div>
+ $('sum').className='ax-sum'+(s==='cancelled'?' off':'');
+ $('sum').innerHTML=`<dl class="ax-rows"><div><dt>Item Subtotal</dt><dd>${LT.money(o.total_amount)}</dd></div>
   ${o.discount_amount>0?`<div><dt>Discount Amount</dt><dd>- ${LT.money(o.discount_amount)}</dd></div>`:''}
   <div><dt>Shipping Cost</dt><dd>${LT.money(o.shipping_fee)}</dd></div>
-  <div class="xr"><dt>Exchange Rate</dt><dd>1 USD = ${(o.exchange_rate||1).toFixed(4)} ${cur}</dd></div>
-  <div class="tot"><dt>TOTAL COST</dt><dd>${LT.money(o.converted_total,cur)}</dd></div>
-  ${refunded>0?`<div class="rfd"><dt>Refunded</dt><dd>- ${cur} ${refunded.toFixed(2)}</dd></div><div class="net"><dt>PAID</dt><dd>${cur} ${net.toFixed(2)}</dd></div>`:''}`;
- $('sum').classList.toggle('void',s==='cancelled');
- const b=[];
- if(LT.can.pay(s)&&['paypal','alipay'].includes(o.payment_method))b.push(`<button class="btn btn-primary full" type="button" id="aPay">${LT.ic('card')}Pay Now</button>`);
- if(LT.can.cancel(s))b.push(`<button class="btn btn-ghost full" type="button" id="aCx">${LT.ic('x')}Cancel Order</button>`);
- if(LT.can.confirm(s))b.push(`<button class="btn btn-primary full" type="button" id="aRc">${LT.ic('check')}Confirm Receipt</button>`);
- if(LT.can.complete(s))b.push(`<button class="btn btn-primary full" type="button" id="aDone">${LT.ic('check')}Complete Order</button>`);
- if(LT.can.afterSale(s))b.push(`<a class="btn btn-ghost full" href="after-sale-apply.html?id=${o.order_id}">${LT.ic('shield')}Apply After-Sale</a>`);
- $('act').innerHTML=b.join('');$('act').hidden=!b.length;
- requestAnimationFrame(()=>LT.route($('route'),o.address_info,{done:['delivered','completed'].includes(s)}));
+  ${cur!=='USD'?`<div><dt>Exchange Rate</dt><dd>1 USD = ${(o.exchange_rate||1).toFixed(4)} ${cur}</dd></div>`:''}
+  ${refunded>0?`<div class="rfd"><dt>Refunded</dt><dd>- ${cur} ${refunded.toFixed(2)}</dd></div>`:''}</dl>
+  <div class="ax-tot"><span class="ax-ey">TOTAL COST</span>${big(o.converted_total,cur)}</div>
+  ${refunded>0?`<p class="net">PAID<b>${cur} ${net.toFixed(2)}</b></p>`:''}`;
+ /* section numbers follow what is shown */
+ let k=0;document.querySelectorAll('.ax-sec').forEach(x=>{if(!x.hidden)x.querySelector('.n').textContent=String(++k).padStart(2,'0')});
+ if(!noDl)requestAnimationFrame(()=>LT.route($('route'),o.address_info,{done:['delivered','completed'].includes(s)}));
  document.querySelectorAll('.rv a').forEach(x=>x.classList.toggle('on',x.dataset.s===(q.get('s')||'')));
 }
 
@@ -102,7 +121,7 @@ $('act').addEventListener('click',e=>{
  if(t.id==='aRc')busy(t,()=>{order.order_status='delivered';order.deliver_time=new Date().toISOString();LT.toast('Receipt confirmed successfully');render()});
  if(t.id==='aDone')busy(t,()=>{order.order_status='completed';LT.toast('Order completed successfully');render()});
 });
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(order)LT.route($('route'),order.address_info,{done:['delivered','completed'].includes(order.order_status)})},150)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(order&&!$('sDl').hidden)LT.route($('route'),order.address_info,{done:['delivered','completed'].includes(order.order_status)})},150)});
 
 /* review-only switcher */
 const RV=['loading'].concat(Object.keys(base));
