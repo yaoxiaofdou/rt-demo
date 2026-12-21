@@ -41,5 +41,5 @@ window.renderProducts=function(el){
   el.innerHTML=LT_PRODUCTS.map(p=>pcCard(p,p.test!=null?[String(p.test+1).padStart(2,'0'),LT_TESTS[p.test].chip]:null)).join('');
 };
 window.testPhoto=t=>`assets/tests/${t.img.replace(/^t-|\.\w+$/g,'')}.webp`;
-/* photo and title only (report page, next tests) */
-window.testCard=t=>`<a class="tc rv" href="testing-detail.html?t=${t.slug}"><div class="ph"><img src="${testPhoto(t)}" alt="${t.title}" loading="lazy"></div><h3>${t.title}</h3></a>`;
+/* test card; full = with description and figure (testing page), otherwise photo and title (report page) */
+window.testCard=(t,full)=>`<a class="tc rv" href="testing-detail.html?t=${t.slug}"><div class="ph"><img src="${testPhoto(t)}" alt="${t.title}" loading="lazy"${t.pos?` style="object-position:${t.pos}"`:''}></div><div class="tx"><h3>${t.title}</h3>${full?`<p>${t.desc}</p>${t.k?`<div class="f"><b>${t.k}<small>${t.u}</small></b><span>${t.cap}</span></div>`:''}`:''}</div></a>`;
