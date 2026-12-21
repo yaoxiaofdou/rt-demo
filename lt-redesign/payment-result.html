@@ -10,57 +10,58 @@
 <link rel="stylesheet" href="css/checkout.css">
 <link rel="stylesheet" href="css/payment.css">
 </head>
-<body data-page="cart">
+<body data-page="cart" data-chrome="checkout" data-step="3">
 <div id="site-header"></div>
 
-<header class="wrap ct-head co-head pr-head">
-  <ol class="stp" aria-label="Checkout steps">
-    <li class="done"><i class="sc"><svg class="ic"><use href="#i-cart"/></svg></i><span>01</span>SHOPPING CART</li>
-    <li class="done"><i class="sc"><svg class="ic"><use href="#i-clip"/></svg></i><span>02</span>ORDER CONFIRMATION</li>
-    <li class="now" aria-current="step"><i class="sc"><svg class="ic"><use href="#i-rimok"/></svg></i><span>03</span>PAYMENT RESULT</li>
-  </ol>
-  <div class="pr-r" aria-live="polite">
-    <div class="wh" id="wh"></div>
-    <div class="pr-tx">
+<main class="wrap" id="pr">
+  <!-- the moment: outcome on the left, the wheels bought on the right -->
+  <section class="pr-hero" aria-live="polite">
+    <div class="pr-l">
+      <span class="bd" id="bd" aria-hidden="true"></span>
       <h1 id="rsH"></h1>
-      <p id="rsP"></p>
-      <div class="rs-a" id="rsA"></div>
-    </div>
-  </div>
-  <ol class="trk" id="trk" aria-label="Order progress" hidden></ol>
-</header>
-
-<div class="wrap co-w pr-w" id="prW">
-  <div class="pr-main">
-    <section class="cs" id="s-items">
-      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-wheel"/></svg></span><h2>Items Ordered</h2></header>
-      <ul class="oi" id="oi"></ul>
-    </section>
-    <section class="cs" id="s-dlv">
-      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-truck"/></svg></span><h2>Delivery Information</h2></header>
-      <dl class="kv" id="dlv"></dl>
-    </section>
-    <section class="cs" id="s-addr">
-      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-pin"/></svg></span><h2>Shipping Address</h2></header>
-      <div class="ad" id="addr"></div>
-    </section>
-  </div>
-
-  <aside class="sum pr-sum" id="prSum">
-    <div class="sum-in">
-      <div class="wm" id="wm"></div>
-      <dl>
-        <div class="no"><dt>Order Number</dt><dd id="vNo"></dd></div>
-        <div><dt>Item Subtotal</dt><dd id="vSub"></dd></div>
-        <div><dt>Discount Amount</dt><dd id="vDis"></dd></div>
-        <div><dt>Shipping Cost</dt><dd id="vShip"></dd></div>
-        <div class="tot"><dt id="lAmt">Amount Paid</dt><dd id="vAmt"></dd></div>
+      <p class="pr-m" id="rsP"></p>
+      <dl class="pr-kv" id="kv">
+        <div><dt>Order Number</dt><dd id="vNo"></dd></div>
+        <div><dt id="lAmt">Amount Paid</dt><dd class="big" id="vAmt"></dd></div>
       </dl>
-      <div id="sumA"></div>
+      <div class="pr-a" id="act"></div>
     </div>
-    <a class="link cs-l" href="products.html">Continue Shopping</a>
-  </aside>
-</div>
+    <figure class="stage" id="stage"></figure>
+  </section>
+
+  <!-- the order, in the order-detail page's blocks -->
+  <div class="co-w pr-w" id="prW">
+    <div class="pr-main">
+      <section class="cs" id="s-items">
+        <header class="cs-h"><h2>Items Ordered</h2></header>
+        <ul class="oi" id="oi"></ul>
+      </section>
+      <section class="cs" id="s-dlv">
+        <div class="dv">
+          <div class="dv-t">
+            <header class="cs-h"><h2>Delivery Information</h2></header>
+            <dl class="kv" id="dlv"></dl>
+            <header class="cs-h"><h2>Shipping Address</h2></header>
+            <div class="ad" id="addr"></div>
+          </div>
+          <figure class="route" id="route" aria-label="Shipping route"></figure>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sum pr-sum" id="prSum">
+      <div class="sum-in">
+        <h2>ORDER SUMMARY</h2>
+        <dl>
+          <div><dt>Item Subtotal</dt><dd id="vSub"></dd></div>
+          <div><dt>Discount Amount</dt><dd id="vDis"></dd></div>
+          <div><dt>Shipping Cost</dt><dd id="vShip"></dd></div>
+          <div class="tot"><dt id="lTot">Amount Paid</dt><dd id="vTot"></dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</main>
 
 <div class="mdl" id="cxMdl" hidden>
   <div class="mdl-in" role="dialog" aria-modal="true" aria-labelledby="cxT">

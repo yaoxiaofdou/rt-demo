@@ -50,8 +50,21 @@
       <div class="pay"><span>PayPal</span><span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span></div></div>
   </div></footer>
   <a class="fab" href="contact.html" aria-label="Contact us">${I.chat}</a>`;
-  document.getElementById('site-header').outerHTML=header;
-  document.getElementById('site-footer').outerHTML=footer;
+  /* enclosed checkout (order confirmation, payment result): logo + steps, one-line footer, no site nav */
+  const step=+document.body.dataset.step||0;
+  const steps=[['cart.html','SHOPPING CART'],['','ORDER CONFIRMATION'],['','PAYMENT RESULT']];
+  const ckHeader=`<header class="ck-hd"><div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo.png" alt="LIGHT TRAVEL"></a>
+    <ol class="stp" aria-label="Checkout steps">${steps.map(([h,t],i)=>{const n=i+1,c=n<step?'done':n===step?'now':'';const inner=`<span>0${n}</span>${t}`;
+      return `<li class="${c}"${n===step?' aria-current="step"':''}>${c==='done'&&h&&step<3?`<a href="${h}">${inner}</a>`:inner}</li>`}).join('')}</ol>
+  </div></header>`;
+  const ckFooter=`<footer class="ck-ft"><div class="wrap"><span>© 2026 Light Travel. All rights reserved.</span>
+    <nav><a href="legal.html?d=privacy">Privacy</a><a href="legal.html?d=cookies">Cookies</a><a href="legal.html?d=security">Security</a><a href="legal.html?d=terms">Terms</a></nav>
+    <div class="pay"><span>PayPal</span><span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span></div></div></footer>
+  <a class="fab" href="contact.html" aria-label="Contact us">${I.chat}</a>`;
+  const ck=document.body.dataset.chrome==='checkout';
+  document.getElementById('site-header').outerHTML=ck?ckHeader:header;
+  document.getElementById('site-footer').outerHTML=ck?ckFooter:footer;
 
   // accordion
   document.querySelectorAll('.acc-q').forEach(q=>q.addEventListener('click',()=>q.parentElement.classList.toggle('open')));

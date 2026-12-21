@@ -1,6 +1,23 @@
-/* Checkout · Order confirmation — the next step after the cart, so it is built from the cart page:
-   same header, same hairline rows, same dark summary card. Quiet on purpose: nothing here competes with the form.
-   cart.css supplies .ct-head, .sum, .mdl, .toast, .pays. */
+/* Checkout · enclosed flow (order confirmation, payment result).
+   Enclosed: logo + steps header, one-line footer, no site nav (body[data-chrome=checkout], js/site.js).
+   Built from the cart: same hairline rows, white bordered inputs, the cart's dark summary card.
+   The pictures are the products themselves; icons only where they carry meaning (carrier, contact type).
+   cart.css supplies .sum, .mdl, .toast, .pays, .btn-ink. */
+
+/* enclosed chrome */
+.ck-hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.ck-hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;height:76px}
+.ck-hd .logo img{height:30px}
+.ck-ft{margin-top:auto;border-top:1px solid var(--line)}
+.ck-ft .wrap{display:flex;align-items:center;gap:24px;min-height:72px;font-size:13px;color:var(--muted)}
+.ck-ft nav{display:flex;gap:18px}
+.ck-ft nav a:hover{color:var(--ink)}
+.ck-ft .pay span{background:var(--bg-soft);color:var(--ink-2)}
+@media (max-width:1560px) and (min-width:761px){.ck-ft .pay{margin-right:64px}}
+body[data-chrome=checkout]{min-height:100vh;display:flex;flex-direction:column}
+.ck-t{padding-top:56px;padding-bottom:8px}
+.ck-t h1{font-size:clamp(34px,3.6vw,52px);line-height:1.05;font-weight:750;letter-spacing:-.03em}
+.ck-t p{margin-top:12px;font-size:16px;color:var(--muted)}
 
 /* steps sit where the cart has its breadcrumb */
 .stp{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 0;font-size:12px;font-weight:600;letter-spacing:.1em;color:#9a9ea5}
@@ -12,12 +29,8 @@
 .stp .done a:hover{color:var(--blue)}
 .stp .now{color:var(--blue)}
 .stp .now::before{opacity:.8}
-.stp .sc{display:grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:50%;border:1px solid #d9dce0;color:#9a9ea5;--ia:#b9bdc3}
-.stp .sc .ic{width:16px;height:16px}
-.stp .done .sc{border-color:transparent;background:var(--blue-soft);color:var(--ink);--ia:var(--blue)}
-.stp .now .sc{border-color:transparent;background:var(--blue);color:#fff;--ia:#fff}
 
-.co-w{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:72px;align-items:start;padding-top:8px;padding-bottom:120px}
+.co-w{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:72px;align-items:start;padding-top:8px;padding-bottom:120px}
 
 /* sections: hairline rows like the cart items */
 .cs{padding:40px 0 44px;border-bottom:1px solid var(--line)}
@@ -78,13 +91,15 @@
 .pays.lt span{background:var(--bg-soft);color:var(--ink-2)}
 
 /* summary = the cart's dark card, plus the order list and currency */
-.co-sum{top:112px}
+.co-sum{top:100px}
 .co-sum .sm-tg{display:none}
 .ol-h{margin-top:22px;font-size:14px;color:rgba(255,255,255,.6)}
 .ol{list-style:none;margin-top:12px}
-.ol li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:0 14px;align-items:start;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
-.ol .im{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:#f1f2f4;overflow:hidden}
-.ol .im img{width:82%;mix-blend-mode:multiply}
+.ol li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:0 16px;align-items:start;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+.ol .im{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:#f1f2f4}
+.ol .im img{width:86%;mix-blend-mode:multiply;transition:transform 1.2s var(--ease)}
+.ol li:hover .im img{transform:rotate(-20deg)}
+.ol .im b{position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--blue);border:2px solid var(--dark);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .ol .ix{display:none}
 .ol h3{font-size:13.5px;line-height:1.4;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ol .q{margin-top:3px;font-size:12.5px;color:rgba(255,255,255,.55)}
@@ -135,14 +150,16 @@
   .co-sum .cs-l{display:none}
 }
 @media (max-width:760px){
-  .stp{font-size:0}
+  .ck-hd .wrap{height:64px;gap:16px}
+  .ck-hd .logo img{height:24px}
+  .ck-ft .wrap{flex-wrap:wrap;row-gap:10px;padding:18px 20px 96px}
+  .ck-ft .pay{margin-left:0}
+  .ck-t{padding-top:36px}
+  .stp{font-size:0;flex-wrap:nowrap;white-space:nowrap;letter-spacing:.06em}
   .stp span{margin:0;font-size:12px}
   .stp .now{font-size:11px}
   .stp .now span{margin-right:8px}
-  .stp li+li::before{width:20px;margin:0 8px}
-  .stp:has(.sc) span{display:none}
-  .stp .sc{margin-right:0}
-  .stp .now .sc{margin-right:8px}
+  .stp li+li::before{width:14px;margin:0 7px}
   .cs{padding:32px 0 36px}
   .g2{grid-template-columns:1fr}
   .li{flex-wrap:wrap;gap:10px 14px;padding:14px 16px}
@@ -156,54 +173,8 @@
   .toast{bottom:96px}
 }
 
-/* ===== brand kit for the checkout flow (js/lt-icons.js) ===== */
+/* icons (js/lt-icons.js): only where they carry meaning */
 .ic{flex:none;width:20px;height:20px}
-.it{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--blue-soft);color:var(--ink)}
-.it .ic{width:22px;height:22px}
-
-/* wheel emblem: tyre, rim band filling with the state colour, 24 two-cross spokes lighting up */
-.wh{position:relative;flex:none;width:168px;aspect-ratio:1;--wc:var(--blue);--p:1}
-.wh-s{display:block;width:100%;height:100%;overflow:visible}
-.wh .ty{fill:none;stroke:var(--ink);stroke-width:4}
-.wh .rb{fill:none;stroke:#2a2d32;stroke-width:9}
-.wh .rp{fill:none;stroke:var(--wc);stroke-width:2.6;stroke-dasharray:var(--c);stroke-dashoffset:var(--c);transform:rotate(-90deg)}
-.wh.go .rp{transition:stroke-dashoffset 1.1s var(--ease);stroke-dashoffset:calc(var(--c) * (1 - var(--p)))}
-.wh .sp{stroke:#d9dde2;stroke-width:1.1}
-.wh.go .sp{animation:wh-lit .25s calc(var(--i) * 32ms) forwards}
-.wh .fl{fill:#fff;stroke:var(--ink);stroke-width:1.4}
-.wh .hub{position:absolute;inset:0;margin:auto;width:28%;height:28%;border-radius:50%;background:var(--wc);color:#fff;--ia:#fff;display:grid;place-items:center;transform:scale(0)}
-.wh.go .hub{animation:wh-pop .45s .8s var(--ease) forwards}
-.wh .hub svg{width:56%;height:56%}
-.wh .hub:empty{display:none}
-@keyframes wh-lit{to{stroke:var(--wc);stroke-width:1.4}}
-@keyframes wh-pop{60%{transform:scale(1.12)}to{transform:scale(1)}}
-@keyframes wh-roll{from{transform:rotate(-140deg)}}
-@keyframes wh-spin{to{transform:rotate(360deg)}}
-.wh.ok.go .wh-s{animation:wh-roll 1.2s var(--ease)}
-.wh.warn{--wc:#c48a1f;--p:.625}
-.wh.warn.go .sp:nth-child(n+16){animation:none}
-.wh.bad{--wc:#c2412d;--p:0}
-.wh.bad .ty{stroke:#b9bdc3}.wh.bad .rb{stroke:#d5d8dc}
-.wh.bad.go .sp{animation:none}
-.wh.info{--wc:var(--ink-2);--p:.5}
-.wh.info.go .sp:nth-child(n+13){animation:none}
-.wh.wait{--p:.22}
-.wh.wait .wh-s{animation:wh-spin 1.4s linear infinite}
-.wh.wait.go .sp{animation:none}
-.wh.wait .sp:nth-child(-n+6){stroke:var(--blue);stroke-width:1.4}
-.wh.sm{width:92px}
-.wh.on-dark .ty{stroke:#fff}.wh.on-dark .rb{stroke:rgba(255,255,255,.22)}.wh.on-dark .sp{stroke:rgba(255,255,255,.18)}.wh.on-dark .fl{fill:var(--dark);stroke:#fff}
-
-/* faint wheel drawn into the dark summary card */
-.sum-in{position:relative;overflow:hidden;isolation:isolate}
-.sum-in>.wm{position:absolute;z-index:-1;right:-120px;bottom:-120px;width:300px;opacity:.07;pointer-events:none}
-.sum-in>.wm .rp{display:none}.sum-in>.wm .sp{animation:none!important}
-.sum-in>.wm .ty,.sum-in>.wm .fl{stroke:#fff}.sum-in>.wm .rb{stroke:#fff;stroke-width:1.2}.sum-in>.wm .sp{stroke:#fff}.sum-in>.wm .fl{fill:none}
-@media (prefers-reduced-motion:reduce){.wh *{animation:none!important;transition:none!important}.wh .hub{transform:none}.wh.go .sp{stroke:var(--wc)}}
-.wh.info.full{--p:1}
-.wh.info.full.go .sp:nth-child(n+13){animation:wh-lit .25s calc(var(--i) * 32ms) forwards}
-.cs-h:has(.it){align-items:center}
-.cs.bad .it{background:#fbe9e6;color:#c2412d;--ia:#c2412d}
 .tc{--ia:#9a9ea5}
 .tc:has(input:checked){--ia:var(--blue)}
 .tc:has(input:checked) svg{color:var(--ink)}
@@ -213,19 +184,3 @@
 .tr .ic{width:18px;height:18px;--ia:var(--blue)}
 .ins .ic{color:var(--ink-2);--ia:var(--blue)}
 .ship-e .ic{--ia:#9a9ea5}
-.ovl-in .wh{margin:0 auto}
-
-/* the form as a route: section icons are stops on a ruler-tick spine; a stop turns blue once filled */
-.co-main .cs{position:relative;padding-left:72px;border-bottom:0;background:linear-gradient(var(--line),var(--line)) 72px 100%/calc(100% - 72px) 1px no-repeat}
-.co-main .cs-h .it{position:absolute;left:0;top:34px;width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid #d9dce0;color:var(--ink-2);--ia:var(--blue);transition:background .3s,border-color .3s,color .3s}
-.co-main .cs-h{min-height:28px}
-.co-main .cs:not(:last-child)::after{content:"";position:absolute;left:21px;top:92px;bottom:-34px;width:6px;color:#cfd2d7;background:repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 6px) left top/5px 100% no-repeat,linear-gradient(currentColor,currentColor) left top/1px 100% no-repeat;transition:color .3s}
-.co-main .cs.ok .it{background:var(--blue);border-color:var(--blue);color:#fff;--ia:#fff}
-.co-main .cs.ok:not(:last-child)::after{color:var(--blue)}
-.co-main .cs.bad .it{background:#fbe9e6;border-color:#f0c4bb;color:#c2412d;--ia:#c2412d}
-@media (max-width:760px){
-  .co-main .cs{padding-left:54px;background-position:54px 100%;background-size:calc(100% - 54px) 1px}
-  .co-main .cs-h .it{width:38px;height:38px;top:28px}
-  .co-main .cs-h .it .ic{width:19px;height:19px}
-  .co-main .cs:not(:last-child)::after{left:16px;top:74px;bottom:-28px}
-}

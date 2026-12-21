@@ -9,26 +9,19 @@
 <link rel="stylesheet" href="css/cart.css">
 <link rel="stylesheet" href="css/checkout.css">
 </head>
-<body data-page="cart">
+<body data-page="cart" data-chrome="checkout" data-step="2">
 <div id="site-header"></div>
 
-<header class="wrap ct-head co-head">
-  <ol class="stp" aria-label="Checkout steps">
-    <li class="done"><a href="cart.html"><i class="sc"><svg class="ic"><use href="#i-cart"/></svg></i><span>01</span>SHOPPING CART</a></li>
-    <li class="now" aria-current="step"><i class="sc"><svg class="ic"><use href="#i-clip"/></svg></i><span>02</span>ORDER CONFIRMATION</li>
-    <li><i class="sc"><svg class="ic"><use href="#i-rimok"/></svg></i><span>03</span>PAYMENT RESULT</li>
-  </ol>
-  <div class="ct-ht">
-    <h1>Order <em>Confirmation</em></h1>
-    <p>Please review your order details before proceeding to payment</p>
-  </div>
-</header>
+<div class="wrap ck-t">
+  <h1>Order <em>Confirmation</em></h1>
+  <p>Please review your order details before proceeding to payment</p>
+</div>
 
 <div class="wrap co-w">
   <form class="co-main" id="coForm" novalidate>
 
     <section class="cs" id="s-contact">
-      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-user"/></svg></span><h2>Contact Information</h2></header>
+      <header class="cs-h"><span class="cs-n">01</span><h2>Contact Information</h2></header>
       <div class="cs-b">
         <p class="fl-l">Type *</p>
         <div class="typ" role="radiogroup" aria-label="Type">
@@ -44,7 +37,7 @@
     </section>
 
     <section class="cs" id="s-delivery">
-      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-pin"/></svg></span><h2>Your Delivery Information</h2></header>
+      <header class="cs-h"><span class="cs-n">02</span><h2>Your Delivery Information</h2></header>
       <div class="cs-b g2">
         <div class="fd"><label for="dCountry">Country *</label><select id="dCountry"><option value="" selected disabled hidden></option></select><p class="er"></p></div>
         <div class="fd"><label for="dCity">City *</label><input id="dCity" autocomplete="address-level2"><p class="er"></p></div>
@@ -56,7 +49,7 @@
     </section>
 
     <section class="cs" id="s-ship">
-      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-truck"/></svg></span><h2>Shipping Option *</h2><span class="spin" id="shipSpin" hidden></span></header>
+      <header class="cs-h"><span class="cs-n">03</span><h2>Shipping Option *</h2><span class="spin" id="shipSpin" hidden></span></header>
       <div class="cs-b">
         <div class="ls" id="shipOpts" role="radiogroup" aria-label="Shipping Option"></div>
         <p class="er" id="shipEr"></p>
@@ -66,7 +59,7 @@
     </section>
 
     <section class="cs" id="s-pay">
-      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-card"/></svg></span><h2>Payment Option</h2></header>
+      <header class="cs-h"><span class="cs-n">04</span><h2>Payment Option</h2></header>
       <div class="cs-b">
         <div class="ls" role="radiogroup" aria-label="Payment Option">
           <label class="li"><input type="radio" name="pay" value="paypal" checked><i class="rd"></i>
@@ -79,7 +72,7 @@
     </section>
 
     <section class="cs" id="s-notes">
-      <header class="cs-h"><span class="it"><svg class="ic"><use href="#i-pen"/></svg></span><h2>Order Notes</h2></header>
+      <header class="cs-h"><span class="cs-n">05</span><h2>Order Notes</h2></header>
       <div class="cs-b">
         <div class="fd"><label for="oNotes">Add any special instructions or notes for your order</label><textarea id="oNotes" rows="4" maxlength="1200"></textarea><p class="cnt"><span id="nCnt">0</span> / 1200</p></div>
       </div>
@@ -88,7 +81,6 @@
 
   <aside class="sum co-sum" id="coSum">
     <div class="sum-in">
-      <div class="wm" id="wm"></div>
       <button class="sm-tg" id="smTg" type="button" aria-expanded="false" aria-controls="smBody"><h2>ORDER SUMMARY</h2><span class="sm-t" id="smT"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 6 4 4 4-4"/></svg></button>
       <h2 class="sm-h">ORDER SUMMARY</h2>
       <div class="sm-b" id="smBody">
@@ -127,7 +119,7 @@
 
 <div class="ovl" id="ovl" hidden>
   <div class="ovl-in" role="status" aria-live="polite">
-    <div class="wh sm" id="ovlW"></div>
+    <span class="ring"></span>
     <h3 id="ovlT">Processing your order...</h3>
     <p>Please wait, do not close this page...</p>
   </div>

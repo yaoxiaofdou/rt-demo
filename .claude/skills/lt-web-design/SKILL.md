@@ -1,0 +1,120 @@
+---
+name: lt-web-design
+description: Use when designing, redesigning or reviewing any page, dialog, state or component of the Light Travel website (lighttravelcycling.com) or the lt-redesign prototype — inner pages, checkout, payment, orders, account, after-sale, popups, cookie banner, 404 — or when a new page risks looking different from the rest of the site.
+---
+
+# Light Travel 官网设计系统
+
+## 核心原则
+
+整站一种设计语言。新界面先从已批准的页面里找同类，照着做；找不到同类才新建组件，新建的也必须用这里的 token 和规则。
+不是每个界面都要“有设计感”，但每个界面都要看得出是 Light Travel。
+
+Light Travel 的识别来自四样东西，按这个顺序用：
+1. **真实产品照片**：轮组、轮圈、工厂的真彩色照片，是品牌最重要的识别。
+2. **字体性格**：Archivo 粗体大标题，加一个蓝色斜体关键词。
+3. **尺子刻度 `.tk`**：测量感母题，来自首页页脚。
+4. **深色汇总卡 / 深色区块**：用于金额和总结。
+
+画出来的插画、徽章、装饰图形都不在这个清单里。
+
+## 页面先分类型
+
+| 类型 | 页面 | 页头页脚 | 允许 |
+|---|---|---|---|
+| 营销内页 | testing, products, product, service, contact, about, oem, news, videos, gallery, story… | 完整导航 + 大页脚（`site.js` 默认） | 嵌入式圆角大图、斜体大标题、大号蓝色数据、`.tk`、深色区块 |
+| 交易流程 | cart → order-confirmation → payment-result | 封闭式：`<body data-chrome="checkout" data-step="N">` 只显示 logo、步骤条和一行页脚 | 产品抠图、细线行、白底描边输入框、深色汇总卡；标题保持克制 |
+| 账户 / 订单 / 售后 | orders, order-detail, after-sale, messages, account | 完整导航（用户已离开结账流程） | 和交易页同一套组件；进度轨道放在订单详情里 |
+| 弹窗 / 提示 | `.mdl` 弹窗, `.toast`, cookie, 404 | 不涉及 | 白卡 + 一个标题 + 一句说明 + 主次按钮 |
+
+交易页的“丰富感”只来自三样：**产品照片**、**真实数据可视化**（例如配送路线地图）、**有含义的小图标**。不放营销模块。
+
+## Token（`lt-redesign/css/site.css`，只引用，不新造颜色）
+
+| 用途 | 值 |
+|---|---|
+| 主蓝 / 浅蓝 / 深底上的蓝 | `--blue #2f6db5` / `--blue-soft #e8eef8` / `--blue-on-dark #78a6e6` |
+| 文字 | `--ink #16181b`、`--ink-2 #3b3e44`、`--muted #67696d` |
+| 线 / 浅底 / 深底 | `--line #e3e5e8`、`--bg-soft #f1f2f4`、`--dark #0b0c0e` |
+| 圆角 | `--r-sm 10`、`--r 16`、`--r-lg 24`、`--pill 999` |
+| 布局 | `.wrap` = 1344 + 两侧 48 gutter，内页宽度和首页一致，响应式断点 1100 / 760 |
+| 动效 | `--ease cubic-bezier(.2,.7,.2,1)`；进场 0.5–1.2s，只做位移、淡入或轮子旋转 |
+| 状态色（只用于状态圆点和描边） | 警告 `#c48a1f`，错误 `#c2412d` |
+
+## 字体与标题
+
+- 字体只用 Archivo（`assets/fonts`）；字重 400 / 600 / 650 / 750。
+- 页面标题用 750，letter-spacing 约 -.03em，最后一个关键词用 `<em>` 写成蓝色斜体，例如 `Order <em>Confirmation</em>`、`Payment <em>Successful!</em>`。
+  - 写法：`const w=h.split(' '),l=w.pop(); h1.innerHTML=w.join(' ')+' <em>'+l+'</em>'`
+  - 一个标题只能有一个 `<em>`；分区小标题（h2）不用斜体。
+- 小号大写标签（eyebrow、ORDER SUMMARY、步骤条）：12px，600 字重，letter-spacing .1–.14em。
+- 金额和编号加 `font-variant-numeric:tabular-nums`。最重要的金额用大号 750 字重。
+
+## 组件（复用，不重写）
+
+| 组件 | 在哪里 | 要点 |
+|---|---|---|
+| 按钮 | `.btn .btn-primary/.btn-ghost/.btn-ink`（site.css, cart.css） | 胶囊形，高 52（结果页 56）；图标在文字左侧；加载状态用 `.spn` 加文案 |
+| 文字链接 | `.link` | 蓝色下划线，例如 “Continue Shopping” |
+| 深色汇总卡 | `.sum > .sum-in`（cart.css） | 一个页面只放一张，sticky；dl 行之间用细线；`.tot` 放大号总额 |
+| 细线行列表 | `.ol li`、`.oi li` | 产品图放在浅灰圆角底上，multiply 混合；数量用蓝色角标 `<b>` |
+| 表单 | `.fd input`（checkout.css） | 高 50，圆角 12，白底，1px `#d9dce0` 描边；聚焦时蓝色描边加 3px 光圈；出错用 `.fd.bad` |
+| 分区编号 | `.cs-n` 01…05 | 交易页分区用编号，不用图标方块 |
+| 步骤条 | `site.js` 的 `ck-hd` | 步骤之间用刻度连接线；手机上只显示数字和当前步骤名 |
+| 产品舞台 | `.stage`（payment.css） | 浅灰大圆角底 + 主产品抠图 + 底部 `.tk` 刻度 + 名称 + 其余商品缩略图；进场时轮子滚入 |
+| 配送路线地图 | `.route` + `assets/world-dots.svg` | 点阵世界地图（等距圆柱投影，纬度 78~-58）；厦门为起点（白色标签），客户城市为终点（深色标签），蓝色弧线描线动画；国家到坐标的对照表放在前端 |
+| 弹窗 | `.mdl` | Esc 和点击遮罩可以关闭；确认按钮执行时显示 spinner，并禁用两个按钮 |
+| Toast | `#toast.toast` | 3 秒后消失 |
+| 图标 | `js/lt-icons.js` 雪碧图 | `<svg class="ic"><use href="#i-NAME"/></svg>`；24 网格，1.6 线宽；重点色用 `--ia` |
+
+## 图片规则
+
+- 所有照片都用真彩色，不加蓝色或单色滤镜（运营的反馈）。照片上的文字靠深色渐变遮罩保证可读。
+- 营销页的照片做成嵌入式圆角（`.rec .ph`，在卡片里内缩 8px，圆角 18）。不用竞品 LB 那种黑白、满版、棋盘格排列。
+- 产品抠图统一放在 `--bg-soft` 底上，用 `mix-blend-mode:multiply`；hover 时轮子轻微旋转（`rotate(-20deg)`，1.2s）。
+- 允许替换成更好的图片或做更好的处理；不允许用插画替代产品。
+
+## 图标规则
+
+图标只在“读者靠它更快理解”时使用：
+- 状态：✓ / ! / ✕ / 退款 / 信息。
+- 联系方式（电话、邮箱）、联系人类型（个人 / 公司）。
+- 物流方式（EMS → box，DHL → plane）、预计送达（truck）、保险（shield）、支付卡。
+
+不要给每个分区标题配一个图标方块，也不要用图标做装饰。
+
+## 文案规则（硬性）
+
+- 界面上的每一个字都要来自生产环境已有文案（QQTY-NEW 的 `pages/**.vue`，或线上站点），原样照抄，包括大小写和标点。
+- 写代码时在注释里写明出处文件，例如 `pages/order/payment-result/index.vue`。
+- 缺文案时：用生产里现成的同义标签；实在没有的，标出“需要运营提供”，不能自己编。
+- 下面三个问题永远不要提：WR32-45 的笔误、929 和 939 的价格差、测试分组。
+- 数据只用接口已经返回的字段（例如 `/website/order/detail` 返回的 order + orderItems）。没有的字段（例如状态时间）不做，不为了 UI 去改接口或后台。
+
+## 已被否决的做法（不要再做）
+
+| 做法 | 用户反馈 | 改成 |
+|---|---|---|
+| 灰色方块一层层堆叠的表单 | “模版一样，别胡弄” | 细线分区加编号 |
+| 交易页用营销 hero、大装饰数字、斜体分区标题 | “跟官网模块界面一样了” | 封闭式结账页加克制的标题 |
+| 结果页只有文字 | “太简单…没有任何专属于我们网站的icon和图案” | 产品舞台加路线地图加状态图标 |
+| 手绘轮子徽章、水印、到处都是图标方块、7 站灰色进度轨道 | “你觉得好看？” | 用产品照片当品牌时刻；进度轨道移到订单详情 |
+| 每个页面各用一种风格 | “会被人笑话” | 先找同类页面，照着做 |
+| 照抄 LB 的布局 | 怕有麻烦 | 只参考原则（例如 Baymard 的研究、Apple 和 Shopify 的结构），视觉用自己的系统 |
+
+## 工作流程
+
+1. 先分类：这个界面属于上面哪种页面类型？列出要复用的已批准页面和组件。
+2. 定文案：从生产代码里抽出所有文案和状态，按状态列出来。
+3. 写页面：HTML 引用 `site.css` 加本页 css；JS 里的数据用样例，但字段名和接口保持一致；每个状态都做出来，加一个评审用的状态切换条（`?s=STATE&now&norv`）。
+4. 自查：`node --check js/*.js`；然后运行 `node .claude/skills/lt-web-design/scripts/shot.js <url…>`，要求输出 `errs []`；逐张看截图，包括桌面 1440、手机 390、每个状态和弹窗。重点检查：
+   - 标题换行
+   - class 是否与 cart.css / site.css 撞名（例如 `.pr`）
+   - 手机步骤条是否只占一行
+   - 浮动聊天按钮是否压住页脚
+5. 交付：截图复制到 `lt-redesign/shots/<page>/`，用 DSF 2 拍摄；提交并推送到当前开发分支；把截图发给用户，并附上中文说明（做了什么、为什么、还有什么风险）。
+6. 打磨这个技能：用户每次否决或批准一个做法，就回到这里更新“已被否决的做法”表，或把新组件加进组件表。技能和页面一起提交。
+
+## 最终交付
+
+全部页面确认后，统一打一个 HTML 原型加素材的压缩包（`lt-redesign/dist`）。不改 QQTY-NEW / QQTY-service / QQTY-Manage 仓库，除非用户要求。

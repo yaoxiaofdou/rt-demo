@@ -22,8 +22,8 @@ const st={ship:null,cur:'USD',disc:0};
 
 /* order list */
 $('ol').innerHTML=items.map((it,i)=>`<li>
- <span class="ix">${String(i+1).padStart(2,'0')}</span><span class="im"><img src="assets/${it.img}" alt=""></span>
- <div><h3>${it.name}</h3><p class="q">Quantity: ${it.qty}</p>
+ <span class="im"><img src="assets/${it.img}" alt=""><b aria-label="Quantity: ${it.qty}">${it.qty}</b></span>
+ <div><h3>${it.name}</h3>
   <button class="tg" type="button" aria-expanded="false" aria-controls="det${i}" aria-label="Show item options"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 4.5 3 3 3-3"/></svg>${it.det.length}</button></div>
  <p class="pr2">${usd(it.price*it.qty)}<small>${usd(it.price)} / each</small></p>
  <p class="det" id="det${i}" hidden>${it.det.join(' · ')}</p></li>`).join('');
@@ -56,7 +56,7 @@ function loadShip(){
   $('shipSpin').hidden=true;
   $('shipOpts').innerHTML=quotes.map((q,i)=>`<label class="li"><input type="radio" name="ship" value="${q.id}" ${i===0?'checked':''}><i class="rd"></i><span class="pm-ic"><svg class="ic"><use href="#i-${q.icon}"/></svg></span>
    <span class="li-b"><b>${q.name}</b><span>~${q.days} days</span></span><span class="li-p">${usd(q.fee)}</span></label>`).join('');
-  pickShip(quotes[0].id);stops();
+  pickShip(quotes[0].id);
  },650);
 }
 function pickShip(id){
@@ -94,16 +94,6 @@ function syncType(){
  ['cName','cCompany'].forEach(id=>{const fd=$(id).closest('.fd');fd.classList.remove('bad');fd.querySelector('.er').textContent=''});
 }
 
-/* route stops: a section's icon turns blue once everything it asks for is filled */
-const filled=id=>!!$(id).value.trim();
-function stops(){
- const em=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('cEmail').value.trim());
- const ok={'s-contact':em&&(ctype()==='company'?filled('cCompany'):filled('cName')),
-  's-delivery':['dCountry','dCity','dState','dZip','dStreet','dPhone'].every(filled),
-  's-ship':!!st.ship,'s-pay':!!document.querySelector('[name=pay]:checked'),'s-notes':filled('oNotes')};
- Object.entries(ok).forEach(([id,v])=>{const c=$(id);c.classList.toggle('ok',v&&!c.classList.contains('bad'))});
-}
-document.addEventListener('input',stops);document.addEventListener('change',stops);
 /* events */
 document.addEventListener('change',e=>{
  const t=e.target;
@@ -122,7 +112,7 @@ $('smTg').addEventListener('click',()=>{const o=$('coSum').classList.toggle('ope
 const steps=['Creating your order...','Connecting to payment gateway...','Redirecting to payment...'];
 function proceed(){
  if(!validate())return;
- $('ovl').hidden=false;LT.wheel($('ovlW'),{state:'wait',cls:'sm'});let i=0;$('ovlT').textContent=steps[0];
+ $('ovl').hidden=false;let i=0;$('ovlT').textContent=steps[0];
  const tk=setInterval(()=>{i++;if(i<steps.length){$('ovlT').textContent=steps[i];return}
   clearInterval(tk);setTimeout(()=>{location.href='payment-result.html'},700)},1100); // live: goes to PayPal, which returns to /order/payment-result
 }
@@ -135,7 +125,7 @@ const addr={country:'Germany',city:'Berlin',state:'Berlin',zip:'10117',street:'F
 function closeAddr(){$('addrMdl').hidden=true}
 $('addrYes').addEventListener('click',()=>{
  $('dCountry').value=addr.country;$('dCity').value=addr.city;$('dState').value=addr.state;$('dZip').value=addr.zip;$('dStreet').value=addr.street;$('dPhone').value=addr.phone;
- closeAddr();loadShip();stops();
+ closeAddr();loadShip();
 });
 $('addrNo').addEventListener('click',closeAddr);
 $('addrMdl').addEventListener('click',e=>{if(e.target.id==='addrMdl')closeAddr()});
@@ -143,8 +133,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeAddr()});
 if(!/[?&]noaddr/.test(location.search))setTimeout(()=>{$('addrMdl').hidden=false;$('addrYes').focus()},500);
 
 /* keep a tall summary fully reachable while sticky */
-function fitSticky(){const s=$('coSum');if(getComputedStyle(s).position!=='sticky')return;s.style.top=Math.min(112,innerHeight-s.offsetHeight-24)+'px'}
+function fitSticky(){const s=$('coSum');if(getComputedStyle(s).position!=='sticky')return;s.style.top=Math.min(100,innerHeight-s.offsetHeight-24)+'px'}
 addEventListener('resize',fitSticky);
-LT.wheel($('wm'),{state:'idle',cls:'wm'});
-shipEmpty();totals();stops();requestAnimationFrame(fitSticky);
+shipEmpty();totals();requestAnimationFrame(fitSticky);
 })();
