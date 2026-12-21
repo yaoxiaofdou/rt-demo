@@ -2,7 +2,9 @@
      discipline rows   GET /website/mall-product/categories  (parentid 23, sortno high to low; name, slug, seo_h1, seo_copy)
      ALL               GET /getSwiperByType?type=12          (seoH1, pageIntro)
    Lead = first sentence of seo_copy / pageIntro; empty copy = no lead.
-   Only SCENE is front-end: ground photo and wheel per slug. A slug without a wheel shows its ground alone. */
+   Only SCENE is front-end: ground photo and wheel per slug. A slug without a wheel shows its ground alone.
+   Switching rides the wheel from the last discipline's ground onto the new one. Live, every tab is its own page
+   (pages keyed by route.path): keep the last slug in useState and call ride(from) when the new page's hero mounts. */
 (function(){
   const ROWS=[
     {"name":"ALL","slug":"","seo_h1":"Carbon Fiber Wheels, Hand-Built in 15 Days","seo_copy":"Browse the full range of Light Travel carbon fiber wheels — road, gravel, XC mountain and e-bike wheelsets in depths from 25mm to 65mm."},
@@ -20,50 +22,71 @@
   const bump=(x,c,w)=>Math.exp(-(((x-c)/w)**2)),sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
   /* ground: photo, photo position, height over the width as a share of the hero height */
   const G={
-    road:['ride-road',62,u=>.05*Math.sin(Math.PI*u)**2],
+    road:['ride-road',62,u=>.06*Math.sin(Math.PI*u)**2],
     climb:['ride-road',62,u=>.09*sm(0,.74,u)*(1-sm(.8,1,u))],
-    gravel:['ride-gravel',88,u=>.015+.01*Math.sin(u*17)+.004*Math.sin(u*61)],
-    xc:['ride-xc',96,u=>.025+.02*Math.sin(u*12+1)+.007*Math.sin(u*37)+.01*bump(u,.47,.016)],
+    gravel:['ride-gravel',88,u=>sm(0,.06,u)*sm(1,.94,u)*(.02+.012*Math.sin(u*17)+.005*Math.sin(u*61))],
+    xc:['ride-xc',96,u=>sm(0,.08,u)*sm(1,.92,u)*(.035+.025*Math.sin(u*12+1)+.008*Math.sin(u*37)+.012*bump(u,.47,.016))],
     down:['ride-enduro',92,u=>.09*sm(0,.34,u)*(1-sm(.5,.92,u))],
     city:['range-city',74,()=>0]
   };
   const SCENE={'':['city','w-road','WR25-50'],climbing:['climb','w-city','WR25-38'],road:['road','w-road','WR25-50'],gravel:['gravel','w-gravel','WG32-45'],
     'xc-cross-country':['xc','w-xc','WXC-30'],'all-mountain':['xc','w-enduro','WAM-32'],'dh-downhill':['down','w-enduro','WAM-32'],
-    'e-bike-compatible':['gravel','w-enduro','WAM-32'],enduro:['down','w-enduro','WAM-32'],bmx:['city'],brompton:['city']};
+    'e-bike-compatible':['gravel','w-enduro','WAM-32'],enduro:['down','w-enduro','WAM-32'],bmx:['city','w-bmx','BMX-P20',.72],brompton:['city']};
   const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,q=new URLSearchParams(location.search);
   const rd=$('rd'),g=$('rG'),w=$('rW'),im=$('rI'),tabs=$('tabs');
-  let W,H,D,base,wx,f,raf=0,on=Math.max(0,ROWS.findIndex(r=>r.slug===(q.get('d')??'road')));
+  let W,H,D,base,wx,raf=0,on=Math.max(0,ROWS.findIndex(r=>r.slug===(q.get('d')??'road')));
+  let seg=[],cam=0,turn=0;                          /* grounds laid side by side, and how far the view has travelled */
   tabs.innerHTML=ROWS.map((r,i)=>`<a href="products.html?d=${r.slug}" data-i="${i}">${r.name}</a>`).join('');
-  const hill=x=>base-f(Math.max(0,Math.min(1,x/W)))*H;
+  const scene=i=>SCENE[ROWS[i].slug]||['city'];
+  const hill=X=>{const i=Math.max(0,Math.min(seg.length-1,Math.floor(X/W)));return base-G[scene(seg[i])[0]][2](Math.max(0,Math.min(1,X/W-i)))*H};
+  let size=1;
   function lay(){
-    const s=SCENE[ROWS[on].slug]||['city'],[photo,y]=G[s[0]];f=G[s[0]][2];
-    rd.classList.toggle('nw',!s[1]);W=rd.clientWidth;H=rd.clientHeight;const m=W<760,l=Math.max(36,(W+24-1368)/2);
-    base=H-96;D=m?Math.min(W*.54,196):Math.min(H*.67,W*.36);wx=m?W-20-D/2:l+(W-2*l)*.79;
-    w.hidden=!s[1];if(s[1]){const src=`assets/ride/${s[1]}.webp`;if(im.getAttribute('src')!==src)im.src=src;im.alt=s[2]+' carbon wheel'}
+    W=rd.clientWidth;H=rd.clientHeight;const m=W<760,l=Math.max(36,(W+24-1368)/2);
+    base=H-96;D=m?W*.66:Math.min(H*1.12,W*.42);wx=m?W*.6:l+(W-2*l)*.77;
     w.style.width=w.style.height=D+'px';
-    const n=Math.round(W/3),a=[];let top=H;for(let j=0;j<=n;j++){const x=j/n*W,h=hill(x);a.push(x.toFixed(1)+' '+h.toFixed(1));top=Math.min(top,h)}
-    g.style.clipPath=`path('M${a.join('L')}L${W} ${H}L0 ${H}Z')`;
-    g.innerHTML=`<img src="assets/ride/${photo}.webp" alt="" style="top:${top-1}px;height:${H-top+1}px;object-position:50% ${y}%">`;
+    g.innerHTML=seg.map((s,i)=>{const [photo,y,f]=G[scene(s)[0]],n=Math.round(W/3),a=[];let top=H;
+      for(let j=0;j<=n;j++){const h=base-f(j/n)*H;a.push((j===n?W+1:j/n*W).toFixed(1)+' '+h.toFixed(1));top=Math.min(top,h)}
+      return `<div style="left:${i*W}px;width:${W+1}px;clip-path:path('M${a.join('L')}L${W+1} ${H}L0 ${H}Z')"><img src="assets/ride/${photo}.webp" alt="" style="top:${top-1}px;height:${H-top+1}px;object-position:50% ${y}%"></div>`}).join('');
     draw(wx);
   }
   /* the wheel's height is solved from the ground under it, its turn from the distance rolled */
-  function draw(x){
-    const r=D/2-1;let cy=1e9;for(let a=-r;a<=r;a+=2)cy=Math.min(cy,hill(x+a)-Math.sqrt(r*r-a*a));
-    w.style.transform=`translate3d(${x-D/2}px,${cy-D/2}px,0)`;im.style.transform=`rotate(${(x-wx)/(D/2)}rad)`;
+  function draw(px){
+    const X=cam*W+px,r=D*size/2-1;let cy=1e9;for(let a=-r;a<=r;a+=2)cy=Math.min(cy,hill(X+a)-Math.sqrt(r*r-a*a));
+    g.style.transform=`translate3d(${-cam*W}px,0,0)`;
+    w.style.transform=`translate3d(${px-D/2}px,${cy-D/2}px,0) scale(${size})`;im.style.transform=`rotate(${turn+(X-wx)/(D/2)}rad)`;
   }
-  /* one short roll to a stop on entering a page; nothing moves after that */
-  function settle(){
-    cancelAnimationFrame(raf);if(still||q.has('now')||w.hidden)return;
-    const d=D*.3;let t0;const s=t=>{t0??=t;const k=Math.min(1,(t-t0)/900);draw(wx+d*(1-k)**3);if(k<1)raf=requestAnimationFrame(s)};draw(wx+d);raf=requestAnimationFrame(s);
+  const wheel=i=>{const s=scene(i);w.hidden=!s[1];if(!s[1])return;const src=`assets/ride/${s[1]}.webp`;if(im.getAttribute('src')!==src)im.src=src;im.alt=s[2]+' carbon wheel';size=s[3]||1};
+  const run=(ms,ease,step,end)=>{cancelAnimationFrame(raf);let t0;const s=t=>{t0??=t;const k=Math.min(1,(t-t0)/ms);step(ease(k));k<1?raf=requestAnimationFrame(s):end&&end()};raf=requestAnimationFrame(s)};
+  const inOut=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2,out=x=>1-(1-x)**3;
+  const quiet=()=>still||q.has('now');
+  function rest(){cancelAnimationFrame(raf);seg=[on];cam=0;wheel(on);lay()}
+  /* first visit: a short roll to a stop */
+  function settle(){rest();if(quiet()||w.hidden)return;const d=D*.3;draw(wx+d);run(900,out,k=>draw(wx+d*(1-k)))}
+  /* from the last discipline to this one, in the direction of the tabs */
+  async function ride(from){
+    const to=on,a=scene(from)[1],b=scene(to)[1];if(quiet()||from===to)return rest();
+    const pre=[b&&`assets/ride/${b}.webp`,`assets/ride/${G[scene(to)[0]][0]}.webp`].filter(Boolean).map(s=>{const i=new Image();i.src=s;return i.decode().catch(()=>{})});
+    await Promise.race([Promise.all(pre),new Promise(r=>setTimeout(r,400))]);if(on!==to)return;
+    const fwd=to>from,off=W+D;seg=fwd?[from,to]:[to,from];cam=fwd?0:1;turn=fwd?0:-W/(D/2);wheel(a?from:to);lay();
+    const s0=scene(from)[3]||1,s1=scene(to)[3]||1;let sw=!a;
+    run(1500,inOut,k=>{
+      cam=fwd?k:1-k;
+      if(!sw&&b&&k>.5){sw=true;wheel(to)}
+      if(a&&b)size=s0+(s1-s0)*k;
+      /* no photo on one side: the wheel leaves or arrives on the right, clear of the headline */
+      draw(!b?wx+k*off:!a?wx+(1-k)*off:wx);
+    },rest);
   }
-  function show(i){
+  function show(i,from){
     on=i;const r=ROWS[i],p=$('rP');$('rC').textContent=r.name;$('rH').replaceChildren(...r.seo_h1.split(/(\S+-\S+)/).map(t=>{if(!/\S-\S/.test(t))return t;const s=document.createElement('span');s.style.whiteSpace='nowrap';s.textContent=t;return s}));p.textContent=r.seo_copy;p.hidden=!r.seo_copy;
     [...tabs.children].forEach((a,j)=>{a.classList.toggle('on',j===i);j===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-    const a=tabs.children[i];if(tabs.scrollWidth>tabs.clientWidth)tabs.scrollLeft=a.offsetLeft-20;
+    const a=tabs.children[i];if(tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:a.offsetLeft-20,behavior:quiet()?'auto':'smooth'});
     $('depth').hidden=r.slug!=='road';     /* its copy is the second paragraph of Road's own seo_copy */
-    lay();settle();
+    if(from==null)return settle();
+    if(!quiet())$('rT').animate([{opacity:0},{opacity:0,offset:.35},{opacity:1}],{duration:900,easing:'ease-out'});
+    ride(from);
   }
   /* on the live site each tab is its own page; here the click stands in for that page load */
-  tabs.onclick=e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();if(+a.dataset.i!==on)show(+a.dataset.i)};
-  addEventListener('resize',lay);show(on);
+  tabs.onclick=e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();if(+a.dataset.i!==on)show(+a.dataset.i,on)};
+  addEventListener('resize',rest);show(on);
 })();
