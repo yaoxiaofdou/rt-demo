@@ -60,10 +60,14 @@ LT.route=function(el,a,opt){
  const cw=el.clientWidth||600,ch=el.clientHeight||320,asp=cw/ch;
  let vw=Math.max(Math.abs(dx)*1.7,300),vh=vw/asp;
  if(vh<Math.abs(dy)*1.8+120){vh=Math.abs(dy)*1.8+120;vw=vh*asp}
+ /* opt.at (0…1): where the parcel is on the arc — the drawn part is behind it, the rest dashed ahead */
+ const at=opt.at,lp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+ let q0,q1,bp;if(at!=null){const c=[cx,cy];q0=lp(o,c,at);q1=lp(c,d,at);bp=lp(q0,q1,at)}
  const vx=mx-vw/2,vy=(Math.min(o[1],d[1],cy)+Math.max(o[1],d[1]))/2-vh/2;
  el.innerHTML=`<svg viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <image href="assets/world-dots.svg" x="0" y="0" width="${W}" height="${H.toFixed(1)}"/>
-  <path class="arc-t" d="M${o} Q${cx},${cy} ${d}"/><path class="arc" d="M${o} Q${cx},${cy} ${d}"/>
+  <path class="arc-t" d="M${o} Q${cx},${cy} ${d}"/>${at==null?`<path class="arc" d="M${o} Q${cx},${cy} ${d}"/>`
+   :`<path class="arc" d="M${o} Q${q0} ${bp}"/><path class="arc-r" d="M${bp} Q${q1} ${d}"/>`}
   <circle class="o" cx="${o[0]}" cy="${o[1]}" r="${vw/150}"/>
   ${opt.done?'':`<circle class="halo" cx="${d[0]}" cy="${d[1]}" r="${vw/90}"/>`}<circle class="d" cx="${d[0]}" cy="${d[1]}" r="${vw/150}"/></svg>`;
  const arc=el.querySelector('.arc');arc.style.setProperty('--l',arc.getTotalLength().toFixed(1));
@@ -71,6 +75,7 @@ LT.route=function(el,a,opt){
  const px=([x,y])=>[(x-vx)*sc+ox,(y-vy)*sc+oy];
  const [ax,ay]=px(o),[bx,by]=px(d);
  el.insertAdjacentHTML('beforeend',`<span class="pin o2" style="left:${ax}px;top:${ay}px">Xiamen</span><span class="pin" style="left:${bx}px;top:${by}px">${a.city}</span>`);
+ if(at!=null){const [kx,ky]=px(bp);el.insertAdjacentHTML('beforeend',`<span class="pos" style="left:${kx}px;top:${ky}px">${LT.ic(opt.icon||'truck')}</span>`)}
  el.classList.remove('in');void el.offsetWidth;el.classList.add('in');
 };
 

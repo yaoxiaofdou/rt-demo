@@ -33,35 +33,36 @@ const eta0=t=>{const d=new Date(t);d.setDate(d.getDate()+10);return d};
 const sd=t=>t?new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):'';
 const row=(k,v,mu)=>`<div><dt>${k}</dt><dd${mu?' class="mu"':''}>${v}</dd></div>`;
 const sDate=t=>t?new Date(t).toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'}):'';
-const MAP=['shipped','in_transit','customs_clearance']; // the route is news only while the wheels are moving
 
-/* status: the payment result's hero — badge, the status with its last word in italic, the production sentence,
-   the order number, the four stops, the actions */
-const BD={pending_payment:['warn','card'],paid:['','box'],pending_shipment:['','box'],shipped:['','truck'],in_transit:['','truck'],
- customs_clearance:['','truck'],delivered:['','check'],completed:['','check'],cancelled:['bad','x'],refunding:['info','refund'],refunded:['info','refund']};
+/* first screen */
 const head=t=>{const w=t.split(' '),l=w.pop();return (w.length?w.join(' ')+' ':'')+'<em>'+l+'</em>'};
+const AT={shipped:.14,in_transit:.56,customs_clearance:.84}; // where the parcel sits on the arc
 function status(){
- const o=order,s=o.order_status,[tone,icon]=BD[s]||['info','info'];
- const bd=$('bd');bd.className='bd '+tone;bd.innerHTML=LT.ic(icon);void bd.offsetWidth;bd.classList.add('in');
+ const o=order,s=o.order_status;
+ $('meta').innerHTML=`<b>Order #${o.order_id}</b><span>${LT.date(o.create_time)}</span>`;
  $('stT').innerHTML=head(LT.STATUS[s]);
  $('stS').textContent=LT.MSG[s]||'';$('stS').hidden=!LT.MSG[s];
- $('kv').innerHTML=`<div><dt>Order Number</dt><dd>#${o.order_id}</dd></div><div><dt>&nbsp;</dt><dd class="mu">${LT.date(o.create_time)}</dd></div>`;
- /* Paid, Shipped, In Transit (relabelled during customs), Delivered with the estimate until it lands */
+ /* the four stops, each with its icon; Delivered carries the estimate until it lands */
  const reach={paid:0,pending_shipment:0,shipped:1,in_transit:2,customs_clearance:2,delivered:3,completed:3}[s];
  const M=$('ms');M.hidden=reach===undefined;
  if(reach!==undefined){
-  const steps=[['Paid',sd(o.pay_time)],['Shipped',sd(o.ship_time)],[s==='customs_clearance'?'Customs Clearance':'In Transit',''],
-   ['Delivered',o.deliver_time?sd(o.deliver_time):o.ship_time?`Estimated Delivery<br>${sd(eta0(o.ship_time))}`:'']];
-  M.innerHTML=steps.map(([l,t],k)=>`<li class="${k<reach?'done':k===reach?'now':''}"${k===reach?' aria-current="step"':''}>
-   <b>${l}</b>${t?`<small>${t}</small>`:''}</li>`).join('');
+  const steps=[['card','Paid',sd(o.pay_time)],['box','Shipped',sd(o.ship_time)],['truck',s==='customs_clearance'?'Customs Clearance':'In Transit',''],
+   ['check','Delivered',o.deliver_time?sd(o.deliver_time):o.ship_time?`Estimated Delivery ${sd(eta0(o.ship_time))}`:'']];
+  M.innerHTML=steps.map(([ic,l,t],k)=>`<li class="${k<reach?'done':k===reach?'now':''}"${k===reach?' aria-current="step"':''}>
+   <span class="n">${LT.ic(k<reach?'check':ic)}</span><b>${l}</b>${t?`<small>${t}</small>`:''}</li>`).join('');
  }
- /* the wheels bought, on the studio panel — the payment result's stage */
- const [m,...rest]=o.orderItems,st=$('stage');
- st.className='stage';
- st.innerHTML=`<img class="hero-im" src="${m.headerImg}" alt="${m.product_name}"><div class="tk"></div>
-  <figcaption><b>${m.product_name}</b>${rest.length?`<span class="more">${rest.map(r=>`<span><img src="${r.headerImg}" alt=""><i>${r.quantity}</i></span>`).join('')}</span>`:''}</figcaption>`;
+ /* one picture: the route while moving, else the wheels */
+ const [m,...rest]=o.orderItems,v=$('vis'),cap=`<figcaption><span class="th"><img src="${m.headerImg}" alt=""></span><b>${m.product_name}</b>${
+  rest.length?`<span class="more">${rest.map(r=>`<span><img src="${r.headerImg}" alt=""><i>${r.quantity}</i></span>`).join('')}</span>`:''}</figcaption>`;
+ if(AT[s]!=null){
+  v.className='od-v od-map';v.innerHTML='<div class="route" id="hRoute"></div>'+cap;
+  requestAnimationFrame(()=>LT.route($('hRoute'),o.address_info,{at:AT[s]}));
+ }else{
+  v.className='od-v stage'+(s==='cancelled'?'':' in');
+  v.innerHTML=`<img class="hero-im" src="${m.headerImg}" alt="${m.product_name}"><div class="tk"></div>
+   <figcaption><b>${m.product_name}</b>${rest.length?`<span class="more">${rest.map(r=>`<span><img src="${r.headerImg}" alt=""><i>${r.quantity}</i></span>`).join('')}</span>`:''}</figcaption>`;
+ }
  $('st').classList.toggle('void',s==='cancelled');
- if(s!=='cancelled'){void st.offsetWidth;st.classList.add('in')}
  const b=[],tn=o.tracking_number;
  if(LT.can.pay(s)&&['paypal','alipay'].includes(o.payment_method))b.push(`<button class="btn btn-primary" type="button" id="aPay">${LT.ic('card')}Pay Now</button>`);
  if(LT.can.confirm(s))b.push(`<button class="btn btn-primary" type="button" id="aRc">${LT.ic('check')}Confirm Receipt</button>`);
@@ -80,8 +81,8 @@ function render(){
   <p class="mt">Quantity: ${it.quantity} · Unit Price: ${LT.money(it.price)}</p></div>
   <p class="p">${LT.money(it.total_price,cur)}</p></li>`).join('');
  /* delivery: facts in rows; the route map beside them only while shipping */
- const tn=o.tracking_number,noDl=['pending_payment','cancelled'].includes(s),map=MAP.includes(s);
- $('sDl').hidden=noDl;$('route').hidden=!map;
+ const tn=o.tracking_number,noDl=['pending_payment','cancelled'].includes(s);
+ $('sDl').hidden=noDl;
  $('dlv').innerHTML=row('Shipping Method',o.delivery_info.shipping_option)
   +row('Tracking Number',tn||'Not yet shipped',!tn)
   +row('Shipment Date',o.ship_time?sDate(o.ship_time):'N/A',!o.ship_time)
@@ -105,7 +106,6 @@ function render(){
   ${refunded>0?`<div class="rfd"><dt>Refunded</dt><dd>- ${cur} ${refunded.toFixed(2)}</dd></div>`:''}</dl>
   <div class="tot"><span>TOTAL COST</span><b>${LT.money(o.converted_total,cur)}</b></div>
   ${refunded>0?`<p class="net"><span>PAID</span><b>${cur} ${net.toFixed(2)}</b></p>`:''}`;
- if(map)requestAnimationFrame(()=>LT.route($('route'),o.address_info,{done:false}));
  document.querySelectorAll('.rv a').forEach(x=>x.classList.toggle('on',x.dataset.s===(q.get('s')||'')));
 }
 
@@ -118,7 +118,7 @@ $('act').addEventListener('click',e=>{
  if(t.id==='aRc')busy(t,()=>{order.order_status='delivered';order.deliver_time=new Date().toISOString();LT.toast('Receipt confirmed successfully');render()});
  if(t.id==='aDone')busy(t,()=>{order.order_status='completed';LT.toast('Order completed successfully');render()});
 });
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(order&&MAP.includes(order.order_status))LT.route($('route'),order.address_info,{done:false})},150)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(order&&AT[order.order_status]!=null)LT.route($('hRoute'),order.address_info,{at:AT[order.order_status]})},150)});
 
 /* review-only switcher */
 const RV=['loading'].concat(Object.keys(base));

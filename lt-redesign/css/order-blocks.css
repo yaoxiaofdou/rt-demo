@@ -66,3 +66,10 @@
 .btn .spn{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:rt .8s linear infinite}
 .btn-ghost .spn{border-color:rgba(22,24,27,.2);border-top-color:var(--ink)}
 @keyframes rt{to{transform:rotate(360deg)}}
+/* route with a parcel on it (LT.route opt.at): drawn behind, dashed ahead, the marker where it is now */
+.route .arc-r{fill:none;stroke:var(--blue);stroke-opacity:.45;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 7}
+.route .pos{position:absolute;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:var(--ink);--ia:var(--blue);box-shadow:0 0 0 6px rgba(47,109,181,.14),0 10px 24px -8px rgba(16,18,22,.35);animation:pos 2.4s ease-in-out infinite}
+.route .pos .ic{width:22px;height:22px}
+@keyframes pos{50%{box-shadow:0 0 0 12px rgba(47,109,181,0),0 10px 24px -8px rgba(16,18,22,.35)}}
+.route .pos .ic{display:block}
+.route .pos svg{position:static;inset:auto;width:22px;height:22px}

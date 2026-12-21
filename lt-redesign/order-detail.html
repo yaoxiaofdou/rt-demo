@@ -21,18 +21,19 @@
 
   <div class="u4-ld" id="ld"><span class="ring"></span><p>Loading order details...</p></div>
   <div id="pg" hidden>
-    <!-- first screen: the payment result page's hero, as approved — the status in the site's type beside the wheels bought -->
-    <section class="pr-hero od-hero" id="st">
-      <div class="pr-l">
-        <span class="bd" id="bd" aria-hidden="true"></span>
+    <!-- first screen: three things on the left (status, sentence, next step); one picture on the right —
+         the route with the parcel on it while the wheels are moving, otherwise the wheels on the studio stage -->
+    <section class="od-hero" id="st">
+      <div class="od-t">
+        <p class="od-meta" id="meta"></p>
         <h1 id="stT"></h1>
-        <p class="pr-m" id="stS"></p>
-        <dl class="pr-kv" id="kv"></dl>
-        <ol class="u4-ms" id="ms" aria-label="Order status"></ol>
+        <p class="od-m" id="stS"></p>
         <div class="pr-a" id="act"></div>
       </div>
-      <figure class="stage" id="stage"></figure>
+      <figure class="od-v" id="vis"></figure>
     </section>
+    <!-- the four stops as a picture: an icon each, joined by the line, the current one ringed -->
+    <ol class="trk" id="ms" aria-label="Order status"></ol>
 
     <div class="u4-grid">
       <main class="u4-main">
@@ -43,7 +44,6 @@
         <section class="u4-sec" id="sDl">
           <h2>Delivery Information</h2>
           <dl class="u4-facts" id="dlv"></dl>
-          <figure class="route u4-map" id="route" aria-label="Shipping route"></figure>
         </section>
         <section class="u4-sec u4-two">
           <div><h2>Shipping Address</h2><div class="u4-adr" id="addr"></div></div>
