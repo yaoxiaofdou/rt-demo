@@ -10,24 +10,16 @@
 <body data-nav="products">
 <div id="site-header"></div>
 
-<!-- HERO -->
-<section class="hx xs">
-  <div class="ph"><img src="assets/rider-diego.jpg" alt=""></div>
-  <div class="wrap on-dark">
-    <nav class="crumbs"><a href="products.html">PRODUCTS</a><span class="sep">/</span><span class="cur">Road</span></nav>
-    <span class="eyebrow">Wheelsets</span>
-    <h1 class="h-display">Carbon road bike wheels <em>for racing &amp; training</em></h1>
-    <p class="lead-1">Road carbon wheels from Light Travel Cycling are hand-built wheelsets for racing, training and fast group rides, with rim depths from 38mm to 85mm and your choice of DT Swiss or Bitex hubs.</p>
-  </div>
+<!-- HERO: the category's wheel stands on the surface it is made for; the discipline tabs are the route.
+     h1 / lead: verbatim from each live /carbon-wheels/discipline/* page -->
+<section class="rd" id="rd">
+  <nav class="crumbs"><a href="products.html">PRODUCTS</a><span class="sep">/</span><span class="cur" id="rC">Road</span></nav>
+  <div class="rd-t" id="rT"><h1 id="rH">Carbon Road Bike Wheels for Racing &amp; Training</h1><p id="rP">Road carbon wheels from Light Travel Cycling are hand-built wheelsets for racing, training and fast group rides, with rim depths from 38mm to 85mm and your choice of DT Swiss or Bitex hubs.</p></div>
+  <div class="rd-g" id="rG" aria-hidden="true"></div>
+  <div class="rd-w" id="rW"><img id="rI" alt="WR25-50 carbon road wheel" src="assets/ride/w-road.webp"></div>
+  <div class="tabs" id="tabs"></div>
 </section>
 
-<!-- DISCIPLINE + LIST -->
-<div class="wrap">
-  <div class="disc">
-    <div class="tabs" id="tabs"></div>
-    <button class="fbtn" id="fbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M4 8h8M6 12h4"/></svg>Filter<b id="fbn" hidden></b></button>
-  </div>
-</div>
 <div class="wrap pl" id="list">
   <aside class="flt" id="flt">
     <div class="fh"><b>Filter</b><button class="btn btn-primary" id="fdone"></button></div>
@@ -35,7 +27,7 @@
     <a href="#" class="clr" id="clr0">Clear all</a>
   </aside>
   <main>
-    <div class="tb"><span class="cnt" id="cnt"></span><div class="chips" id="chips"></div></div>
+    <div class="tb"><span class="cnt" id="cnt"></span><div class="chips" id="chips"></div><button class="fbtn" id="fbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M4 8h8M6 12h4"/></svg>Filter<b id="fbn" hidden></b></button></div>
     <div class="pgrid" id="grid"></div>
     <div class="pg" id="pg"></div>
   </main>
@@ -49,14 +41,11 @@
       <div><span class="eyebrow">Road</span><h2 class="h2" style="margin-top:14px">Pick depth <em>by terrain</em></h2></div>
       <p>Every wheelset is built to order — choose your hub, spokes and nipples, and we lace it by hand in our Xiamen factory.</p>
     </div>
-    <div class="dg rv">
-      <div class="bands">
-        <div class="band"><b>38–50mm</b><span>when the route points up</span></div>
-        <div class="band"><b>50–60mm</b><span>for rolling classics and mixed racing</span></div>
-        <div class="band"><b>Deeper profiles</b><span>for flat speed and time trials</span></div>
-      </div>
-      <div class="ruler2" id="ruler"></div>
-      <div class="lbls"><span style="left:0">38mm</span><span style="left:25.53%">50mm</span><span style="left:46.81%">60mm</span><span style="left:100%">85mm</span></div>
+    <!-- same photo scale for all three rims, so the depth you see is the real difference -->
+    <div class="dp rv">
+      <div><div class="im" style="--d:.066"><img src="assets/products/wr25-38.webp" alt="WR25-38" loading="lazy"><i>38mm</i></div><b>38–50mm</b><span>when the route points up</span></div>
+      <div><div class="im" style="--d:.081"><img src="assets/products/lg/wr25-50.webp" alt="WR25-50" loading="lazy"><i>50mm</i></div><b>50–60mm</b><span>for rolling classics and mixed racing</span></div>
+      <div><div class="im" style="--d:.102"><img src="assets/products/lg/wr25-60.webp" alt="WR25-60" loading="lazy"><i>60mm</i></div><b>Deeper profiles</b><span>for flat speed and time trials</span></div>
     </div>
     <div class="dg-foot rv">
       <p>Every wheel is checked for spoke tension, roundness and lateral runout before shipping, and covered by a 5-year warranty.</p>
@@ -84,10 +73,6 @@ const ICO={chk:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strok
  x:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 3 6 6M9 3l-6 6"/></svg>',
  r:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
  l:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 8H3M7 4 3 8l4 4"/></svg>'};
-
-/* discipline tabs (live labels) */
-document.getElementById('tabs').innerHTML=['ALL','Climbing','Road','Gravel','BMX','Brompton','XC','AM','DH','E-Bike-Compatible','ENDURO-AM']
-  .map(t=>`<a href="#" class="${t==='Road'?'on':''}">${t}</a>`).join('');
 
 /* filter groups (live labels and options) */
 const G=[
@@ -144,14 +129,11 @@ document.addEventListener('click',e=>{
 /* popular combinations (live counts and tags) */
 const CMB=[['18','700C','size','ar25-45'],['16','clincher','type','ar25-45'],['14','25-28mm','iw','ar25-45'],['9','Rims Only','cat','ar25-45'],
  ['9','Same-Size Wheelset','cat','war25-50'],['6','Climbing','disc','t28'],['5','Quick Buy Wheelset','cat','war25-50'],['4','19-23mm','iw','t28']];
-document.getElementById('cmb').innerHTML=CMB.map(([n,t,k,img])=>`<button class="cm" data-k="${k}" data-v="${t}"><span class="th"><img src="assets/products/${img}.webp" alt=""></span>
- <span><span class="n">${n}<small>products</small></span><span class="tg"><span>Road</span><span>${t}</span></span><span class="go">View combination ${ICO.r}</span></span></button>`).join('');
-
-/* depth ruler: one tick per mm, 38 → 85 */
-document.getElementById('ruler').innerHTML=Array.from({length:48},(_,i)=>{const v=38+i,x=i/47*100;return `<i style="left:${x}%" class="${[38,50,60,85].includes(v)?'m':v%5===0?'h':''}"></i>`}).join('');
+document.getElementById('cmb').innerHTML=CMB.map(([n,t,k,img])=>`<button class="cm" data-k="${k}" data-v="${t}"><span class="tg"><span>Road</span> ${t}</span><span class="n">${n}<small>products</small></span><span class="go">View combination ${ICO.r}</span></button>`).join('');
 
 render();
 </script>
+<script src="js/ride.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

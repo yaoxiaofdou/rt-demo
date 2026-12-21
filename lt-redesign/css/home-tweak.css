@@ -1,0 +1,3 @@
+/* Live homepage, small fix only: photos back to true colour (ops feedback). No layout, copy or component change.
+   Append to QQTY-NEW assets/css/home-v23.css when approved. */
+.v23 .tri img,.v23 .fx-stage img,.v23 .fx-list .th img,.v23 .wa-vis.photo img,.v23 .fqb-tab[aria-selected="false"] img{filter:none}
