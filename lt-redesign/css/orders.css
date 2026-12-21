@@ -35,6 +35,7 @@
 .st.warn{background:#fbf3e3;color:#7a520c}.st.warn i{background:#c48a1f}
 .st.off{color:var(--muted)}.st.off i{background:#b3b7bd}
 .st.ref i{background:var(--ink-2)}
+.st.bad{background:#fbece9;color:#8c2a1b}.st.bad i{background:#c2412d}
 
 .oc-i{margin-top:22px}
 .oc-i li{grid-template-columns:88px minmax(0,1fr) auto;gap:20px;padding:18px 0}

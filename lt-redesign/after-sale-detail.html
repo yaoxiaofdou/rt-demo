@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After-Sale Details – Light Travel</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/checkout.css">
+<link rel="stylesheet" href="css/order-blocks.css">
+<link rel="stylesheet" href="css/orders.css">
+<link rel="stylesheet" href="css/order-detail.css">
+<link rel="stylesheet" href="css/after-sale.css">
+</head>
+<body data-page="cart">
+<div id="site-header"></div>
+
+<!-- copy: pages/after-sale/detail/index.vue -->
+<div class="wrap">
+  <div class="od-ld od-ld-p" id="ld"><span class="ring"></span><p>Loading after-sale details...</p></div>
+
+  <div id="pg" hidden>
+    <header class="dt-head">
+      <a class="dt-bk" href="after-sale.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Records</a>
+      <h1>After-Sale <em>Details</em></h1>
+      <p class="dt-m"><span id="mNo"></span><span class="sep">&bull;</span><span id="mOr"></span><span id="mSt" class="as-chips"></span></p>
+    </header>
+
+    <!-- Progress: Submitted → Review → Processing, with the times the record carries -->
+    <section class="dt-st" id="tr" aria-labelledby="prT"><h2 class="dt-pl" id="prT">Progress</h2><ol class="ms ms3" id="ms"></ol></section>
+
+    <div class="co-w dt-w">
+      <main class="dt-main">
+        <section class="cs">
+          <header class="cs-h"><h2>After-Sale Information</h2></header>
+          <dl class="kv kv4" id="info"></dl>
+        </section>
+        <section class="cs">
+          <header class="cs-h"><h2>Reason</h2></header>
+          <p class="as-tx" id="reason"></p>
+          <div id="descW" hidden><header class="cs-h as-sub"><h2>Description</h2></header><p class="as-tx" id="desc"></p></div>
+        </section>
+        <section class="cs" id="sEv" hidden>
+          <header class="cs-h"><h2>Evidence</h2></header>
+          <div class="ev" id="ev"></div>
+        </section>
+        <section class="cs" id="sRm" hidden>
+          <header class="cs-h"><h2>Admin Remark</h2></header>
+          <p class="as-rm" id="rm"></p>
+        </section>
+        <section class="cs" id="sLog" hidden>
+          <header class="cs-h"><h2>Review History</h2></header>
+          <ol class="lg" id="lg"></ol>
+        </section>
+        <section class="cs" id="sRl" hidden>
+          <header class="cs-h"><h2>Return Logistics</h2></header>
+          <div id="rl"></div>
+        </section>
+      </main>
+
+      <aside class="sum dt-sum as-sum">
+        <div class="sum-in">
+          <h2>Service Type</h2>
+          <p class="as-ty" id="ty"></p>
+          <dl id="amt"></dl>
+          <ul class="as-it" id="its"></ul>
+          <div class="dt-a" id="act"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="mdl as-lb" id="lb" hidden><button class="as-lbx" type="button" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button><img id="lbI" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<!-- review only, not part of the page -->
+<nav class="rv" id="rv" aria-label="Review states"></nav>
+
+<div id="site-footer"></div>
+<script src="js/lt-icons.js"></script>
+<script src="js/order-data.js"></script>
+<script src="js/order-blocks.js"></script>
+<script src="js/after-sale-data.js"></script>
+<script src="js/after-sale-detail.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
