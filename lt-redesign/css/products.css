@@ -3,18 +3,17 @@
    inset tinted hero, soft rounded cards, ruler motif, blue data
    ========================================================= */
 /* hero: the ride */
-.rd{--l:max(36px,calc((100vw - 1368px)/2));position:relative;margin:12px 12px 0;border-radius:var(--r-lg);overflow:hidden;background:var(--bg-soft);height:clamp(560px,calc(100vh - 230px),700px);touch-action:pan-y}
+.rd{--l:max(36px,calc((100vw - 1368px)/2));position:relative;margin:12px 12px 0;border-radius:var(--r-lg);overflow:hidden;background:var(--bg-soft);height:clamp(470px,calc(100vh - 400px),520px)}
 .rd .crumbs{position:absolute;left:var(--l);top:28px;z-index:3}
-.rd-t{position:absolute;left:var(--l);top:76px;width:min(43%,620px);z-index:3;transition:opacity .35s var(--ease)}
-.rd-t.out{opacity:0}
-.rd-t h1{font-size:clamp(34px,4.7vw,68px);line-height:.98;font-weight:750;letter-spacing:-.035em;text-wrap:balance}
-.rd-t p{max-width:46ch;margin-top:24px;color:var(--ink-2);line-height:1.55}
-.rd-g{position:absolute;inset:0;will-change:transform}
-.rd-g div{position:absolute;top:0;height:100%}
+.rd.nw{height:420px}
+.rd-t{position:absolute;left:var(--l);top:68px;width:min(50%,620px);z-index:3}
+.rd-t h1{font-size:clamp(32px,3.6vw,52px);line-height:1.02;font-weight:750;letter-spacing:-.035em;text-wrap:balance}
+.rd-t p{max-width:46ch;margin-top:18px;color:var(--ink-2);line-height:1.55}
+.rd-g{position:absolute;inset:0}
 .rd-g img{position:absolute;left:0;width:100%;object-fit:cover}
 .rd-w{position:absolute;left:0;top:0;will-change:transform}
 .rd-w img{width:100%;height:100%;will-change:transform}
-.rd::after{content:"";position:absolute;inset:auto 0 0;height:112px;background:linear-gradient(0deg,rgba(8,12,20,.82),rgba(8,12,20,0));pointer-events:none}
+.rd::after{content:"";position:absolute;inset:auto 0 0;height:96px;background:linear-gradient(0deg,rgba(8,12,20,.82),rgba(8,12,20,0));pointer-events:none}
 .rd .tabs{position:absolute;z-index:3;left:var(--l);right:max(36px,var(--l));bottom:16px;display:flex;justify-content:space-between;gap:28px;overflow-x:auto;scrollbar-width:none}
 .rd .tabs::-webkit-scrollbar{display:none}
 .rd .tabs a{flex:none;padding:8px 0;font-size:16px;font-weight:600;color:rgba(255,255,255,.74);border-bottom:2px solid transparent;transition:color .2s}
@@ -124,7 +123,7 @@ body.sheet .scrim{opacity:1;pointer-events:auto}
   .lab{grid-template-columns:1fr}.lab>.ph{min-height:200px}.lab>.ph::before{background:linear-gradient(180deg,rgba(22,24,27,0) 50%,rgba(22,24,27,1) 100%)}
 }
 @media (max-width:760px){
-  .rd{height:640px}.rd-t h1{font-size:30px;line-height:1.02}.rd .crumbs{left:20px;top:20px}.rd-t{left:20px;right:20px;top:52px;width:auto}.rd-t p{display:none}
+  .rd{height:480px}.rd.nw{height:290px}.rd-t h1{font-size:28px;line-height:1.02}.rd .crumbs{left:20px;top:20px}.rd-t{left:20px;right:20px;top:52px;width:auto}.rd-t p{display:none}
   .rd .tabs{left:0;right:0;padding:0 20px;gap:22px;bottom:10px;justify-content:flex-start}
   .fbtn{display:inline-flex}
   .pl{grid-template-columns:1fr;padding-top:12px;padding-bottom:64px}
