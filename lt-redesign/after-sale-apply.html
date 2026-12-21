@@ -9,61 +9,59 @@
 <link rel="stylesheet" href="css/cart.css">
 <link rel="stylesheet" href="css/checkout.css">
 <link rel="stylesheet" href="css/order-blocks.css">
-<link rel="stylesheet" href="css/orders.css">
-<link rel="stylesheet" href="css/order-detail.css">
-<link rel="stylesheet" href="css/after-sale.css">
+<link rel="stylesheet" href="css/account.css">
 </head>
 <body data-page="cart">
 <div id="site-header"></div>
 
 <!-- copy: pages/order/after-sale-apply/index.vue -->
-<div class="wrap">
-  <header class="dt-head">
-    <a class="dt-bk" id="bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
-    <h1>After-Sale <em>Service</em></h1>
-    <p class="as-de">Please fill in the details below and we will process your request as soon as possible.</p>
+<div class="wrap ax">
+  <a class="ax-bk" id="bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
+  <header class="ax-mh ax-mh2">
+    <div>
+      <h1>After-Sale <em>Service</em></h1>
+      <p>Please fill in the details below and we will process your request as soon as possible.</p>
+    </div>
   </header>
 
-  <div class="od-ld od-ld-p" id="ld"><span class="ring"></span><p>Loading order info...</p></div>
+  <div class="ax-ld" id="ld"><span class="ring"></span><p>Loading order info...</p></div>
 
-  <form class="co-w dt-w" id="fm" novalidate hidden>
-    <main class="dt-main">
-      <section class="cs" id="sTy">
-        <header class="cs-h"><span class="cs-n">01</span><h2>Service Type *</h2></header>
-        <div class="as-ty-g" id="tys" role="radiogroup" aria-label="Service Type"></div>
-        <p class="er" id="eTy"></p>
-      </section>
-
-      <section class="cs" id="sIt" hidden>
-        <header class="cs-h"><span class="cs-n">02</span><h2>Select Items to Return</h2></header>
-        <div id="its"></div>
-      </section>
-
-      <section class="cs" id="sRs">
-        <header class="cs-h"><span class="cs-n" data-n></span><h2 id="hRs">Reason *</h2></header>
-        <div class="fd" id="fRs"><textarea id="rs" aria-labelledby="hRs" rows="4" maxlength="1200" placeholder="Please describe the reason for your request"></textarea><p class="cnt"><span id="cRs">0</span>/1200</p><p class="er" id="eRs"></p></div>
-        <div class="fd as-ds"><label for="ds">DESCRIPTION (OPTIONAL)</label><textarea id="ds" rows="4" maxlength="1200" placeholder="Additional details (optional)"></textarea><p class="cnt"><span id="cDs">0</span>/1200</p></div>
-      </section>
-
-      <section class="cs">
-        <header class="cs-h"><span class="cs-n" data-n></span><h2>Evidence Photos (Optional)</h2></header>
-        <div class="ev ev-up" id="ev"></div>
-        <p class="hint">Max 6 images, PNG/JPG/JPEG/WebP, each up to 10MB</p>
-      </section>
-    </main>
-
-    <aside class="sum dt-sum as-sum as-ap">
-      <div class="sum-in">
-        <h2>Order Info</h2>
-        <ul class="as-it" id="oIt"></ul>
-        <dl>
-          <div><dt>Order Number</dt><dd id="oNo"></dd></div>
-          <div><dt>Order Status</dt><dd id="oSt"></dd></div>
-          <div class="tot" id="oRf" hidden><dt>Estimated Refund:</dt><dd id="oRfV"></dd></div>
-        </dl>
-        <button class="btn btn-primary full" type="submit" id="go">Submit</button>
+  <form id="fm" novalidate hidden>
+    <section class="ax-sec">
+      <header class="ax-sh"><span class="n"></span><h2>Order Info</h2></header>
+      <div class="ax-oi">
+        <ul class="ax-oi-im" id="oIt"></ul>
+        <dl class="ax-rows"><div><dt>Order Number</dt><dd id="oNo"></dd></div><div><dt>Order Status</dt><dd id="oSt"></dd></div></dl>
       </div>
-    </aside>
+    </section>
+    <section class="ax-sec" id="sTy">
+      <header class="ax-sh"><span class="n"></span><h2>Service Type *</h2></header>
+      <div><div class="ax-ty" id="tys" role="radiogroup" aria-label="Service Type"></div><p class="er" id="eTy"></p></div>
+    </section>
+    <section class="ax-sec" id="sIt" hidden>
+      <header class="ax-sh"><span class="n"></span><h2>Select Items to Return</h2></header>
+      <div id="its"></div>
+    </section>
+    <section class="ax-sec" id="sRs">
+      <header class="ax-sh"><span class="n"></span><h2 id="hRs">Reason *</h2></header>
+      <div>
+        <div class="fd ax-ta" id="fRs"><textarea id="rs" rows="4" maxlength="1200" aria-labelledby="hRs" placeholder="Please describe the reason for your request"></textarea><p class="cnt"><span id="cRs">0</span>/1200</p><p class="er" id="eRs"></p></div>
+        <div class="fd ax-ta"><label for="ds" class="ax-ey">DESCRIPTION (OPTIONAL)</label><textarea id="ds" rows="3" maxlength="1200" placeholder="Additional details (optional)"></textarea><p class="cnt"><span id="cDs">0</span>/1200</p></div>
+      </div>
+    </section>
+    <section class="ax-sec">
+      <header class="ax-sh"><span class="n"></span><h2>Evidence Photos (Optional)</h2></header>
+      <div><div class="ax-ev ax-up" id="ev"></div><p class="hint">Max 6 images, PNG/JPG/JPEG/WebP, each up to 10MB</p></div>
+    </section>
+
+    <!-- the bar stays at the bottom of the screen while the form scrolls -->
+    <div class="ax-bar">
+      <div class="ax-bar-in">
+        <p id="bL"><span class="ax-ey">Order Number</span><b id="bNo"></b></p>
+        <p id="bR" hidden><span class="ax-ey">Estimated Refund:</span><span class="ax-num" id="bRv"></span></p>
+        <button class="btn btn-primary" type="submit" id="go">Submit</button>
+      </div>
+    </div>
   </form>
 </div>
 <div class="toast" id="toast"></div>

@@ -9,24 +9,22 @@
 <link rel="stylesheet" href="css/cart.css">
 <link rel="stylesheet" href="css/checkout.css">
 <link rel="stylesheet" href="css/order-blocks.css">
-<link rel="stylesheet" href="css/orders.css">
-<link rel="stylesheet" href="css/after-sale.css">
+<link rel="stylesheet" href="css/account.css">
 </head>
 <body data-page="cart">
 <div id="site-header"></div>
 
 <!-- copy: pages/after-sale/index.vue -->
-<header class="wrap od-head">
-  <h1>After-Sale <em>Records</em></h1>
-  <p>View the progress of your after-sale requests</p>
-</header>
-
-<div class="wrap od-w">
-  <nav class="od-f" aria-labelledby="fT">
-    <h2 id="fT">STATUS</h2>
-    <ul id="flt"></ul>
-  </nav>
-  <main class="od-l" id="list" aria-live="polite"></main>
+<div class="wrap ax">
+  <header class="ax-mh">
+    <div>
+      <h1>After-Sale <em>Records</em></h1>
+      <p>View the progress of your after-sale requests</p>
+    </div>
+    <p class="ax-ct" aria-live="polite"><span class="ax-num" id="ctN">00</span><span class="ax-ey" id="ctL">All Records</span></p>
+  </header>
+  <nav class="ax-tabs" aria-label="STATUS"><ul id="flt"></ul></nav>
+  <main id="list" aria-live="polite"></main>
 </div>
 <div class="toast" id="toast"></div>
 

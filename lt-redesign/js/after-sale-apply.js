@@ -1,14 +1,16 @@
-/* After-Sale Service (apply) — copy and rules verbatim from pages/order/after-sale-apply/index.vue:
+/* After-Sale Service v2 (apply) — copy and rules verbatim from pages/order/after-sale-apply/index.vue:
    Order Info (Order Number, Order Status), Service Type (Refund Only only while the order is unshipped:
-   pending_shipment / paid), Select Items to Return for Return & Refund and Exchange (from
-   /website/after-sale/returnable-items: Already returned, price, quantity "/ max", Estimated Refund:),
-   REASON (required, 1200), DESCRIPTION (OPTIONAL), Evidence Photos (Optional) — max 6, 10MB each — and every notice.
-   Layout: the checkout's numbered hairline sections; the order and the Submit button on the dark card. */
+   pending_shipment / paid), Select Items to Return for Return & Refund and Exchange (/website/after-sale/returnable-items:
+   Already returned, price, quantity "/ max", Estimated Refund:), REASON (required, 1200), DESCRIPTION (OPTIONAL),
+   Evidence Photos (Optional) — max 6, 10MB each — and every notice.
+   Layout as the other account pages: numbered editorial sections, the service types as large tiles,
+   and the Submit button on a bar that stays at the bottom of the screen with the estimated refund. */
 (function(){
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search);
 const ALL=['refund_only','return_refund','exchange','resend','repair'];
-let o,types,sel={},ev=[],busy=false;
+const num=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let o,types,sel={},ev=[],busy=false,items=[];
 
 /* sample: returnable-items = order items less what earlier requests took back */
 function returnable(){
@@ -18,37 +20,37 @@ function returnable(){
   return {...it,item_id:i+1,returned_quantity:done,returnable_quantity:it.quantity-done};
  });
 }
-let items=[];
 
 function init(){
  $('bk').href='order-detail.html?id='+o.order_id;
  types=['pending_shipment','paid'].includes(o.order_status)?['refund_only']:ALL;
- $('tys').innerHTML=types.map(t=>`<label class="as-tc"><input type="radio" name="ty" value="${t}"><span class="ic-w">${LT.ic(LT.SERVICE_IC[t])}</span><b>${LT.SERVICE[t]}</b></label>`).join('');
- $('oIt').innerHTML=o.orderItems.map(i=>`<li><span class="im"><img src="${i.headerImg}" alt=""><b>${i.quantity}</b></span><p>${i.product_name}</p></li>`).join('');
- $('oNo').textContent=o.order_id;$('oSt').innerHTML=LT.chip(o.order_status);
+ $('tys').innerHTML=types.map(t=>`<label class="ax-tc"><input type="radio" name="ty" value="${t}">${LT.ic(LT.SERVICE_IC[t])}<b>${LT.SERVICE[t]}</b></label>`).join('');
+ $('oIt').innerHTML=o.orderItems.map(i=>`<li><span class="im"><img src="${i.headerImg}" alt="">${i.quantity>1?`<i>×${i.quantity}</i>`:''}</span><p>${i.product_name}</p></li>`).join('');
+ $('oNo').textContent=o.order_id;$('bNo').textContent=o.order_id;
+ $('oSt').innerHTML=`<span class="sw ${LT.tone(o.order_status)}"><i></i>${LT.STATUS[o.order_status]}</span>`;
  items=returnable();
  number();evid();
 }
 const ty=()=>(document.querySelector('[name=ty]:checked')||{}).value||'';
 const showIt=()=>['return_refund','exchange'].includes(ty());
-function number(){let n=0;document.querySelectorAll('.cs').forEach(c=>{if(!c.hidden){const e=c.querySelector('.cs-n');if(e)e.textContent=String(++n).padStart(2,'0')}})}
+function number(){let n=0;document.querySelectorAll('.ax-sec').forEach(c=>{if(!c.hidden)c.querySelector('.n').textContent=String(++n).padStart(2,'0')})}
 
 function renderItems(loading){
  const W=$('its');
- if(loading){W.innerHTML='<div class="od-ld"><span class="ring"></span><p>Loading items...</p></div>';return}
+ if(loading){W.innerHTML='<div class="ax-ld"><span class="ring"></span><p>Loading items...</p></div>';return}
  if(!items.length){W.innerHTML='<p class="as-no">No returnable items found for this order.</p>';return}
- W.innerHTML=`<ul class="oi ri">${items.map(it=>{const n=sel[it.item_id],off=it.returnable_quantity<=0;
-  return `<li class="${off?'off':''}${n?' on':''}"><label class="ri-c"><input type="checkbox" data-it="${it.item_id}" ${n?'checked':''} ${off?'disabled':''} aria-label="${it.product_name}"><span class="bx">${LT.ic('check')}</span></label>
+ W.innerHTML=`<ul class="ax-ri">${items.map(it=>{const n=sel[it.item_id],off=it.returnable_quantity<=0;
+  return `<li class="${off?'off':''}${n?' on':''}"><label class="ck"><input type="checkbox" data-it="${it.item_id}" ${n?'checked':''} ${off?'disabled':''} aria-label="${it.product_name}"><span class="bx">${LT.ic('check')}</span></label>
   <span class="im"><img src="${it.headerImg}" alt=""></span>
   <div><h3>${it.product_name}</h3>${it.parsed_attrs&&it.parsed_attrs.length?`<p class="at">${it.parsed_attrs.map(a=>`<span>${a.attr_name}: <b>${a.value}</b></span>`).join('')}</p>`:''}
-   ${it.returned_quantity>0?`<p class="ri-r">Already returned: ${it.returned_quantity}</p>`:''}</div>
-  <div class="ri-p"><p class="p">$${(it.price||0).toFixed(2)}</p>
-   ${n?`<div class="qty"><button type="button" data-dec="${it.item_id}" ${n<=1?'disabled':''} aria-label="Decrease">-</button><b>${n}</b><button type="button" data-inc="${it.item_id}" ${n>=it.returnable_quantity?'disabled':''} aria-label="Increase">+</button></div><span class="ri-m">/ ${it.returnable_quantity}</span>`:''}</div></li>`}).join('')}</ul>
-  <p class="ri-s"><span>Estimated Refund:</span><b>$${refund().toFixed(2)}</b></p>`;
+   ${it.returned_quantity>0?`<p class="rt">Already returned: ${it.returned_quantity}</p>`:''}</div>
+  <div class="pq"><p class="p">$${(it.price||0).toFixed(2)}</p>
+   ${n?`<div class="qty"><button type="button" data-dec="${it.item_id}" ${n<=1?'disabled':''} aria-label="Decrease">-</button><b>${n}</b><button type="button" data-inc="${it.item_id}" ${n>=it.returnable_quantity?'disabled':''} aria-label="Increase">+</button></div><span class="mx">/ ${it.returnable_quantity}</span>`:''}</div></li>`}).join('')}</ul>`;
  sum();
 }
 const refund=()=>items.reduce((s,it)=>s+(sel[it.item_id]?(it.price||0)*sel[it.item_id]:0),0);
-function sum(){const r=showIt()&&refund()>0;$('oRf').hidden=!r;if(r)$('oRfV').textContent='$'+refund().toFixed(2)}
+function sum(){const r=showIt();$('bR').hidden=!r;$('bL').hidden=r;
+ if(r)$('bRv').innerHTML=`<span class="ax-cur">$</span>${num(refund())}`}
 
 function onType(){
  const sh=showIt();$('sIt').hidden=!sh;number();$('eTy').textContent='';$('sTy').classList.remove('bad');
@@ -57,13 +59,13 @@ function onType(){
 
 /* evidence: thumbnails + the Add Photos tile while fewer than 6 */
 function evid(up){
- $('ev').innerHTML=ev.map((src,i)=>`<div class="ev-t"><img src="${src}" alt="Evidence ${i+1}"><button type="button" data-rm="${i}" aria-label="Remove">${LT.ic('x')}</button></div>`).join('')+
-  (ev.length<6?`<label class="ev-add${up?' up':''}"><input type="file" id="fi" accept="image/png,image/jpeg,image/jpg,image/webp" multiple hidden>${up?'<span class="spn"></span>':LT.ic('plus')}<span>${up?'Uploading...':'Add Photos'}</span></label>`:'');
+ $('ev').innerHTML=ev.map((src,i)=>`<div class="t"><img src="${src}" alt="Evidence ${i+1}"><button type="button" data-rm="${i}" aria-label="Remove">${LT.ic('x')}</button></div>`).join('')+
+  (ev.length<6?`<label class="add${up?' up':''}"><input type="file" id="fi" accept="image/png,image/jpeg,image/jpg,image/webp" multiple hidden>${up?'<span class="spn"></span>':LT.ic('plus')}<span>${up?'Uploading...':'Add Photos'}</span></label>`:'');
 }
 document.addEventListener('change',e=>{
  if(e.target.name==='ty')return onType();
  const c=e.target.closest('[data-it]');
- if(c){const it=items.find(x=>x.item_id==c.dataset.it);if(c.checked)sel[it.item_id]=1;else delete sel[it.item_id];renderItems();return}
+ if(c){if(c.checked)sel[c.dataset.it]=1;else delete sel[c.dataset.it];renderItems();return}
  if(e.target.id==='fi'){
   const fs=[...e.target.files].slice(0,6-ev.length),ok=[];
   fs.forEach(f=>{if(f.size>10*1024*1024)LT.toast(`${f.name} exceeds 10MB limit`);else ok.push(URL.createObjectURL(f))});
@@ -89,7 +91,7 @@ function validate(){
 }
 $('fm').addEventListener('submit',e=>{
  e.preventDefault();if(busy)return;
- if(!validate()){LT.toast('Please check the form and fix the errors');(document.querySelector('.cs.bad,.fd.bad')||{}).scrollIntoView?.({behavior:'smooth',block:'center'});return}
+ if(!validate()){LT.toast('Please check the form and fix the errors');const x=document.querySelector('.ax-sec.bad,.fd.bad');if(x&&!q.has('now'))x.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(showIt()&&!Object.keys(sel).length){LT.toast('Please select at least one item to return');$('sIt').scrollIntoView({behavior:'smooth',block:'center'});return}
  busy=true;const b=$('go');b.disabled=true;b.innerHTML='<span class="spn"></span>Submit';
  setTimeout(()=>{LT.toast('After-sale request submitted successfully!');setTimeout(()=>location.href='after-sale.html',1500)},900);

@@ -63,15 +63,13 @@ Light Travel 的识别来自四样东西，按这个顺序用：
 | 表单 | `.fd input`（checkout.css） | 高 50，圆角 12，白底，1px `#d9dce0` 描边；聚焦时蓝色描边加 3px 光圈；出错用 `.fd.bad` |
 | 分区编号 | `.cs-n` 01…05 | 交易页分区用编号，不用图标方块 |
 | 步骤条 | `site.js` 的 `ck-hd` | 步骤之间用刻度连接线；手机上只显示数字和当前步骤名 |
-| 状态标签 | `.st`（orders.css），`LT.chip(status)` | 浅灰胶囊 + 彩色圆点；蓝 = 进行中，绿 = 已送达/完成，琥珀 = 待付款，灰 = 已取消，墨色 = 退款 |
-| 订单状态块 | `.dt-st` + `.ms`（order-detail.css），`LT.MSG` | 只在订单详情。先一句生产状态说明（payment-result 的 statusMessage），再 4 个节点 Paid → Shipped → In Transit → Delivered；已到达打勾，最新到达的高亮；节点下写真实时间（pay_time / ship_time / deliver_time），未送达写 Estimated Delivery；清关只替换第 3 个节点的文字；Completed 不是节点；待付款不显示，取消/退款只显示那句话；手机竖排 |
-| 订单卡片 | `.oc`（orders.css） | 白底 1px 描边，圆角 24；头部订单号 + 日期 + 状态标签，商品行，底部合计 + 操作；整卡可点进详情；列表不放进度 |
-| 售后进度 | `.dt-st` + `.ms.ms3`（after-sale.css） | 3 个节点 Submitted → Review → Processing，用生产的子标签（Pending / Approved / Rejected，Pending / In Progress / Completed / Closed）；标记：done 蓝底打勾、run 白圈蓝点加光圈（进行中）、bad 红底叉（被拒）、off 灰底（关闭）；手机竖排 |
-| 服务类型 | `LT.SERVICE_IC` + `.asc-ic` / `.as-tc` | Refund Only → refund，Return & Refund → box，Exchange → swap，Resend → truck，Repair → tool；申请页是 5 张可选卡片（选中蓝底白图标），未发货订单只显示 Refund Only |
-| 退货商品勾选 | `.oi.ri`（after-sale.css） | 订单商品行前加 24px 方形勾选框；可退数量为 0 的行置灰并写 Already returned；选中后出现 `.qty` 步进器和 “/ max”；底部 Estimated Refund |
-| 凭证图片 | `.ev`（after-sale.css） | 方形圆角 14 的照片格，点开灯箱 `.as-lb`；申请页最后一格是虚线 Add Photos，最多 6 张 |
-| 审核记录 | `.lg`（after-sale.css） | 细线串起的空心圆点（蓝 = 通过/处理中，红 = 拒绝，绿 = 完成，灰 = 关闭）+ 状态标签 + 审核人 + 备注 + 时间 |
-| 筛选列表 | `.od-f`（orders.css） | 桌面：细线行，选中项左侧蓝色竖条；≤1100：横向滚动的胶囊 |
+| 状态词 | `.sw`（account.css） | 彩点 + 12px 大写状态词；蓝 = 进行中（点有呼吸光圈），绿 = 完成，琥珀 = 待付款/待审核，红 = 被拒，灰 = 取消/关闭，墨色 = 退款。一个订单/售后只显示一个状态；售后用 `LT.asState` 把审核和处理合成一个 |
+| 账户页页头 | `.ax-mh` + `.ax-tabs` | 超大粗斜体标题，右侧当前筛选的数量大细体数字；下面是文字筛选条（墨色上线、蓝色下划线） |
+| 列表行 | `.or`（订单 / 售后记录） | 无卡片框的细线行：216px 产品图（多件叠小卡，售后左上角放服务图标）→ 状态词 + 标题 + 商品 + 编号日期 → 大号细体金额 → 一个实心主操作 + View Details 箭头链接 |
+| 详情首屏 | `.ax-hero` | 左：eyebrow + 编号 + 状态做大标题 + 一句话（订单用 LT.MSG，售后用管理员备注）+ `.ax-ms` 节点（文字在先，上方 2px 进度线）+ 操作/下一步表单；右：`.ax-stage` 大产品舞台 + `.tk` + 名称（售后左上角服务标签） |
+| 编辑式分区 | `.ax-sec` | 左 300px 编号 + 标题，右内容；首条线墨色；编号按显示的分区自动排 |
+| 金额汇总 | `.ax-sum` | 深色卡，细线行，最后一行是最大的细体总额（TOTAL COST / Refund Amount） |
+| 售后申请 | `.ax-ty` `.ax-ri` `.ax-ev` `.ax-bar` | 服务类型是 5 张大方块（选中变深色）；退货商品圆形勾选 + 步进器；凭证方块 + 虚线 Add Photos；底部吸附条放 Estimated Refund 大数字和 Submit（右侧给浮动聊天按钮留 76px） |
 | 产品舞台 | `.stage`（payment.css） | 浅灰大圆角底 + 主产品抠图 + 底部 `.tk` 刻度 + 名称 + 其余商品缩略图；进场时轮子滚入 |
 | 配送路线地图 | `.route` + `assets/world-dots.svg` | 点阵世界地图（等距圆柱投影，纬度 78~-58）；厦门为起点（白色标签），客户城市为终点（深色标签），蓝色弧线描线动画；国家到坐标的对照表放在前端 |
 | 弹窗 | `.mdl` | Esc 和点击遮罩可以关闭；确认按钮执行时显示 spinner，并禁用两个按钮 |
@@ -132,7 +130,7 @@ Light Travel 的识别来自四样东西，按这个顺序用：
 - 详情接口返回整份订单：create_time、pay_time、ship_time、deliver_time 都能直接用；运输中和清关没有时间。
 - Estimated Delivery 在生产里固定是发货时间 + 10 天，不分 EMS / DHL。
 
-## 账户页 v2 语言（`css/account.css`，订单列表 / 订单详情已按此重做；售后、消息、账户以后都用它）
+## 账户页 v2 语言（`css/account.css`，订单列表、订单详情、售后记录/详情/申请都已按此重做；消息、账户以后也用它）
 
 先问“用户来这一页要知道什么、要做什么”，再排版；接口字段只是素材，不是布局。
 - **字体对比出设计感**：标题 Archivo 800 斜体收尾（`My <em>Orders</em>`，详情页直接用状态做标题 `In <em>Transit</em>`），金额和计数用 250–300 细体大号数字 `.ax-num`（货币 `USD` 小号上标 `.ax-cur`），小标签 12px 大写 .16em `.ax-ey`。site.css 的字重范围已放开到 100–900。

@@ -1,36 +1,51 @@
-/* After-Sale Records — copy, filters and card fields verbatim from pages/after-sale/index.vue:
+/* After-Sale Records v2 — copy, filters and fields verbatim from pages/after-sale/index.vue:
    STATUS filters (Completed filters on handle_status, the rest on review_status), #id, Related Order,
-   review + handle badges, Type / Reason / Refund, the review remark, date, View Details, empty and loading states. */
+   Type / Reason / Refund, the review remark, date, View Details, empty and loading states.
+   Layout as My Orders v2: the wheels large, one status in words (LT.asState), the service as the headline,
+   the refund in big light numerals; View Details is filled when the customer has something to do. */
 (function(){
 const $=id=>document.getElementById(id);
 const FILTERS=[['all','All Records'],['pending','Pending Review'],['approved','Approved'],['rejected','Rejected'],['completed','Completed']];
 const PER=10;
 let sel='all';
 $('flt').innerHTML=FILTERS.map(([v,l])=>`<li><button type="button" data-f="${v}">${l}</button></li>`).join('');
+const num=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const arrow='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>';
+const sd=t=>new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
 
-const card=a=>`<article class="oc asc" data-go="${a.after_sale_id}">
- <header class="oc-h"><div class="asc-t"><span class="asc-ic">${LT.ic(LT.SERVICE_IC[a.service_type])}</span>
-  <div><h3>#${a.after_sale_id}</h3><p>Related Order: ${a.order_id}</p></div></div>
-  <div class="asc-b">${LT.rChip(a.review_status)}${LT.hChip(a.handle_status)}</div></header>
- <dl class="asc-kv"><div><dt>Type</dt><dd>${LT.SERVICE[a.service_type]}</dd></div>
-  <div class="rs"><dt>Reason</dt><dd>${a.reason}</dd></div>
-  ${a.refund_amount?`<div><dt>Refund</dt><dd class="rf">USD ${a.refund_amount.toFixed(2)}</dd></div>`:''}</dl>
- ${a.review_remark?`<p class="asc-rm">${LT.ic('note')}<span>${a.review_remark}</span></p>`:''}
- <footer class="oc-f asc-f"><span>${LT.date(a.create_time)}</span><a class="link" href="after-sale-detail.html?id=${a.after_sale_id}">View Details</a></footer>
-</article>`;
+function card(a){
+ const [st,tone]=LT.asState(a),its=LT.asItems(a),[it,...rest]=its.length?its:[{}],url='after-sale-detail.html?id='+a.after_sale_id;
+ const todo=LT.needsReturn(a)&&!a.return_tracking_number;
+ return `<article class="or ${tone} asr" data-go="${a.after_sale_id}">
+  <a class="or-im" href="${url}" tabindex="-1" aria-hidden="true">${it.headerImg?`<img src="${it.headerImg}" alt="">`:''}${it.quantity>1?`<span class="q">×${it.quantity}</span>`:''}
+   <span class="asr-ic">${LT.ic(LT.SERVICE_IC[a.service_type])}</span>
+   ${rest.length?`<span class="or-more">${rest.slice(0,2).map(r=>`<span><img src="${r.headerImg}" alt=""></span>`).join('')}</span>`:''}</a>
+  <div class="or-b">
+   <p class="or-s"><span class="sw ${tone}"><i></i>${st}</span></p>
+   <h3><a href="${url}">${LT.SERVICE[a.service_type]}</a></h3>
+   <p class="asr-p">${its.map(i=>i.product_name+(i.quantity>1?` <small>× ${i.quantity}</small>`:'')).join('<br>')}</p>
+   <p class="asr-r">${a.reason}</p>
+   ${a.review_remark?`<p class="asr-rm">${LT.ic('note')}<span>${a.review_remark}</span></p>`:''}
+   <p class="or-m"><span>#${a.after_sale_id}</span><span>Related Order: ${a.order_id}</span><span>${sd(a.create_time)}</span></p>
+  </div>
+  <div class="or-t">${a.refund_amount?`<span class="ax-ey">Refund</span><span class="ax-num"><span class="ax-cur">USD</span>${num(a.refund_amount)}</span>`:''}</div>
+  <div class="or-a">${todo?`<a class="btn btn-primary" href="${url}">View Details</a>`:`<a class="lk" href="${url}">View Details${arrow}</a>`}</div>
+ </article>`;
+}
 
 function render(mode){
  document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x.dataset.f===sel));
+ $('ctL').textContent=FILTERS.find(f=>f[0]===sel)[1];
  const L=$('list');
- if(mode==='loading'){L.innerHTML=`<div class="od-ld"><span class="ring"></span><p>Loading after-sale records...</p></div>`+
-  '<div class="oc sk-c"><span class="sk" style="width:40%"></span><span class="sk" style="width:70%"></span><span class="sk" style="width:55%"></span></div>'.repeat(2);return}
- const rows=LT_AFTER_SALES.filter(a=>sel==='all'||(sel==='completed'?a.handle_status==='completed':a.review_status===sel));
- if(mode==='empty'||!rows.length){
-  L.innerHTML=`<div class="em od-em"><div class="em-im"><img src="assets/products/wr25-50.webp" alt=""></div>
+ if(mode==='loading'){$('ctN').textContent='00';
+  L.innerHTML=`<div class="ax-ld"><span class="ring"></span><p>Loading after-sale records...</p></div>`+'<div class="or or-sk"><span class="or-im"></span><div><span class="sk" style="width:22%"></span><span class="sk" style="width:64%;height:22px"></span><span class="sk" style="width:40%"></span></div></div>'.repeat(2);return}
+ const rows=mode==='empty'?[]:LT_AFTER_SALES.filter(a=>sel==='all'||(sel==='completed'?a.handle_status==='completed':a.review_status===sel));
+ $('ctN').textContent=String(rows.length).padStart(2,'0');
+ if(!rows.length){
+  L.innerHTML=`<div class="em ax-em"><div class="em-im"><img src="assets/products/wr25-50.webp" alt=""></div>
    <h2>No Records <em>Found</em></h2><p>You haven't submitted any after-sale requests yet.</p><a class="btn btn-primary" href="orders.html">GO TO ORDERS</a></div>`;return}
- L.innerHTML=rows.slice(0,PER).map(card).join('')+
-  `<nav class="pg" aria-label="Pagination"><button type="button" disabled aria-label="Previous page"><svg viewBox="0 0 12 12"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button><button type="button" class="on" aria-current="page">1</button><button type="button" disabled aria-label="Next page"><svg viewBox="0 0 12 12"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></button></nav>`;
- L.querySelectorAll('.oc').forEach((c,i)=>c.style.animationDelay=i*60+'ms');
+ L.innerHTML=rows.slice(0,PER).map(card).join('');
+ L.querySelectorAll('.or').forEach((c,i)=>c.style.animationDelay=i*80+'ms');
 }
 const load=()=>{render('loading');setTimeout(()=>render(),700)};
 

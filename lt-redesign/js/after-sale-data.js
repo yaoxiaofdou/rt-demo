@@ -15,6 +15,18 @@ const rt={pending:'warn',approved:'go',rejected:'bad'},ht={pending:'off',process
 LT.rChip=s=>`<span class="st ${rt[s]}"><i></i>${LT.REVIEW[s]}</span>`;
 LT.hChip=s=>`<span class="st ${ht[s]}"><i></i>${LT.HANDLE[s]}</span>`;
 LT.canCancelAS=a=>a.review_status==='pending';
+/* one status for the customer: the review until it is decided, then the handling. Labels are the live ones. */
+LT.asState=a=>{const r=a.review_status,h=a.handle_status;
+ if(r==='pending')return['Pending Review','warn'];
+ if(r==='rejected')return['Rejected','bad'];
+ /* approved returns wait on the customer's parcel first: still "Approved" until a tracking number is in */
+ if(h==='pending'||(LT.needsReturn(a)&&!a.return_tracking_number))return['Approved','go'];
+ return[LT.HANDLE[h],{processing:'go',pending_refund:'ref',refund_processing:'ref',completed:'ok',closed:'off'}[h]]};
+/* the live endpoint update-return-logistics accepts a tracking number only here */
+LT.needsReturn=a=>a.service_type==='return_refund'&&a.review_status==='approved'&&a.handle_status==='pending_refund';
+/* the wheels a request is about: its return_items matched to the order's rows by name, else the whole order */
+LT.asItems=a=>{const o=(window.LT_ORDERS||[]).find(x=>x.order_id===a.order_id),ri=a.return_items||[];if(!o)return[];
+ return ri.length?ri.map(r=>({...(o.orderItems.find(i=>i.product_name===r.product_name)||{}),product_name:r.product_name,quantity:r.return_quantity})):o.orderItems};
 
 const T=(d,h)=>d+'T'+h;
 window.LT_AFTER_SALES=[
