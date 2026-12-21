@@ -10,41 +10,33 @@
 <body data-nav="explore">
 <div id="site-header"></div>
 
-<!-- HERO: inset, brand-tinted lab photo -->
-<section class="hx">
-  <div class="ph"><img src="assets/t-lateral.webp" alt=""></div>
-  <div class="wrap on-dark">
+<!-- HERO: one real test, replayed at its real speed (js/press.js). h1: seoH1 of getSwiperByType?type=3; lead: page intro -->
+<section class="lab">
+  <div class="lab-t">
     <nav class="crumbs"><a href="testing.html">EXPLORE</a><span class="sep">/</span><span class="cur">Testing</span></nav>
-    <span class="eyebrow">Rim and Wheel Quality Testing</span>
-    <h1 class="h-display">Carbon wheel testing <em>beyond industry standards</em></h1>
-    <p class="lead-1">Every Light Travel carbon rim and wheelset must earn its place on the trail — on our own lab bench first.</p>
+    <h1>Carbon Wheel Testing Beyond Industry Standards</h1>
+    <p>Every Light Travel carbon rim and wheelset must earn its place on the trail — on our own lab bench first.</p>
   </div>
-</section>
-
-<!-- INTRO STATEMENT + SPEC STRIP -->
-<section class="sec">
-  <div class="wrap">
-    <p class="stmt rv">This page documents the tests we run in-house: impact resistance drops, vertical and lateral stiffness measurement, fatigue cycling, air-leak integrity, spoke-hole pull-out and more. Each protocol is built around international cycling safety standards, and samples from every production batch are re-tested, so the wheel you unbox performs like the one we validated.</p>
-    <div class="spec rv">
-      <div class="tk"></div>
-      <div class="row">
-        <div><span class="num">350<small>kgf</small></span><span>Spoke Hole Pull-Out Test</span></div>
-        <div><span class="num">200<small>J</small></span><span>Impact Resistance Test</span></div>
-        <div><span class="num">80<small>°C</small></span><span>Greenhouse Test</span></div>
-        <div><span class="num">120<small>psi</small></span><span>Inflation Pressure Test</span></div>
-      </div>
+  <div class="press" id="press">
+    <img class="hd" id="phHead" src="assets/press/head.webp" alt="">
+    <img class="rm" id="phRim" src="assets/press/rim.webp" alt="Vertical Stiffness Test for Carbon Wheels">
+    <div class="rd" id="phRead">
+      <div class="n"><b id="phNum">1.40</b><small>mm</small></div>
+      <p>Maximum deflection at valve hole</p>
+      <p class="q">vertical load up to 50 kgf at 0.4 mm/s</p>
+      <div class="a"><a href="testing-detail.html?t=vertical-stiffness-test">Vertical Stiffness Test</a><button id="phGo" type="button" aria-label="Vertical Stiffness Test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4.5V9h4.5"/></svg></button></div>
     </div>
   </div>
 </section>
 
-<!-- LAB RECORDS -->
-<section class="sec" id="tests" style="padding-top:0">
+<!-- THE TESTS -->
+<section class="sec" id="tests">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><span class="eyebrow">Tests for rims / wheels</span>
-        <h2 class="h2" style="margin-top:14px;max-width:900px">Browse the test reports below to see exactly how we push carbon fibre <em>past its limits.</em></h2></div>
+    <div class="t-in rv">
+      <h2 class="h2">Browse the test reports below to see exactly how we push carbon fibre past its limits.</h2>
+      <p>This page documents the tests we run in-house: impact resistance drops, vertical and lateral stiffness measurement, fatigue cycling, air-leak integrity, spoke-hole pull-out and more. Each protocol is built around international cycling safety standards, and samples from every production batch are re-tested, so the wheel you unbox performs like the one we validated.</p>
     </div>
-    <div class="recs" id="recs"></div>
+    <div class="ts" id="recs"></div>
   </div>
 </section>
 
@@ -54,8 +46,7 @@
     <div class="rider rv">
       <img src="assets/rider-tomas.jpg" alt="">
       <div class="in on-dark">
-        <span class="eyebrow">Rider stories</span>
-        <h3>Custom logos, and 300 g lighter than his old wheels</h3>
+                <h3>Custom logos, and 300 g lighter than his old wheels</h3>
         <blockquote>“Cycling is my life—I devote almost all my free time to it.”</blockquote>
         <div class="who"><b>Tomas Svoboda</b>Czech Republic · 13+ years riding</div>
         <a class="btn btn-primary" href="story.html?s=tomas">Read story <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -68,8 +59,7 @@
 <section class="sec bg-soft">
   <div class="wrap t-faq">
     <div class="side rv">
-      <span class="eyebrow">Lab notes</span>
-      <h2 class="h2">Product Testing <em>Common Questions</em></h2>
+      <h2 class="h2">Product Testing Common Questions</h2>
     </div>
     <div class="acc rv" id="faq"></div>
   </div>
@@ -79,7 +69,7 @@
 <section class="sec">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="eyebrow">Tested on our wheels</span><h2 class="h2" style="margin-top:14px">Carbon Wheels Built to <em>This Standard</em></h2></div>
+      <h2 class="h2">Carbon Wheels Built to This Standard</h2>
       <a class="btn btn-ghost" href="products.html">Explore all carbon wheels <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
     <div class="p-grid rv" id="products"></div>
@@ -98,14 +88,13 @@ window.LT_FAQ=[
  ['How do stiffness test results translate to ride feel?','Vertical stiffness governs how much the wheel deflects under rider weight and bumps, while lateral stiffness determines how precisely it tracks through corners and sprints. We measure both on a fixture and tune the layup so wheels stay laterally stiff for accurate handling without becoming vertically harsh — the difference between a wheel that feels "fast" and one that simply feels "stiff".']
 ];
 const plus='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg>';
-document.getElementById('faq').innerHTML=LT_FAQ.map(([q,a],i)=>`<div class="acc-item ${i?'':'open'}"><button class="acc-q"><span class="n">0${i+1}</span>${q}<span class="pm">${plus}</span></button><div class="acc-a"><div><p>${a}</p><a class="link" href="service.html#testing-faq">Read more</a></div></div></div>`).join('');
+document.getElementById('faq').innerHTML=LT_FAQ.map(([q,a],i)=>`<div class="acc-item ${i?'':'open'}"><button class="acc-q">${q}<span class="pm">${plus}</span></button><div class="acc-a"><div><p>${a}</p><a class="link" href="service.html#testing-faq">Read more</a></div></div></div>`).join('');
 const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
-const pad=i=>String(i+1).padStart(2,'0'),N=LT_TESTS.length;
-/* rhythm: pairs, with wide feature records on tests that carry a key figure; wide cards alternate photo side */
-const WIDE=[4,9,10];let wi=0;
-document.getElementById('recs').innerHTML=LT_TESTS.map((t,i)=>recCard(t,i,WIDE.includes(i)?('wide'+(wi++%2?' flip':'')):'')).join('');
+/* photo = previewimg, title, description: GET /website/review/list. The figure is a fixed value per slug, taken from that report; no figure = photo only */
+document.getElementById('recs').innerHTML=LT_TESTS.map(testCard).join('');
 renderProducts(document.getElementById('products'));
 </script>
+<script src="js/press.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

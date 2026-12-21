@@ -180,6 +180,13 @@ Light Travel 的识别来自四样东西，按这个顺序用：
 - 只有路面照片和轮子抠图是前端静态资源，按 slug 对照；BMX 的圈是从自家商品图抠的（20 寸，按 .72 显示）；没有图的 slug 只显示路面。
 - `.dp` 深度对比只在 Road 出现，文案来自 Road 的 seo_copy 第二段；三张轮圈同一比例，`--d` 是轮圈截面占直径的比例。
 
+## Testing v4（`testing.html` `testing-detail.html` + `css/testing.css` `js/press.js` `js/testing-detail.js`；待用户确认）
+
+- 列表页的主意：真实压头压在真实轮圈上，读数在圈的正中间。压头和轮圈抠自“垂直刚度测试”自己的照片；速度是报告写的 0.4 mm/s，所以 3.5 秒走到 1.40 mm。**动画里的每个数都要能从报告推出来**；载荷中间值报告没有，就不让它跳数字。
+- 测试列表 `.ts/.tc`：完整大照片（接口的 previewimg，多为 4096×3072；不要用 1920×500 的 headimg）按 7:5 和 5:7 交替，关键数字压在照片上。关键数字按 slug 固定在前端，改报告时要一起改。
+- 详情页：左标题右整张照片。正文是后管富文本（Word 粘贴），前端按三条规则排版：● 开头 = 一行“名称 / 数值”，整段粗体 = 小标题，其余 = 段落。不做接口给不出的手工图表（旧稿的刻度条、76% 卡片已删）。
+- 验收：11 篇正文去掉圆点和冒号后，页面文字必须和接口原文一字不差。
+
 ## 售后的真实规则（qqty-service，做售后相关设计前先看）
 
 - review_status：pending / approved / rejected。handle_status：pending、processing、pending_refund、refund_processing、completed、closed。

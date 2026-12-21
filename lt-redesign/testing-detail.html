@@ -10,70 +10,33 @@
 <body data-nav="explore">
 <div id="site-header"></div>
 
-<section class="hx sm">
-  <div class="ph"><img src="assets/t-greenhouse.webp" alt=""></div>
-  <div class="wrap on-dark">
-    <nav class="crumbs"><a href="testing.html">PRODUCT TESTING</a><span class="sep">/</span><span class="cur">GREENHOUSE HEAT TEST FOR CARBON WHEELS</span></nav>
-    <span class="eyebrow">04 / 11 · Greenhouse Test</span>
-    <h1 class="h-display" style="max-width:900px">Greenhouse Heat Test <em>for Carbon Wheels</em></h1>
-    <div class="meta"><span>April 30, 2026</span><span>Updated September 9, 2026</span><span>1 min read</span></div>
+<!-- title, dates, photo (previewimg, uncropped), body: GET /website/review/detail -->
+<section class="dt">
+  <div class="dt-t">
+    <nav class="crumbs"><a href="testing.html">PRODUCT TESTING</a><span class="sep">/</span><span class="cur" id="dC"></span></nav>
+    <h1 id="dH"></h1>
+    <div class="dt-m" id="dM"></div>
   </div>
+  <img id="dI" alt="">
 </section>
 
 <div class="wrap d-body">
-  <article class="d-main">
-    <p class="d-lead rv">The rim is placed in a curing oven at <mark>80°C</mark> for <mark>4 hours</mark> with a tire inflated to <mark>65 psi</mark>. Measurements are taken at six evenly spaced points.</p>
-
-    <div class="record rv">
-      <div class="hd"><span>Pass criteria</span><span>Result vs. limit</span></div>
-      <div class="it">
-        <div class="top"><span class="lbl">Outer width change<small>≤5%</small></span><span class="res num">1.2<small>%</small></span></div>
-        <div class="gauge" style="--w:24%"><div class="tk"></div><i></i><b>1.2%</b><span class="z">0</span><span class="l">≤5%</span></div>
-      </div>
-      <div class="it">
-        <div class="top"><span class="lbl">Spoke tension loss<small>≤15%</small></span><span class="res num">6<small>%</small></span></div>
-        <div class="gauge" style="--w:40%"><div class="tk"></div><i></i><b>6%</b><span class="z">0</span><span class="l">≤15%</span></div>
-      </div>
-    </div>
-
-    <div class="margins rv">
-      <div><span class="num">76%</span><p>The measured width change was 76% below the maximum allowed limit.</p></div>
-      <div><span class="num">60%</span><p>The measured spoke tension loss was 60% below the maximum allowed limit.</p></div>
-    </div>
-
-    <p class="d-quote rv">For the rider, this means the tested rim retained its shape and spoke tension well within Light Travel’s limits after high-temperature exposure. This reduces concern about heat-related deformation or tension loss under the tested conditions.</p>
-
-    <div class="d-author">
-      <span class="av">L</span><div><b>Light Travel Lab Team</b><span>Contributor · April 30, 2026</span></div>
-      <a class="link" href="testing.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Back to Product Testing</a>
-    </div>
-  </article>
-
+  <article class="rp" id="dB"></article>
   <aside class="d-side">
-    <h4>More Lab Tests</h4><ul class="d-toc" id="toc"></ul>
-    <div class="help">
-      <b>Talk to our team</b>
-      <p>Technical questions answered within 24 hours. Crash claims within 24 hours on business days.</p>
-      <a class="btn btn-primary" href="#">WhatsApp</a>
-    </div>
+    <h2>More Lab Tests</h2><ul class="d-toc" id="toc"></ul>
+    <a class="link" href="testing.html">Back to Product Testing</a>
   </aside>
 </div>
 
-<div class="wrap" style="padding-bottom:24px"><nav class="pn" id="pn"></nav></div>
-
-<section class="sec" style="padding-top:88px">
-  <div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">Keep exploring</span><h2 class="h2" style="margin-top:14px">More <em>Lab Tests</em></h2></div>
-      <a class="link" href="testing.html">Back to Product Testing <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
-    <div class="recs c4 rv" id="more"></div>
-  </div>
+<section class="sec" style="padding-top:0">
+  <div class="wrap"><div class="ts" id="more"></div></div>
 </section>
 
 <section class="sec bg-soft">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="eyebrow">Tested on our wheels</span><h2 class="h2" style="margin-top:14px">Carbon Wheels Built to <em>This Standard</em></h2></div>
-      <a class="btn btn-ghost" href="#">Explore all carbon wheels <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <h2 class="h2">Carbon Wheels Built to This Standard</h2>
+      <a class="btn btn-ghost" href="products.html">Explore all carbon wheels <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
     <div class="p-grid rv" id="products"></div>
   </div>
@@ -82,19 +45,8 @@
 <div id="site-footer"></div>
 <script src="js/catalog.js"></script>
 <script src="js/testing-data.js"></script>
-<script>
-const pad=i=>String(i+1).padStart(2,'0'),N=LT_TESTS.length;
-const ci=LT_TESTS.findIndex(t=>t.slug==='greenhouse-test');
-document.getElementById('toc').innerHTML=LT_TESTS.map((t,i)=>`<li><a href="${i===ci?'#':'testing-detail.html'}" class="${i===ci?'cur':''}"><b>${pad(i)}</b>${t.title}</a></li>`).join('');
-const pv=LT_TESTS[ci-1],nx=LT_TESTS[ci+1];
-document.getElementById('pn').innerHTML=`<a href="testing-detail.html"><div class="ph"><img src="assets/${pv.img}" alt=""></div><div><small>← ${pad(ci-1)} / ${N}</small><strong>${pv.title}</strong></div></a>
- <a class="nx" href="testing-detail.html"><div class="ph"><img src="assets/${nx.img}" alt=""></div><div><small>${pad(ci+1)} / ${N} →</small><strong>${nx.title}</strong></div></a>`;
-const more=['wheelset-lateral-stiffness-test','wheel-building-test','impact-resistance-test','spoke-hole-pull-out-test'];
-document.getElementById('more').innerHTML=more.map(sl=>{const i=LT_TESTS.findIndex(x=>x.slug===sl);return recCard(LT_TESTS[i],i,'')}).join('');
-renderProducts(document.getElementById('products'));
-const rt=document.querySelector('.record');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){rt.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(rt);
-if(location.search.includes('static'))rt.classList.add('in');
-</script>
+<script src="js/testing-content.js"></script>
+<script src="js/testing-detail.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

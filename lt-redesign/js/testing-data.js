@@ -10,10 +10,10 @@ window.LT_TESTS=[
  {slug:'greenhouse-test',chip:'Greenhouse Test',title:'Greenhouse Heat Test for Carbon Wheels',img:'t-greenhouse.webp',
   desc:'Heat can affect rim shape, tire pressure, and spoke tension. This matters during prolonged sun exposure, hot storage conditions, and sustained braking heat.',
   k:'80',u:'°C',cap:'The rim is placed in a curing oven at 80°C for 4 hours'},
- {slug:'impact-resistance-test',chip:'Impact Resistance Test',title:'Impact Resistance Test for Carbon Wheels',img:'t-impact.png',
+ {slug:'impact-resistance-test',chip:'Impact Resistance Test',title:'Impact Resistance Test for Carbon Wheels',img:'t-impact.png',pos:'50% 100%',
   desc:'Wheels can take sharp impacts from potholes, rocks, trail obstacles, or bottom-outs. Impact testing checks whether the rim structure can tolerate category-appropriate strikes.',
   k:'200',u:'J',cap:'DH-30: 200J'},
- {slug:'spoke-hole-pull-out-test',chip:'Spoke Hole Pull-Out Test',title:'Spoke Hole Pull-Out Test for Carbon Rims',img:'t-spoke-hole.webp',
+ {slug:'spoke-hole-pull-out-test',chip:'Spoke Hole Pull-Out Test',title:'Spoke Hole Pull-Out Test for Carbon Rims',img:'t-spoke-hole.webp',pos:'50% 100%',
   desc:'The spoke hole area carries high tension once the wheel is built. Weak reinforcement around the nipple bed can lead to cracking, deformation, or long-term build issues.',
   k:'350',u:'kgf',cap:'Each spoke hole must withstand at least 350 kgf without cracking.'},
  {slug:'lateral-stiffness-test',chip:'Lateral Stiffness Test',title:'Lateral Stiffness Test for Carbon Rims',img:'t-lateral.webp',
@@ -40,11 +40,5 @@ window.LT_PRODUCTS=[
 window.renderProducts=function(el){
   el.innerHTML=LT_PRODUCTS.map(p=>pcCard(p,p.test!=null?[String(p.test+1).padStart(2,'0'),LT_TESTS[p.test].chip]:null)).join('');
 };
-/* lab record card */
-window.recCard=function(t,i,cls){const n=String(i+1).padStart(2,'0'),N=LT_TESTS.length;
-  const go='<span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>';
-  const rd=t.k?`<div class="v"><span class="num">${t.k}<small>${t.u}</small></span><span class="cap">${t.cap}</span></div>`:`<div class="v"><span class="lm">Learn more</span></div>`;
-  const wide=(cls||'').includes('wide');
-  return `<a class="rec ${cls||''}" href="testing-detail.html"><div class="ph"><img src="assets/${t.img}" alt="${t.title}"></div>
-  <div class="bd"><span class="idx">${n} / ${N}</span><h3>${t.title}</h3><p>${t.desc}</p>${wide?'<div class="tk"></div>':''}<div class="rd">${rd}${go}</div></div></a>`;
-};
+/* test card: the figure is a fixed value per slug, taken from that report; no figure = photo only */
+window.testCard=t=>`<a class="tc rv" href="testing-detail.html?t=${t.slug}"><div class="ph"><img src="assets/tests/${t.img.replace(/^t-|\.\w+$/g,'')}.webp" alt="${t.title}" loading="lazy"${t.pos?` style="object-position:${t.pos}"`:''}>${t.k?`<div class="f"><b>${t.k}<small>${t.u}</small></b><span>${t.cap}</span></div>`:''}</div><div class="tx"><h3>${t.title}</h3><p>${t.desc}</p></div></a>`;
