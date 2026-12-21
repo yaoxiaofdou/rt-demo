@@ -16,26 +16,20 @@
 
 <!-- copy: pages/order/detail.vue -->
 <div class="wrap u4" id="od">
-  <!-- page band: the homepage's dark inset card, our own rim photo, the footer ruler on its edge -->
-  <header class="u4-band">
-    <img class="u4-band-im" src="assets/gallery/c-10.webp" alt="">
-    <div class="u4-band-in">
-      <a class="u4-bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
-      <h1>Order <em>Details</em></h1>
-      <p class="u4-meta" id="meta"><span class="sk" style="width:260px;opacity:.3"></span></p>
-    </div>
-    <div class="tk u4-tk"></div>
-  </header>
+  <a class="u4-bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
 
   <div class="u4-ld" id="ld"><span class="ring"></span><p>Loading order details...</p></div>
   <div id="pg" hidden>
-    <!-- status: where the order is and the next step, then the four stops -->
-    <section class="u4-st" id="st">
-      <div class="u4-st-h">
-        <div><h2 id="stT"></h2><p id="stS"></p></div>
+    <!-- first screen, one focal point: where the order is, said in the production sentence, beside the wheels bought -->
+    <section class="u4-hero" id="st">
+      <div class="u4-hero-t">
+        <p class="u4-meta" id="meta"></p>
+        <p class="u4-lb" id="stL"></p>
+        <h1 id="stT"></h1>
+        <ol class="u4-ms" id="ms" aria-label="Order status"></ol>
         <div class="u4-act" id="act"></div>
       </div>
-      <ol class="u4-ms" id="ms" aria-label="Order status"></ol>
+      <figure class="u4-pr" id="pr"></figure>
     </section>
 
     <div class="u4-grid">
@@ -83,7 +77,6 @@
 <script src="js/lt-icons.js"></script>
 <script src="js/order-data.js"></script>
 <script src="js/order-blocks.js"></script>
-<script src="js/order-detail-dir.js"></script>
 <script src="js/order-detail.js"></script>
 <script src="js/site.js"></script>
 </body>

@@ -4,7 +4,8 @@
    Contact Information; Order Notes; Refund History; Shipping Address; ORDER SUMMARY (Item Subtotal, Discount Amount when > 0,
    Shipping Cost, Exchange Rate, TOTAL COST, Refunded / PAID when refunded); Pay Now · Cancel Order · Confirm Receipt ·
    Complete Order · Apply After-Sale · Back to Orders. Manual (installment) orders are not drawn here yet.
-   Layout (account v4): the dark page band, the status row, then 8 + 4 columns — content and the dark summary card.
+   Layout (account v4): first screen with one focal point — the production status sentence as the headline beside the
+   wheels bought, on white, the ruler under them; then 8 + 3 columns — content and the dark summary card.
    Facts are label-over-value stacks on the grid, never label-left/value-right rows. */
 (function(){
 const $=id=>document.getElementById(id);
@@ -34,11 +35,12 @@ const row=(k,v,mu)=>`<div><dt>${k}</dt><dd${mu?' class="mu"':''}>${v}</dd></div>
 const sDate=t=>t?new Date(t).toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'}):'';
 const MAP=['shipped','in_transit','customs_clearance']; // the route is news only while the wheels are moving
 
-/* status: dot + word, one sentence, the milestones, the next step */
+/* status: the word above, the production sentence as the headline (the word itself when there is no sentence),
+   the milestones, the next step */
 function status(){
- const o=order,s=o.order_status;
- $('stT').innerHTML=`<i class="dot ${LT.tone(s)}"></i>${LT.STATUS[s]}`;
- $('stS').textContent=LT.MSG[s]||'';$('stS').hidden=!LT.MSG[s];
+ const o=order,s=o.order_status,msg=LT.MSG[s],dot=`<i class="dot ${LT.tone(s)}"></i>`;
+ $('stL').innerHTML=msg?dot+LT.STATUS[s]:'';$('stL').hidden=!msg;
+ $('stT').innerHTML=msg||dot+LT.STATUS[s];
  /* Paid, Shipped, In Transit (relabelled during customs), Delivered with the estimate until it lands */
  const reach={paid:0,pending_shipment:0,shipped:1,in_transit:2,customs_clearance:2,delivered:3,completed:3}[s];
  const M=$('ms');M.hidden=reach===undefined;
@@ -61,8 +63,12 @@ function status(){
 function render(){
  const o=order,s=o.order_status,cur=o.currency||'USD';
  $('meta').innerHTML=`<b>Order #${o.order_id}</b><span>${LT.date(o.create_time)}</span>`;
- $('st').className='u4-st '+LT.tone(s);
+ $('st').className='u4-hero '+LT.tone(s);
  status();
+ /* the wheels bought: the first item large, the rest as small thumbnails with the count */
+ const [it,...more]=o.orderItems;
+ $('pr').innerHTML=`<img src="${it.headerImg}" alt=""><div class="tk"></div>
+  <figcaption><b>${it.product_name}${it.quantity>1?` ×${it.quantity}`:''}</b>${more.length?`<span>${more.map(r=>`<img src="${r.headerImg}" alt="">`).join('')}+${more.reduce((t,r)=>t+r.quantity,0)}</span>`:''}</figcaption>`;
  $('oi').innerHTML=o.orderItems.map(it=>`<li><span class="im"><img src="${it.headerImg}" alt=""></span>
   <div><h3>${it.product_name}</h3>${it.parsed_attrs&&it.parsed_attrs.length?`<p class="at">${it.parsed_attrs.map(a=>`<span>${a.attr_name}: <b>${a.value}</b></span>`).join('')}</p>`:''}
   <p class="mt">Quantity: ${it.quantity} · Unit Price: ${LT.money(it.price)}</p></div>
@@ -95,7 +101,6 @@ function render(){
   ${refunded>0?`<p class="net"><span>PAID</span><b>${cur} ${net.toFixed(2)}</b></p>`:''}`;
  if(map)requestAnimationFrame(()=>LT.route($('route'),o.address_info,{done:false}));
  document.querySelectorAll('.rv a').forEach(x=>x.classList.toggle('on',x.dataset.s===(q.get('s')||'')));
- window.LT_CUR=o;document.dispatchEvent(new Event('od:render')); // review-only directions hook (js/order-detail-dir.js)
 }
 
 const cx=LT.modal('cxMdl',()=>{order.order_status='cancelled';order.tracking_number=null;LT.toast('Order cancelled successfully');render()});
