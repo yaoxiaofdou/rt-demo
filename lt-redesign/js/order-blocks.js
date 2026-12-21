@@ -57,25 +57,32 @@ LT.route=function(el,a,opt){
  const o=P(XIAMEN),d=P(to);
  const mx=(o[0]+d[0])/2,my=(o[1]+d[1])/2,dx=d[0]-o[0],dy=d[1]-o[1];
  const cx=mx-dy*.28*Math.sign(dx||1),cy=my-Math.abs(dx)*.28-20;
- const cw=el.clientWidth||600,ch=el.clientHeight||320,asp=cw/ch;
+ /* opt.left (0…1): share of the box covered on the left by a panel — the route centres in what is left */
+ const L=Math.min(Math.max(opt.left||0,0),.7);
+ const cw=el.clientWidth||600,ch=el.clientHeight||320,asp=cw*(1-L)/ch;
  let vw=Math.max(Math.abs(dx)*1.7,300),vh=vw/asp;
  if(vh<Math.abs(dy)*1.8+120){vh=Math.abs(dy)*1.8+120;vw=vh*asp}
+ const VW=vw/(1-L);
  /* opt.at (0…1): where the parcel is on the arc — the drawn part is behind it, the rest dashed ahead */
  const at=opt.at,lp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
  let q0,q1,bp;if(at!=null){const c=[cx,cy];q0=lp(o,c,at);q1=lp(c,d,at);bp=lp(q0,q1,at)}
- const vx=mx-vw/2,vy=(Math.min(o[1],d[1],cy)+Math.max(o[1],d[1]))/2-vh/2;
- el.innerHTML=`<svg viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ let vx=mx-VW*(1+L)/2,vy=(Math.min(o[1],d[1],cy)+Math.max(o[1],d[1]))/2-vh/2;
+ if(vh<H)vy=Math.min(Math.max(vy,0),H-vh); // never show empty sky above the map
+ el.innerHTML=`<svg viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${VW.toFixed(1)} ${vh.toFixed(1)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <image href="assets/world-dots.svg" x="0" y="0" width="${W}" height="${H.toFixed(1)}"/>
   <path class="arc-t" d="M${o} Q${cx},${cy} ${d}"/>${at==null?`<path class="arc" d="M${o} Q${cx},${cy} ${d}"/>`
    :`<path class="arc" d="M${o} Q${q0} ${bp}"/><path class="arc-r" d="M${bp} Q${q1} ${d}"/>`}
-  <circle class="o" cx="${o[0]}" cy="${o[1]}" r="${vw/150}"/>
-  ${opt.done?'':`<circle class="halo" cx="${d[0]}" cy="${d[1]}" r="${vw/90}"/>`}<circle class="d" cx="${d[0]}" cy="${d[1]}" r="${vw/150}"/></svg>`;
+  <circle class="o" cx="${o[0]}" cy="${o[1]}" r="${VW/150}"/>
+  ${opt.done?'':`<circle class="halo" cx="${d[0]}" cy="${d[1]}" r="${VW/90}"/>`}<circle class="d" cx="${d[0]}" cy="${d[1]}" r="${VW/150}"/></svg>`;
  const arc=el.querySelector('.arc');arc.style.setProperty('--l',arc.getTotalLength().toFixed(1));
- const sc=Math.max(cw/vw,ch/vh),ox=(cw-vw*sc)/2,oy=(ch-vh*sc)/2;
+ const sc=Math.max(cw/VW,ch/vh),ox=(cw-VW*sc)/2,oy=(ch-vh*sc)/2;
  const px=([x,y])=>[(x-vx)*sc+ox,(y-vy)*sc+oy];
  const [ax,ay]=px(o),[bx,by]=px(d);
- el.insertAdjacentHTML('beforeend',`<span class="pin o2" style="left:${ax}px;top:${ay}px">Xiamen</span><span class="pin" style="left:${bx}px;top:${by}px">${a.city}</span>`);
- if(at!=null){const [kx,ky]=px(bp);el.insertAdjacentHTML('beforeend',`<span class="pos" style="left:${kx}px;top:${ky}px">${LT.ic(opt.icon||'truck')}</span>`)}
+ el.insertAdjacentHTML('beforeend',`<span class="pin o2${at===0&&opt.img&&opt.mark!==false?' hi':''}" style="left:${ax}px;top:${ay}px">Xiamen</span><span class="pin${at===1&&opt.img?' hi':''}" style="left:${bx}px;top:${by}px">${a.city}</span>`);
+ /* the marker: the wheels bought (opt.img, turning while they travel) or an icon */
+ if(at!=null&&opt.mark!==false){const [kx,ky]=px(bp);el.insertAdjacentHTML('beforeend',opt.img
+  ?`<span class="pos wh${at>0&&at<1?' go':''}" style="left:${kx}px;top:${ky}px"><img src="${opt.img}" alt=""></span>`
+  :`<span class="pos" style="left:${kx}px;top:${ky}px">${LT.ic(opt.icon||'truck')}</span>`)}
  el.classList.remove('in');void el.offsetWidth;el.classList.add('in');
 };
 

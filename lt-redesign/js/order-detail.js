@@ -36,7 +36,14 @@ const sDate=t=>t?new Date(t).toLocaleDateString('en-US',{weekday:'short',year:'n
 
 /* first screen */
 const head=t=>{const w=t.split(' '),l=w.pop();return (w.length?w.join(' ')+' ':'')+'<em>'+l+'</em>'};
-const AT={shipped:.14,in_transit:.56,customs_clearance:.84}; // where the parcel sits on the arc
+/* where the wheels sit on the arc: waiting at Xiamen, on the way, at the door; not paid yet = the route ahead, nothing on it */
+const AT={pending_payment:0,paid:0,pending_shipment:0,shipped:.14,in_transit:.56,customs_clearance:.84,delivered:1,completed:1};
+function drawRoute(){
+ const s=order.order_status,el=$('hRoute');if(!el)return;
+ const p=$('pnl'),side=getComputedStyle(p).position==='absolute';
+ LT.route(el,order.address_info,{at:AT[s],img:order.orderItems[0].headerImg,mark:s!=='pending_payment',done:AT[s]===1,
+  left:side?(p.offsetLeft+p.offsetWidth)/el.clientWidth:0});
+}
 function status(){
  const o=order,s=o.order_status;
  $('meta').innerHTML=`<b>Order #${o.order_id}</b><span>${LT.date(o.create_time)}</span>`;
@@ -48,22 +55,20 @@ function status(){
  const M=$('ms');M.hidden=reach===undefined;
  if(reach!==undefined){
   const steps=[['card','Paid',sd(o.pay_time)],['box','Shipped',sd(o.ship_time)],['truck',s==='customs_clearance'?'Customs Clearance':'In Transit',''],
-   ['check','Delivered',o.deliver_time?sd(o.deliver_time):o.ship_time?`Estimated Delivery ${sd(eta0(o.ship_time))}`:'']];
+   ['check','Delivered',o.deliver_time?sd(o.deliver_time):o.ship_time?`Estimated Delivery<br>${sd(eta0(o.ship_time))}`:'']];
   M.innerHTML=steps.map(([ic,l,t],k)=>`<li class="${k<reach?'done':k===reach?'now':''}"${k===reach?' aria-current="step"':''}>
    <span class="n">${LT.ic(k<reach?'check':ic)}</span><b>${l}</b>${t?`<small>${t}</small>`:''}</li>`).join('');
  }
- /* one picture: the route while moving, else the wheels */
- const [m,...rest]=o.orderItems,v=$('vis'),cap=`<figcaption><span class="th"><img src="${m.headerImg}" alt=""></span><b>${m.product_name}</b>${
-  rest.length?`<span class="more">${rest.map(r=>`<span><img src="${r.headerImg}" alt=""><i>${r.quantity}</i></span>`).join('')}</span>`:''}</figcaption>`;
- if(AT[s]!=null){
-  v.className='od-v od-map';v.innerHTML='<div class="route" id="hRoute"></div>'+cap;
-  requestAnimationFrame(()=>LT.route($('hRoute'),o.address_info,{at:AT[s]}));
- }else{
-  v.className='od-v stage'+(s==='cancelled'?'':' in');
+ /* the canvas: the route with the wheels on it for every live order; the wheels on the stage when it stops */
+ const [m,...rest]=o.orderItems,v=$('vis');
+ if(AT[s]!==undefined){v.className='od-bg';v.innerHTML='<div class="route" id="hRoute"></div>';requestAnimationFrame(drawRoute)}
+ else{
+  v.className='od-bg stage'+(s==='cancelled'?'':' in');
   v.innerHTML=`<img class="hero-im" src="${m.headerImg}" alt="${m.product_name}"><div class="tk"></div>
    <figcaption><b>${m.product_name}</b>${rest.length?`<span class="more">${rest.map(r=>`<span><img src="${r.headerImg}" alt=""><i>${r.quantity}</i></span>`).join('')}</span>`:''}</figcaption>`;
  }
  $('st').classList.toggle('void',s==='cancelled');
+ $('st').classList.toggle('short',reach===undefined); // no stops to show: the panel hugs its content
  const b=[],tn=o.tracking_number;
  if(LT.can.pay(s)&&['paypal','alipay'].includes(o.payment_method))b.push(`<button class="btn btn-primary" type="button" id="aPay">${LT.ic('card')}Pay Now</button>`);
  if(LT.can.confirm(s))b.push(`<button class="btn btn-primary" type="button" id="aRc">${LT.ic('check')}Confirm Receipt</button>`);
@@ -119,7 +124,7 @@ $('act').addEventListener('click',e=>{
  if(t.id==='aRc')busy(t,()=>{order.order_status='delivered';order.deliver_time=new Date().toISOString();LT.toast('Receipt confirmed successfully');render()});
  if(t.id==='aDone')busy(t,()=>{order.order_status='completed';LT.toast('Order completed successfully');render()});
 });
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(order&&AT[order.order_status]!=null)LT.route($('hRoute'),order.address_info,{at:AT[order.order_status]})},150)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(order&&AT[order.order_status]!==undefined)drawRoute()},150)});
 
 /* review-only switcher */
 const RV=['loading'].concat(Object.keys(base));
