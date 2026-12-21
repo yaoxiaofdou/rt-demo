@@ -95,6 +95,7 @@ function render(){
   ${refunded>0?`<p class="net"><span>PAID</span><b>${cur} ${net.toFixed(2)}</b></p>`:''}`;
  if(map)requestAnimationFrame(()=>LT.route($('route'),o.address_info,{done:false}));
  document.querySelectorAll('.rv a').forEach(x=>x.classList.toggle('on',x.dataset.s===(q.get('s')||'')));
+ window.LT_CUR=o;document.dispatchEvent(new Event('od:render')); // review-only directions hook (js/order-detail-dir.js)
 }
 
 const cx=LT.modal('cxMdl',()=>{order.order_status='cancelled';order.tracking_number=null;LT.toast('Order cancelled successfully');render()});
