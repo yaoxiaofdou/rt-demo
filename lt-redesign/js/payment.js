@@ -38,10 +38,10 @@ function view(s){
  if(paidMsg[s])return{mk:'ok',ic:'ok',h:'Payment Successful!',p:paidMsg[s],lab:'Amount Paid',
   act:btn('btn-primary full','doc','VIEW ORDER DETAILS','','order-detail.html?id='+order.order_id)};
  if(s==='pending_payment')return{mk:'warn',ic:'warn',h:'Payment Cancelled',p:'You cancelled the payment. Your order is still pending and you can try again.',lab:'Amount',
-  act:btn('btn-primary full','card','PAY NOW','payNow')+'<div class="pays"><span>PayPal</span><span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span></div><button class="tx" type="button" id="cxBtn">CANCEL ORDER</button>'};
+  act:btn('btn-primary full','card','PAY NOW','payNow')+'<button class="tx" type="button" id="cxBtn">CANCEL ORDER</button>'};
  if(['cancelled','expired','failed'].includes(s))return{mk:'bad',ic:'bad',h:'Order Unavailable',p:s==='cancelled'?'This order has been cancelled.':'This order has expired.',lab:'Amount',void:1,act:toOrders};
  if(s==='refunding'||s==='refunded')return{mk:'info',ic:'refund',h:s==='refunding'?'Refund in Progress':'Order Refunded',
-  p:s==='refunding'?'Your refund request is being processed. Please allow 3-5 business days.':'Your order has been refunded successfully.',lab:'Amount',act:toOrders};
+  p:s==='refunding'?'Your refund request is being processed. Please allow 3\u20115 business days.':'Your order has been refunded successfully.',lab:'Amount',act:toOrders};
  const err=s==='error';
  return{mk:'info',ic:'info',solo:1,h:err?'Unable to Load Order':'Unable to Determine Status',
   p:err?'Failed to retrieve order information. Please ensure you are logged in.':'Please check your order details or contact support.'};
@@ -53,14 +53,14 @@ function render(s){
  const mk=$('mk');mk.className='mk '+v.mk;
  mk.innerHTML=v.mk==='wait'?'<span class="ring"></span>':svg(ic[v.ic]);
  if(v.mk!=='wait'){void mk.offsetWidth;mk.classList.add('in')}
- $('rsH').textContent=v.h;$('rsP').textContent=v.p;
+ const w=v.h.split(' '),l=w.pop();$('rsH').innerHTML=(w.length?w.join(' ')+' ':'')+'<em>'+l+'</em>';$('rsP').textContent=v.p;
  $('prW').classList.toggle('solo',!!v.solo);
  $('rsA').innerHTML=v.solo?btn('btn-primary','list','BACK TO ORDERS','','orders.html'):'';
- const sum=$('prSum');sum.classList.remove('in','void');
+ const sum=$('band');sum.classList.remove('in','void');
  if(v.card==='load'){
   $('lAmt').textContent='Amount Paid';
-  $('vNo').innerHTML='<span class="sk" style="width:190px"></span>';
-  $('vAmt').innerHTML='<span class="sk" style="width:150px"></span>';
+  $('vNo').innerHTML='<span class="sk" style="width:220px;max-width:100%"></span>';
+  $('vAmt').innerHTML='<span class="sk" style="width:180px;max-width:100%"></span>';
   $('sumA').innerHTML='<button class="btn btn-primary full" type="button" disabled>'+svg(bi.doc,1.7)+'VIEW ORDER DETAILS</button>';
  }else if(!v.solo){
   $('lAmt').textContent=v.lab;$('vNo').textContent='#'+order.order_id;$('vAmt').textContent=amt();

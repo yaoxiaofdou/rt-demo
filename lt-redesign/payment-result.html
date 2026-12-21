@@ -13,36 +13,26 @@
 <body data-page="cart">
 <div id="site-header"></div>
 
-<header class="wrap ct-head co-head">
+<header class="wrap ct-head co-head pr-head">
   <ol class="stp" aria-label="Checkout steps">
     <li class="done"><span>01</span>SHOPPING CART</li>
     <li class="done"><span>02</span>ORDER CONFIRMATION</li>
     <li class="now" aria-current="step"><span>03</span>PAYMENT RESULT</li>
   </ol>
-  <div class="ct-ht">
-    <h1>Payment <em>Result</em></h1>
+  <div class="ct-ht" aria-live="polite">
+    <div class="pr-t"><span class="mk" id="mk" aria-hidden="true"></span><h1 id="rsH"></h1></div>
+    <p id="rsP"></p>
   </div>
 </header>
 
 <div class="wrap pr-w" id="prW">
-  <section class="rs" id="rs" aria-live="polite">
-    <span class="mk" id="mk" aria-hidden="true"></span>
-    <h2 id="rsH"></h2>
-    <p id="rsP"></p>
-    <div class="rs-a" id="rsA"></div>
-    <a class="link rs-l" href="products.html">Continue Shopping</a>
+  <section class="band" id="band" aria-label="Order">
+    <div class="b-c"><p class="b-l">Order Number</p><p class="b-v" id="vNo"></p></div>
+    <div class="b-c"><p class="b-l" id="lAmt">Amount Paid</p><p class="b-v big" id="vAmt"></p></div>
+    <div class="b-a" id="sumA"></div>
   </section>
-
-  <aside class="sum pr-sum" id="prSum">
-    <div class="sum-in">
-      <dl>
-        <div><dt>Order Number</dt><dd id="vNo"></dd></div>
-        <div class="tot"><dt id="lAmt">Amount Paid</dt><dd id="vAmt"></dd></div>
-      </dl>
-      <div id="sumA"></div>
-    </div>
-    <a class="link cs-l" href="products.html">Continue Shopping</a>
-  </aside>
+  <div class="rs-a" id="rsA"></div>
+  <a class="link pr-cs" href="products.html">Continue Shopping</a>
 </div>
 
 <div class="mdl" id="cxMdl" hidden>
