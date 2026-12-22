@@ -3,351 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aero Wheelset 700C Disc, WR25-50 Carbon | Light Travel</title>
+<title>Light Travel</title>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/product.css">
 </head>
 <body data-nav="products" class="pdp">
 <div id="site-header"></div>
 
-<!-- ============ BUY ============ -->
-<div class="wrap">
-  <nav class="crumbs pd-crumbs"><a href="products.html">PRODUCTS</a><span class="sep">/</span><a href="products.html">Road</a><span class="sep">/</span><span class="cur">WR25-50</span></nav>
-</div>
-<section class="wrap pd-top" id="buy">
+<section class="top" id="buy">
   <div class="gal" id="gal" tabindex="0" aria-label="Gallery">
-    <div class="stage">
-      <div class="vp"><div class="track" id="track"></div></div>
-      <span class="cnt" id="gcnt"></span>
-      <button class="ar l" data-d="-1" aria-label="Previous image"></button>
-      <button class="ar r" data-d="1" aria-label="Next image"></button>
-      <div class="dots" id="gdots"></div>
-    </div>
+    <nav class="crumbs" id="crumbs"></nav>
+    <div class="view" id="view"></div>
     <div class="thumbs" id="thumbs"></div>
   </div>
-
-  <aside class="bp">
-    <span class="eyebrow">Road · 700C</span>
-    <h1>LTC WR25-50 Disc 700C Aero Carbon Wheelset, 50mm Depth</h1>
-    <div class="price"><b id="sub"></b><span>Subtotal</span></div>
-    <div class="pw"><small>Piece Weight:</small><span id="pw"></span></div>
-
-    <div class="cfg" id="cfg"><div class="cfg-t">CUSTOMIZE &amp; BUY</div><div id="groups"></div></div>
-
-    <div class="buy">
-      <div class="act">
-        <div class="qty"><button data-q="-1" aria-label="Decrease">−</button><span id="qty">1</span><button data-q="1" aria-label="Increase">+</button></div>
-        <a class="btn btn-primary" href="cart.html">ADD TO CART</a>
-      </div>
-      <button class="btn btn-ink full">BUY NOW</button>
-      <p class="ship">Made to order, typically ships in 6-8 weeks. If any options are Full Custom, that may require a few days longer.</p>
-      <p class="ship">Custom specifications available. Email us: <a href="mailto:sales@lighttravelcycling.com">sales@lighttravelcycling.com</a> if your required option is not listed.</p>
-    </div>
-    <ul class="assure">
-      <li><a href="#warranty">5-Year Warranty</a></li>
-      <li><a href="#warranty">Crash Replacement Program</a></li>
-      <li><a href="#warranty">Technical Support</a></li>
-    </ul>
-  </aside>
+  <div class="bp">
+    <h1 id="name"></h1>
+    <p class="price" id="price"></p>
+    <dl class="wts" id="wts"></dl>
+    <div class="cfg" id="cfg"></div>
+    <div class="buy" id="act"></div>
+    <div class="ship" id="ship"></div>
+  </div>
 </section>
 
-<!-- ============ SECTION NAV ============ -->
 <div class="snav" id="snav"><div class="wrap">
-  <nav id="stabs"><a href="#overview" class="on">OVERVIEW</a><a href="#tech">TECHNOLOGY</a><a href="#specs">SPECS</a><a href="#warranty">WARRANTY</a><a href="#inbox">IN THE BOX</a></nav>
-  <div class="sbuy"><span class="nm">LTC WR25-50</span><span class="sp" id="sub2"></span><a href="#buy" class="btn btn-primary">CUSTOMIZE &amp; BUY</a></div>
+  <nav id="stabs"></nav>
+  <div class="sbuy"><span id="sub2"></span><a href="#buy" class="btn btn-primary" id="cta2"></a></div>
 </div></div>
 
-<!-- ============ OVERVIEW ============ -->
-<section class="sec ov" id="overview">
+<section class="ov" id="overview">
+  <div class="wrap ov-h" id="ovh"></div>
+  <div class="cut" id="cut" hidden></div>
+  <div class="wrap ov-g" id="ovg"></div>
+</section>
+
+<section class="tc" id="tech" hidden>
   <div class="wrap">
-    <div class="ov-in">
-      <div class="rv"><span class="eyebrow">OVERVIEW</span><h2 class="h2">Aero Road Speed <em>for Sustained Efficiency</em></h2></div>
-      <div class="rv"><p class="stmt">A deeper road wheel built for holding speed with less effort on flats and rolling terrain.</p>
-      <p class="ov-sub">This is the faster option in the road lineup when speed matters. It sacrifices some of the lightweight feel of climbing-focused wheels in exchange for improved aerodynamic efficiency at higher speeds.</p></div>
-    </div>
-
-    <!-- key details: one calm panel -->
-    <div class="kd2 rv" id="kd">
-      <div class="kd-fig">
-        <span class="eyebrow">Rim model: WR25-50</span>
-        <div class="svgw" id="profile"></div>
-        <p class="small">UV-Flow construction for reduced drag and increased impact resistance</p>
-      </div>
-      <div class="kd-list">
-        <h3 class="h3">Key Details</h3>
-        <div class="kr"><div class="kv"><span class="num">110<small>kg</small></span><span class="num">130<small>kg</small></span></div><p><b>Rider weight limit</b>242 lbs / 110 kg (Flyweight) · 286 lbs / 130 kg (Standard)</p></div>
-        <div class="kr"><div class="kv"><span class="num">30c–60c</span></div><p><b>Optimized for 30c–60c tire range</b>Designed for modern road setups with wider tires</p><div class="tire" id="tire"></div></div>
-        <div class="kr"><div class="kv"><span class="num">105<small>J</small></span></div><p><b>Impact test: 105J</b>UCI reference standard: 40J</p>
-          <div class="gauge2" id="impact"><div class="tk"></div><i class="ref" style="left:33.33%"><em>UCI 40J</em></i><i class="bar"></i><span class="z">0</span><span class="l">120J</span></div></div>
-      </div>
-    </div>
-
-    <!-- why / how / who -->
-    <div class="pts">
-      <div class="pt rv"><h3 class="h3">Why Riders Choose This</h3><ul>
-        <li>Holds speed more efficiently than shallow wheels</li>
-        <li>Requires less effort to maintain pace on flats and long efforts</li>
-        <li>Stable with modern wider tires at higher speeds</li></ul></div>
-      <div class="pt rv"><h3 class="h3">How It Rides</h3><ul>
-        <li>Maintains speed with less effort once up to pace</li>
-        <li>Feels smooth and stable over long distances</li>
-        <li>More efficient than shallow wheels at higher speeds</li></ul></div>
-      <div class="pt rv"><h3 class="h3">Who This Is For</h3><ul>
-        <li>Riders focused on speed over flat and rolling terrain</li>
-        <li>Strong solo efforts, fast group rides, and sustained pacing</li>
-        <li>Those looking to maximize efficiency at higher speeds</li></ul></div>
-    </div>
-    <div class="not rv">
-      <h3 class="h3">When This Is Not the Right Choice</h3>
-      <ul><li>Steep climbing where weight and responsiveness matter most</li><li>Riders prioritizing all-day comfort and versatility over speed</li></ul>
-      <a class="link" href="products.html"><span>Climbing</span></a>
-    </div>
+    <div class="tc-h"><h2>Inside the Rim</h2>
+      <p>Carbon preparation, layup, molding and curing, drilling, and finishing all happen under one roof, which lets us control quality at every step instead of outsourcing critical stages.</p></div>
+    <div class="tc-g"><ul class="tc-l" id="tcl"></ul><div class="tc-d" id="tcd"></div></div>
   </div>
 </section>
 
-<!-- built for real riding -->
-<!-- ============ TECHNOLOGY (draft copy compiled from Light Travel's own published pages) ============ -->
-<section class="sec tc" id="tech">
-  <div class="wrap">
-    <div class="tc-h">
-      <div><span class="eyebrow">TECHNOLOGY</span>
-      <h2 class="h2">Inside the <em>Rim</em></h2></div>
-      <p>Carbon preparation, layup, molding and curing, drilling, and finishing all happen under one roof, which lets us control quality at every step instead of outsourcing critical stages.</p>
-    </div>
-    <div class="tc-g">
-      <ol class="tc-l" id="tcl"></ol>
-      <div class="tc-d" id="tcd"></div>
-    </div>
-  </div>
-</section>
+<section class="sp" id="specs"><div class="wrap"><h2>Specs</h2><div id="spg"></div></div></section>
 
-<section class="real">
-  <div class="ph"><img src="assets/t-wheel-building.webp" alt=""></div>
-  <div class="wrap on-dark">
-    <div class="in">
-      <span class="eyebrow">Rim and Wheel Quality Testing</span>
-      <h2 class="h2">Built for <em>Real Riding</em></h2>
-      <ul>
-        <li>Tested for stiffness and impact resistance (105J)</li>
-        <li>Built with trusted components including DT Swiss, Chris King, and Sapim</li>
-        <li>Backed by a 5-year warranty and crash replacement support</li>
-      </ul>
-      <div class="cta"><a class="link" href="testing-detail.html?t=wheel-building-test"><span>Wheel Building Test</span></a><a class="link" href="testing.html"><span>Lab testing</span></a></div>
-    </div>
-  </div>
-</section>
+<section class="wb"><div class="wrap">
+  <div id="warranty"></div>
+  <div id="inbox"></div>
+</div></section>
 
-<!-- ============ SPECS ============ -->
-<section class="sec" id="specs">
-  <div class="wrap">
-    <div class="sp-h">
-      <div><span class="eyebrow">SPECS</span><h2 class="h2">Technical <em>Specifications</em></h2></div>
-      <p>Custom specifications available. Email us: <a href="mailto:sales@lighttravelcycling.com">sales@lighttravelcycling.com</a> if your required option is not listed.</p>
-    </div>
-    <div class="sp-g" id="spg"></div>
-  </div>
-</section>
+<section class="rel"><div class="wrap"><h2>Related Products</h2><div class="p-grid" id="rel"></div></div></section>
 
-<!-- ============ WARRANTY + IN THE BOX ============ -->
-<section class="sec bg-soft">
-  <div class="wrap wb">
-    <div class="rv" id="warranty">
-      <span class="eyebrow">WARRANTY</span>
-      <h2 class="h2">Warranty <em>&amp; Support</em></h2>
-      <div class="wr">
-        <div><span class="num">5<small>-Year</small></span><p><b>Warranty</b>from date of purchase</p></div>
-        <div><span class="num">20–30<small>%</small></span><p><b>Crash Replacement Program</b>discount on replacement rims (original owner)</p></div>
-      </div>
-      <p class="sup"><b>Technical Support:</b> Expert guidance for compatibility, setup, and installation <a href="mailto:support@lighttravelcycling.com">support@lighttravelcycling.com</a></p>
-    </div>
-    <div class="rv" id="inbox">
-      <span class="eyebrow">IN THE BOX</span>
-      <h2 class="h2">What’s <em>Included</em></h2>
-      <ul class="box">
-        <li>Wheelset or rim (depending on order)</li>
-        <li>Production card</li>
-        <li>Protective packaging</li>
-        <li>Optional spare spokes/nipples (upon request)</li>
-      </ul>
-      <p class="sup"><b>Attention:</b> Please carefully inspect your package when unboxing it and contact us at <a href="mailto:support@lighttravelcycling.com">support@lighttravelcycling.com</a> immediately if it is damaged or if you find anything is missing.</p>
-    </div>
-  </div>
-</section>
+<section class="gt"><div class="wrap">
+  <div><h2>Buying Guides</h2><ul id="guides"></ul></div>
+  <div id="touch"><h2>Get in touch</h2>
+    <p>Feel free to leave a comment if you have any questions or suggestions on our products or other issues.</p>
+    <form onsubmit="return false">
+      <input placeholder="Your name" aria-label="Your name"><input placeholder="Your email" aria-label="Your email" type="email">
+      <textarea placeholder="Writing your comments here." aria-label="Your message" rows="4"></textarea>
+      <button class="btn btn-primary">SUBMIT</button>
+    </form></div>
+</div></section>
 
-<!-- ============ RELATED ============ -->
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head rv"><h2 class="h2">Related <em>Products</em></h2><a class="link" href="products.html"><span>Road</span></a></div>
-    <div class="p-grid c4 rv" id="rel"></div>
-  </div>
-</section>
-
-<!-- ============ GUIDES + CONTACT ============ -->
-<section class="sec gt-sec">
-  <div class="wrap gt">
-    <div class="guides rv">
-      <h2 class="h2">Buying <em>Guides</em></h2>
-      <ul id="guides"></ul>
-    </div>
-    <div class="touch rv" id="touch">
-      <h2 class="h2">Get <em>in touch</em></h2>
-      <p>Ridden this wheelset? Share your experience with other riders.</p>
-      <p>Feel free to leave a comment if you have any questions or suggestions on our products or other issues.</p>
-      <form onsubmit="return false">
-        <div class="two"><input placeholder="Your name" aria-label="Your name"><input placeholder="Your email" aria-label="Your email" type="email"></div>
-        <textarea placeholder="Your message" aria-label="Your message" rows="4"></textarea>
-        <button class="btn btn-primary">SUBMIT</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- mobile buy bar -->
-<div class="mbar" id="mbar"><div><small>Subtotal:</small><b id="sub3"></b></div><a href="#cfg" class="btn btn-primary">CUSTOMIZE &amp; BUY</a></div>
+<div class="mbar" id="mbar"><span id="sub3"></span><a href="#cfg" class="btn btn-primary" id="cta3"></a></div>
 
 <div id="site-footer"></div>
 <script src="js/catalog.js"></script>
-<script>
-const IC={r:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
- l:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 8H3M7 4 3 8l4 4"/></svg>',
- chev:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5 6 7.5 9 4.5"/></svg>',
- chk:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m2.5 6.2 2.3 2.3L9.5 3.5"/></svg>'};
-document.querySelectorAll('.ar.l').forEach(b=>b.innerHTML=IC.l);document.querySelectorAll('.ar.r').forEach(b=>b.innerHTML=IC.r);
-document.querySelectorAll('.link').forEach(a=>a.insertAdjacentHTML('beforeend',' '+IC.r));
-
-/* ---------- gallery (live preview images 1–5 + product shot) ---------- */
-const IMGS=['products/wr25-50-g2.webp','products/wr25-50-g1.webp','products/wr25-50-g3.webp','products/wr25-50-g4.webp','products/wr25-50-g5.webp','products/wr25-50.webp'];
-let gi=0;
-const track=document.getElementById('track');
-track.innerHTML=IMGS.map((s,i)=>`<div class="sl ${s.endsWith('50.webp')?'sq':''}"><img src="assets/${s}" alt="Preview image ${i+1}"></div>`).join('');
-document.getElementById('thumbs').innerHTML=IMGS.map((s,i)=>`<button data-i="${i}" class="${s.endsWith('50.webp')?'sq':''}"><img src="assets/${s}" alt=""></button>`).join('');
-document.getElementById('gdots').innerHTML=IMGS.map(()=>'<i></i>').join('');
-function go(i){gi=(i+IMGS.length)%IMGS.length;track.style.transform=`translateX(${-gi*100}%)`;
-  document.getElementById('gcnt').textContent=String(gi+1).padStart(2,'0')+' / '+String(IMGS.length).padStart(2,'0');
-  document.querySelectorAll('#thumbs button,#gdots i').forEach((b,k)=>b.classList.toggle('on',k%IMGS.length===gi));}
-go(0);
-document.getElementById('gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(gi+1);if(e.key==='ArrowLeft')go(gi-1)});
-let sx=null;track.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
-track.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(gi+(d<0?1:-1));sx=null});
-
-/* ---------- configurator (steps, fields and options verbatim from CUSTOMIZE & BUY) ---------- */
-const CFG=[
- ['Rim',[['Version',['Flyweight','Standard']],['Access Holes',['Access Holes','without Access Holes']],['Weave',['3K','UD']],['Drain Hole',['No Drain Holes','With Drain Holes']],['Finish',['paintless','matte','glossy','satin']],['Hole count',['20H']]]],
- ['Road Hub Front',[['Brand',['DT SWISS 240','LTC 215','LTC 235','SR 270']],['Road Front Axle',['12*100']],['Brake System',['Center lock']],['Ratchet',['36T','54T']],['Nipple Hole type',['External Hole','Internal Hole']],['Spokes type',['1.8g carbon spoke','3.3g carbon spoke','Sapim cx-ray 5.5g']]]],
- ['Road Rear Hub 20H',[['Road Rear Axle',['12*142']],['Road free body',['Shimano HG','XDR','MSR','CP N3W']],['Hub color',['Silver','Black']],['Spoke Head',['straight pull']]]],
- ['Hook',[['Valve Stem',['None','Apply Black Valve Stem']],['Tubeless Tape',['None','Apply Tubeless Tape']],['Spare Spokes',['+3 Spokes','+6 Spokes']],['Hook',['Hook']]]],
- ['Services',[['Rim Warranty service',['5 years',['Lifetime',80]]],['Decal',['None',['Lazer engraving(including hub)',20],['Water-transfer decals (16K)',45],'Light Travel Cycling Lazer','Light Travel Cycling Water transfer']]]]
-];
-const BASE=329; /* live subtotal with the first option of every step selected */
-const sel=CFG.map(([,f])=>f.map(()=>0));let open=-1,qty=1;const seen=new Set();
-const nm=o=>Array.isArray(o)?o[0]:o, add=o=>Array.isArray(o)?o[1]:0;
-const money=n=>'USD '+n.toFixed(2);
-function renderCfg(){
-  document.getElementById('groups').innerHTML=CFG.map(([t,f],g)=>{
-    const summ=f.map(([,o],k)=>nm(o[sel[g][k]])).join(' · ');
-    return `<div class="cg ${g===open?'open':''} ${seen.has(g)&&g!==open?'done':''}"><button class="cg-h" data-g="${g}"><span class="n">${seen.has(g)&&g!==open?IC.chk:String(g+1).padStart(2,'0')}</span><span class="t"><b>${t}</b><small>${summ}</small></span><span class="cv">${IC.chev}</span></button>
-    <div class="cg-b"><div>${f.map(([l,o],k)=>`<div class="cf"><label>${l}</label><div class="os">${o.map((x,j)=>`<button class="op ${sel[g][k]===j?'on':''} ${o.length===1?'fx':''}" data-g="${g}" data-k="${k}" data-j="${j}">${nm(x)}${add(x)?`<i>+USD ${add(x).toFixed(2)}</i>`:''}</button>`).join('')}</div></div>`).join('')}
-    ${g<CFG.length-1?`<button class="nx" data-next="${g+1}">NEXT <span>${CFG[g+1][0]}</span>${IC.r}</button>`:''}</div></div></div>`}).join('');
-  const extra=CFG.reduce((s,[,f],g)=>s+f.reduce((a,[,o],k)=>a+add(o[sel[g][k]]),0),0);
-  const tot=money((BASE+extra)*qty);
-  ['sub','sub2','sub3'].forEach(id=>document.getElementById(id).textContent=tot);
-  const v=sel[0][0];
-  document.getElementById('pw').innerHTML=`<span class="${v===0?'on':''}">Flyweight 335g</span><span class="${v===1?'on':''}">Standard 365g</span>`;
-}
-document.addEventListener('click',e=>{
-  const op=e.target.closest('.op[data-g]');if(op){sel[op.dataset.g][op.dataset.k]=+op.dataset.j;renderCfg();return}
-  const h=e.target.closest('.cg-h');if(h){const g=+h.dataset.g;open=open===g?-1:g;seen.add(g);renderCfg();return}
-  const nx=e.target.closest('.nx');if(nx){open=+nx.dataset.next;seen.add(open);renderCfg();
-    const el=document.querySelectorAll('.cg')[open];const y=el.getBoundingClientRect().top+scrollY-(innerWidth>760?150:84);if(y<scrollY||y>scrollY+innerHeight*.5)scrollTo({top:y,behavior:'smooth'});return}
-  const q=e.target.closest('[data-q]');if(q){qty=Math.max(1,qty+(+q.dataset.q));document.getElementById('qty').textContent=qty;renderCfg();return}
-  const a=e.target.closest('.ar');if(a){go(gi+(+a.dataset.d));return}
-  const t=e.target.closest('#thumbs button');if(t){go(+t.dataset.i);return}
-});
-renderCfg();
-
-
-/* ---------- technology: claims compiled from our production-line, OEM and testing pages ---------- */
-const TECH=[
- ['UV-Flow Construction','105J','Impact test · UCI reference standard: 40J','UV-Flow construction for reduced drag and increased impact resistance. Tested for stiffness and impact resistance (105J).','t-impact.png','Impact resistance test','testing.html'],
- ['Validated Prepreg','100%','Raw-material validation','100% validation of T700 / T800 / T1000 prepreg batches on arrival. Carbon sheets are precision-cut by CNC-controlled machines, with fiber angles calibrated to match the rim’s structural requirements.','oem/step1-material-inspection.webp','Manufacturing','oem-manufacturing.html'],
- ['Hand-Laid Layup','FEA','Layup schedule','Technicians place each carbon fiber layer by hand, following a layup schedule developed through finite element analysis and real-world testing — material is concentrated where loads are highest, such as spoke beds and bead seats.','line/layup.webp','Carbon preparation and layup','production-step.html?s=carbon-preparation-and-layup'],
- ['Bladder-Assisted Molding','120–180°C','Cure cycle · 5–8 bar','Bladder-assisted layup removes trapped air before the mould closes. Internal bladder pressure is held throughout the cure cycle to consolidate the laminate and keep walls uniform.','line/molding.webp','Molding and curing','production-step.html?s=molding-and-curing'],
- ['Precision Drilling','±0.05mm','Hole repeatability','Spoke and drainage holes are placed with ±0.05mm repeatability and chamfered in the same setup, then deburred and reinforced so spoke tension loads the laminate evenly.','line/drilling.webp','Drilling of spoke holes','production-step.html?s=drilling-of-spoke-holes-drainage-holes'],
- ['Cross-Section Inspection','','','Wall thickness around the spoke holes is measured, and reinforcement patches and the connections between the groove base and the rim sidewalls are verified.','line/inspection.webp','Cross-sectional inspection','production-step.html?s=cross-sectional-inspection-of-cut-pieces'],
- ['Lab-Tested to ISO 4210','ISO 4210','Impact · fatigue · stiffness','Prototype layup plus internal impact and fatigue testing against ISO 4210 / EN thresholds, and lateral stiffness testing of assembled wheels.','t-lateral.webp','Lab testing','testing.html'],
- ['100% Final Inspection','QR','Traceability per rim','Finished wheels go through a final 100% inspection — true, spoke tension, air-leak and visual — before packing. A unique QR code on each rim tracks the prepreg batch, operator ID, molding parameters, and final QC data.','oem/rim-runout-inspection-dial-gauge.webp','Quality infrastructure','oem-manufacturing.html']
-];
-let ti=0;
-function renderTech(){
- document.getElementById('tcl').innerHTML=TECH.map((t,i)=>`<li><button class="${i===ti?'on':''}" data-t="${i}"><span>${String(i+1).padStart(2,'0')}</span>${t[0]}</button></li>`).join('');
- const t=TECH[ti];
- document.getElementById('tcd').innerHTML=`<div class="tc-im"><img src="assets/${t[4]}" alt="${t[0]}"></div>
-  <div class="tc-tx">${t[1]?`<div class="tc-k"><b>${t[1]}</b><small>${t[2]}</small></div>`:''}<h3>${t[0]}</h3><p>${t[3]}</p>
-  <a class="link" href="${t[6]}">${t[5]} ${IC.r}</a></div>`;
-}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){ti=+b.dataset.t;renderTech()}});
-renderTech();
-
-/* ---------- specs: values from the live product page, configurator and catalogue ---------- */
-const OP=a=>`<span class="ops">${a.map(x=>`<i>${x}</i>`).join('')}</span>`;
-const SPEC=[
- ['Rim','Backed by a 5-year warranty and crash replacement support',[
-  ['Rim model','WR25-50'],['Size','700C'],['Discipline','Road'],
-  ['Inner / external width','25mm / 30.94mm'],['Depth','50mm'],
-  ['Rim weight','Flyweight 335+/-10g<br>Standard 365+/-10g'],
-  ['Construction','carbon · UV-Flow construction'],['Weave',OP(['3K','UD'])],['Finish',OP(['paintless','matte','glossy','satin'])],
-  ['Bead','Hook'],['Hole count','20H'],['Drain hole',OP(['No Drain Holes','With Drain Holes'])],['Access holes',OP(['Access Holes','without Access Holes'])],
-  ['Rider weight limit','110 kg / 242 lbs (Flyweight)<br>130 kg / 286 lbs (Standard)'],
-  ['Tire range','Optimized for 30c–60c'],
-  ['Impact test','105J <span class="mut">(UCI reference standard: 40J)</span>']]],
- ['Hubs','Built with DT Swiss/ Chris King/ H-works / Extralite/ Tune/ Carbon TI, etc. Hubs',[
-  ['Brand',OP(['DT SWISS 240','LTC 215','LTC 235','SR 270'])],
-  ['Custom hub options','Choose from premium hub brands to match your build:<br><span class="mut">LTC 215 · LTC 235 · H-works · DT Swiss (180 / 240 EXP / 350) · Chris King · Extralite · Tune · Carbon-Ti · Bitex (BX212F / BX212R)</span><br>Custom colors and configurations available upon request.'],
-  ['Front axle','12*100'],['Rear axle','12*142'],['Brake system','Center lock'],
-  ['Ratchet',OP(['36T','54T'])],['Free body',OP(['Shimano HG','XDR','MSR','CP N3W'])],['Hub color',OP(['Silver','Black'])]]],
- ['Spokes & Nipples','Optional spare spokes/nipples (upon request)',[
-  ['Spokes',OP(['1.8g carbon spoke','3.3g carbon spoke','Sapim cx-ray 5.5g'])],['Spoke head','straight pull'],
-  ['Nipple hole',OP(['External Hole','Internal Hole'])],['Nipples','Titanium, Aluminum'],
-  ['Spare spokes',OP(['+3 Spokes','+6 Spokes'])],['Valve stem',OP(['None','Apply Black Valve Stem'])],['Tubeless tape',OP(['None','Apply Tubeless Tape'])]]]
-];
-const grp=(g,i)=>`<div class="spc"><div class="spc-h"><span>${String(i+1).padStart(2,'0')}</span><h3>${g[0]}</h3></div><p class="spc-i">${g[1]}</p>
-  <dl>${g[2].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`;
-document.getElementById('spg').innerHTML=`<div>${grp(SPEC[0],0)}</div><div>${grp(SPEC[1],1)}${grp(SPEC[2],2)}</div>`;
-
-/* ---------- section nav: active tab ---------- */
-const tabs=[...document.querySelectorAll('#stabs a')];
-const secs=tabs.map(a=>document.querySelector(a.getAttribute('href')));
-addEventListener('scroll',()=>{let c=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<200)c=i});tabs.forEach((a,i)=>a.classList.toggle('on',i===c));
-  const b=document.querySelector('.buy').getBoundingClientRect();document.body.classList.toggle('past',b.bottom<0);},{passive:true});
-
-/* ---------- rim profile (dimensions from the live cross-section drawing) ---------- */
-(function(){const s=6.4,W=30.94*s,I=25*s,D=50*s,ox=86,oy=56,x0=ox,x1=ox+W,ix0=ox+(W-I)/2,ix1=ix0+I,cx=ox+W/2,bed=oy+26,sx=x1+44;
-  const outer=`M${ix0},${oy} L${x0+2},${oy} Q${x0},${oy} ${x0},${oy+4} L${x0},${oy+16} C${x0-3},${oy+D*.55} ${x0+14},${oy+D} ${cx},${oy+D} C${x1-14},${oy+D} ${x1+3},${oy+D*.55} ${x1},${oy+16} L${x1},${oy+4} Q${x1},${oy} ${x1-2},${oy} L${ix1},${oy} L${ix1},${oy+12} C${ix1-14},${bed} ${cx+30},${bed} ${cx+10},${bed+5} L${cx-10},${bed+5} C${cx-30},${bed} ${ix0+14},${bed} ${ix0},${oy+12} Z`;
-  const shell=`M${x0+9},${oy+24} C${x0+6},${oy+D*.55} ${x0+22},${oy+D-9} ${cx},${oy+D-9} C${x1-22},${oy+D-9} ${x1-6},${oy+D*.55} ${x1-9},${oy+24} C${x1-30},${bed+14} ${cx+20},${bed+18} ${cx},${bed+18} C${cx-20},${bed+18} ${x0+30},${bed+14} ${x0+9},${oy+24} Z`;
-  const ticks=Array.from({length:51},(_,i)=>`<line x1="${sx}" x2="${sx+(i%10===0?16:i%5===0?11:6)}" y1="${oy+i*s}" y2="${oy+i*s}"/>`).join('');
-  document.getElementById('profile').innerHTML=`<svg viewBox="66 2 452 384" role="img" aria-label="WR25-50 rim profile: 30.94mm external width, 25mm internal width, 50mm depth">
-  <path d="${outer}" class="rim"/><path d="${shell}" class="hol"/>
-  <g class="dim">
-   <line x1="${x0}" x2="${x1}" y1="${oy-28}" y2="${oy-28}"/><line x1="${x0}" x2="${x0}" y1="${oy-34}" y2="${oy-6}" class="th"/><line x1="${x1}" x2="${x1}" y1="${oy-34}" y2="${oy-6}" class="th"/>
-   <text x="${cx}" y="${oy-38}" text-anchor="middle">30.94mm</text>
-   <line x1="${ix0}" x2="${ix1}" y1="${oy+6}" y2="${oy+6}" class="in"/>
-   <text x="${cx}" y="${bed+50}" text-anchor="middle" class="w">25.00mm</text><text x="${cx}" y="${bed+68}" text-anchor="middle" class="wl">Internal width</text>
-   <line x1="${cx}" x2="${sx-6}" y1="${oy+D}" y2="${oy+D}" class="th"/><line x1="${x1+4}" x2="${sx-6}" y1="${oy}" y2="${oy}" class="th"/></g>
-  <g class="sc">${ticks}<line x1="${sx}" x2="${sx}" y1="${oy}" y2="${oy+D}"/></g>
-  <text x="${sx+32}" y="${oy+D/2+6}" class="big">50.00<tspan dx="4">mm</tspan></text><text x="${sx+34}" y="${oy+D/2+30}" class="lb">Depth</text>
-  </svg>`;
-})();
-
-/* ---------- tire range ruler 30c → 60c ---------- */
-document.getElementById('tire').innerHTML=`<div class="tr"><i style="left:0;right:0"></i>${Array.from({length:7},(_,i)=>`<span style="left:${i/6*100}%">${30+i*5}c</span>`).join('')}</div>`;
-
-/* ---------- related products (from the Road catalogue) ---------- */
-document.getElementById('rel').innerHTML=['wr25-38','wr25-60','war25-50','r25-50'].map(id=>pcCard(LT_ROAD.find(p=>p.id===id))).join('');
-
-/* ---------- buying guides (live) ---------- */
-document.getElementById('guides').innerHTML=[['How to choose rim tape?','how-to-choose-rim-tape'],['How to choose a valve?','how-to-choose-valve'],['How to choose spokes?','how-to-choose-spokes'],['How to choose the hub?','how-to-choose-the-hub'],['How to choose the rim?','how-to-choose-the-rim'],['How to get a discount?','how-to-get-discount']]
- .map(([t,q],i)=>`<li><a href="service-detail.html?q=${q}"><b>${String(i+1).padStart(2,'0')}</b><span>${t}</span><i>${IC.r}</i></a></li>`).join('');
-</script>
+<script src="js/order-blocks.js"></script>
+<script src="js/pdp-data.js"></script>
+<script src="js/product-text.js"></script>
+<script src="js/product-cut.js"></script>
+<script src="js/product.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
