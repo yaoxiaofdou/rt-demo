@@ -73,3 +73,13 @@
 @keyframes pos{50%{box-shadow:0 0 0 12px rgba(47,109,181,0),0 10px 24px -8px rgba(16,18,22,.35)}}
 .route .pos .ic{display:block}
 .route .pos svg{position:static;inset:auto;width:22px;height:22px}
+/* wheels placed by LT.stand(); multiply sits on the element that moves, or a white square shows while it rolls */
+.wl{position:absolute;inset:0}
+.wl span{position:absolute;display:block;mix-blend-mode:multiply}
+.wl img{display:block;width:100%;height:100%}
+.wl.off img{opacity:.3}
+.wl span img{position:absolute;max-width:none}
+.wl .pho{position:absolute;inset:0;object-fit:cover;border-radius:16px}.wl .pho.wt{object-fit:contain;mix-blend-mode:multiply}
+.im .wl .pho{border-radius:0}
+/* catalogue pictures are not all pure white behind the product: lift near-white to white so no square shows on the grey tile */
+.oi .im img,.as-it .im img,.ap-ri .im img,.stage .more img{filter:brightness(1.05)}

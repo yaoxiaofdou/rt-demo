@@ -1,9 +1,9 @@
 /* Sample orders for the prototype — shaped like the live /website/order/list and /website/order/detail
-   responses (order + orderItems). Times: create_time, pay_time, ship_time, deliver_time — all on the live order document. Product names and images are the live catalogue's; the customer is made up. */
+   responses (order + orderItems). Times: create_time, pay_time, ship_time, deliver_time — all on the live order document. Product names are the live catalogue's and the pictures its list images exactly as uploaded (only resized, assets/live); the customer is made up. */
 (function(){
 const A={name:'Lukas Weber',phone:'+49 30 1234567',email:'lukas@example.com',detail:'Friedrichstraße 68',city:'Berlin',state:'Berlin',zip_code:'10117',country:'Germany'};
 const C={type:'individual',name:'Lukas Weber',email:'lukas@example.com'};
-const I=(id,name,qty,price,attrs)=>({product_name:name,headerImg:'assets/products/'+id+'.webp',quantity:qty,price,total_price:price*qty,
+const I=(id,name,qty,price,attrs)=>({product_name:name,headerImg:'assets/live/'+id+'.webp',quantity:qty,price,total_price:price*qty,
  parsed_attrs:(attrs||[]).map(([attr_name,value])=>({attr_name,value}))});
 const O=(o,items)=>{const sub=items.reduce((s,i)=>s+i.total_price,0);
  return Object.assign({currency:'USD',exchange_rate:1,payment_method:'paypal',discount_amount:0,address_info:A,contact_info:C,
@@ -23,6 +23,11 @@ window.LT_ORDERS=[
    refunds:[{refunded_at:'2026-10-30T09:00:00',source:'after_sale',service_type:'refund_only',currency:'USD',amount:464,status:'completed'}]},[
   I('ar25-45','LTC AR25-45 Disc 700C Aero Carbon Rim, 45mm Mid-Depth',2,189,[['Finish','matte'],['Hole count','24H']])]),
  O({order_id:'ORD20261002084512000012',create_time:'2026-10-02T08:45:12',order_status:'cancelled',shipping_fee:86,delivery_info:{shipping_option:'EMS'}},[
-  I('wr25-60','LTC WR25-60 Disc 700C Aero Carbon Wheelset, 60mm Deep',1,939,[['Version','Standard'],['Weave','3K']])])
+  I('wr25-60','LTC WR25-60 Disc 700C Aero Carbon Wheelset, 60mm Deep',1,939,[['Version','Standard'],['Weave','3K']])]),
+ /* parts only: no wheel in any picture */
+ O({order_id:'ORD20260914101530000008',create_time:'2026-09-14T10:15:30',order_status:'completed',shipping_fee:26,delivery_info:{shipping_option:'EMS'},
+   pay_time:'2026-09-14T10:18:11',tracking_number:'EE123450011CN',ship_time:'2026-09-16T10:00:00',deliver_time:'2026-09-27T12:00:00'},[
+  I('hub-215','LTC 215 Road Hubs 12x100/12x142mm, 215g Ultralight',1,195),
+  I('valve','LTC Tubeless Valve Stem, Lightweight Presta',2,9)])
 ];
 })();

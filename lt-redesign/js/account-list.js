@@ -7,7 +7,7 @@ $('flt').innerHTML=cfg.filters.map(([v,l])=>`<button type="button" data-f="${v}"
 /* the lead is the newest record still in progress, else simply the newest. Live: taken from the first "all" page, no extra request */
 const lead=()=>{const a=cfg.all();return a.find(cfg.open)||a[0]};
 const stand=roll=>{const r=shown;if(!r)return;const w=$('wl'),m=innerWidth<=760,R=Math.max(24,(innerWidth-1368)/2-12);
- LT.stand(w,LT.pieces(cfg.items(r)),{lg:1,roll,air:m?20:36,span:m?.88:Math.max(.3,(w.clientWidth-R-$('ldB').offsetLeft-$('ldB').offsetWidth-32)/w.clientWidth),right:m?null:R})};
+ LT.stand(w,LT.pieces(cfg.items(r)),{photo:1,roll,air:m?20:36,span:m?.88:Math.max(.3,(w.clientWidth-R-$('ldB').offsetLeft-$('ldB').offsetWidth-32)/w.clientWidth),right:m?null:R})};
 function hero(roll){
  const r=lead();shown=r;$('ldB').className='ld-b '+cfg.tone(r);$('ldB').innerHTML=cfg.lead(r);
  $('wl').classList.toggle('off',cfg.dim(r));stand(roll);

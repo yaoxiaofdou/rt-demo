@@ -32,8 +32,8 @@
 
 /* stage: the wheels bought, on the site's soft studio panel */
 .stage{position:relative;aspect-ratio:5/4;border-radius:var(--r-lg);background:var(--bg-soft);overflow:hidden}
-.stage .hero-im{position:absolute;left:12%;top:6%;width:76%;height:76%;object-fit:contain;mix-blend-mode:multiply}
-.stage.in .hero-im{animation:roll 1.3s var(--ease) both}
+.stage .hero-im{position:absolute;left:12%;top:6%;width:76%;height:76%}
+.stage.in .hero-im span{animation:roll 1.3s var(--ease) both}
 @keyframes roll{from{transform:translateX(-14%) rotate(-150deg);opacity:0}}
 .stage .tk{position:absolute;left:28px;right:28px;bottom:84px}
 .stage figcaption{position:absolute;left:28px;right:28px;bottom:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
@@ -42,7 +42,7 @@
 .stage .more span{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#fff}
 .stage .more img{width:84%;mix-blend-mode:multiply}
 .stage .more i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;line-height:20px;font-style:normal;text-align:center}
-.pr-hero.void .stage .hero-im{opacity:.42}
+.pr-hero.void .stage .hero-im img{opacity:.42}
 .stage.wait::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%) 0 0/250% 100%;animation:sh 1.4s linear infinite}
 
 /* order blocks */

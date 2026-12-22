@@ -27,7 +27,7 @@ function progress(){
  const busy=['processing','refund_processing'].includes(h)||(h==='pending_refund'&&!LT.needsReturn(a))||!!a.return_tracking_number;
  const rev=off?'':r==='approved'?'Approved':r==='rejected'?'Rejected':'Pending';
  const pro=h==='completed'?'Completed':h==='closed'?'Closed':busy?'In Progress':'Pending';
- P={at:off?undefined:r==='pending'?.5:r==='rejected'?1:h==='completed'||busy?2:1.5,end:h==='completed'||r==='rejected',bad:r==='rejected'};
+ P={src:P.src,at:off?undefined:r==='pending'?.5:r==='rejected'?1:h==='completed'||busy?2:1.5,end:h==='completed'||r==='rejected',bad:r==='rejected'};
  const now=r==='pending'?1:r==='approved'&&h!=='completed'?2:-1;
  $('ms').innerHTML=[['Submitted','',sd(a.create_time)],['Review',rev,a.review_time?sd(a.review_time):'Waiting...'],
   ['Processing',pro,r==='pending'?'Waiting for review...':h==='completed'?sd(end):'']]
@@ -39,7 +39,7 @@ function render(){
  const [st]=LT.asState(a),its=LT.asItems(a),it=its[0]||{},rm=a.review_remark||'',logs=a.review_logs||[],off=LT.asCancelled(a);
  const todo=LT.needsReturn(a)&&!a.return_tracking_number,rf=LT.asRefund(a);
  $('stT').textContent=st;$('stS').textContent=rm;$('stS').hidden=!rm;
- $('whl').src=LT.large(it.headerImg);$('whl').alt=it.product_name||'';
+ $('whl').src=LT.img(it.headerImg||'',1600);P.src=it.headerImg;$('whl').alt=it.product_name||'';
  $('st').classList.toggle('void',off);$('od').classList.toggle('todo',todo);
  $('meta').innerHTML=`<b>${LT.SERVICE[a.service_type]}</b><span>Request #${a.after_sale_id}</span>`;
  $('act').innerHTML=(LT.canCancelAS(a)?`<button class="tx" type="button" id="aCx">Cancel Request</button>`:'')+`<a class="btn btn-ghost" href="order-detail.html?id=${a.order_id}">View Related Order</a>`;

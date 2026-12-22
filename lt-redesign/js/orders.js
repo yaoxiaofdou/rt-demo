@@ -14,7 +14,7 @@ const after=(o,c)=>LT.can.afterSale(o.order_status)?`<a class="${c}" href="after
 const cancel=o=>LT.can.cancel(o.order_status)?`<button class="tx" type="button" data-cx="${o.order_id}">Cancel Order</button>`:'';
 const L=LTList({filters:FILTERS,per:10,all:()=>orders,match:(o,f)=>o.order_status===f,
  open:o=>!['completed','cancelled','refunded'].includes(o.order_status),
- tone:o=>LT.tone(o.order_status),dim:o=>o.order_status==='cancelled',items:o=>o.empty?[{headerImg:'assets/products/wr25-50.webp'}]:o.orderItems,
+ tone:o=>LT.tone(o.order_status),dim:o=>o.order_status==='cancelled',items:o=>o.empty?[{headerImg:'assets/live/wr25-50.webp'}]:o.orderItems,
  lead:o=>`<h2>${LT.STATUS[o.order_status]}</h2>${LT.MSG[o.order_status]?`<p class="ms">${LT.MSG[o.order_status]}</p>`:''}
   <div class="nm">${o.orderItems.slice(0,3).map((i,k)=>`<p>${name(i,k?'':url(o))}</p>`).join('')}</div>
   <p class="mt"><span>Order #${o.order_id}</span><span>${sd(o.create_time)}</span></p>

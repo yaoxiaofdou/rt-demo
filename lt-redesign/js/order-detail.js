@@ -36,7 +36,7 @@ const sDate=t=>t?new Date(t).toLocaleDateString('en-US',{weekday:'short',year:'n
 /* first screen */
 /* how far along the four stops (0 Paid … 3 Delivered) the order is; half-way = on its way to the next stop */
 const AT={pending_payment:-1,paid:0,pending_shipment:.5,shipped:1,in_transit:2,customs_clearance:2,delivered:3,completed:3};
-const arc=()=>LT.arc({box:$('st'),head:$('hd'),sub:$('stS'),wheel:$('whl'),svg:$('arc'),list:$('ms'),n:4,at:AT[order.order_status],end:order.order_status==='completed'});
+const arc=()=>LT.arc({box:$('st'),head:$('hd'),sub:$('stS'),wheel:$('whl'),src:order.orderItems[0].headerImg,svg:$('arc'),list:$('ms'),n:4,at:AT[order.order_status],end:order.order_status==='completed'});
 /* the delivery map: the wheels waiting at Xiamen, on the way, at the door */
 const ON={paid:0,pending_shipment:0,shipped:.14,in_transit:.56,customs_clearance:.84,delivered:1,completed:1};
 function drawRoute(){
@@ -49,7 +49,7 @@ function status(){
  $('meta').innerHTML=`<b>Order #${o.order_id}</b><span>${LT.date(o.create_time)}</span>`;
  $('stT').textContent=LT.STATUS[s];
  $('stS').textContent=LT.MSG[s]||'';$('stS').hidden=!LT.MSG[s];
- $('whl').src=LT.large(o.orderItems[0].headerImg);$('whl').alt=o.orderItems[0].product_name;
+ $('whl').src=LT.img(o.orderItems[0].headerImg,1600);$('whl').alt=o.orderItems[0].product_name;
  $('st').classList.toggle('void',s==='cancelled');
  /* the four stops with their dates; Delivered carries the estimate until it lands */
  const steps=[['Paid',sd(o.pay_time)],['Shipped',sd(o.ship_time)],[s==='customs_clearance'?'Customs Clearance':'In Transit',''],

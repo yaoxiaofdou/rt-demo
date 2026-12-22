@@ -10,7 +10,7 @@ const refund=a=>LT.asRefund(a)?`<p class="tt"><span>Refund</span>${LT.money(a.re
 LTList({filters:[['all','All Records'],['pending','Pending Review'],['approved','Approved'],['rejected','Rejected'],['completed','Completed']],per:10,
  all:()=>LT_AFTER_SALES,match:(a,f)=>f==='completed'?a.handle_status==='completed':a.review_status===f,
  open:todo,
- tone:a=>LT.asState(a)[1],dim:()=>false,items:a=>a.empty?[{headerImg:'assets/products/wr25-50.webp',quantity:1}]:LT.asItems(a),
+ tone:a=>LT.asState(a)[1],dim:()=>false,items:a=>a.empty?[{headerImg:'assets/live/wr25-50.webp',quantity:1}]:LT.asItems(a),
  lead:a=>`<h2>${LT.asState(a)[0]}</h2>${a.review_remark?`<p class="ms">${a.review_remark}</p>`:''}
   <div class="nm"><p><a href="${url(a)}">${LT.SERVICE[a.service_type]}</a></p></div>${names(a)}${meta(a)}${refund(a)}
   <div class="ac"><a class="btn btn-primary" href="${url(a)}">View Details</a></div>`,

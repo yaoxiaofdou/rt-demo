@@ -21,6 +21,7 @@
 /* the wheel and the line: placed by order-detail.js (arc) from one centre and one radius */
 .od-w{position:absolute;max-width:none;mix-blend-mode:multiply;animation:wheel 1.8s var(--ease) both}
 @keyframes wheel{from{opacity:0;transform:rotate(-50deg)}}
+.od-w.pic{object-fit:cover;mix-blend-mode:normal;animation:bead .8s both}.od-w.pic.wt{object-fit:contain;mix-blend-mode:multiply}
 .od-h.void .od-w{opacity:.3}
 .od-h.void .od-w{animation:none}
 .od-arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

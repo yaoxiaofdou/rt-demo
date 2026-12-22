@@ -45,15 +45,17 @@ $('addr').innerHTML=LT.address(a);
 $('vSub').textContent=usd(order.total_amount);$('vDis').textContent='- '+usd(order.discount_amount);$('vShip').textContent=usd(order.shipping_fee);
 const total=LT.money(order.converted_total,order.currency);
 const route=()=>LT.route($('route'),a);
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('prW').classList.contains('off'))route()},150)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{seat();if(!$('prW').classList.contains('off'))route()},150)});
 
+const seat=()=>{const e=document.querySelector('.stage .hero-im');if(e)LT.stand(e,[(items.find(i=>i.headerImg)||{}).headerImg],{air:0,span:1})};
 function stage(v){
  const st=$('stage');st.className='stage';
  if(v.wait){st.classList.add('wait');st.innerHTML='';return}
  const [m,...rest]=items;
- st.innerHTML=`<img class="hero-im" src="${m.headerImg}" alt="${m.product_name}"><div class="tk"></div>
+ st.innerHTML=`<div class="hero-im wl" role="img" aria-label="${m.product_name}"></div><div class="tk"></div>
   <figcaption><b>${m.product_name}</b>${rest.length?`<span class="more">${rest.map(r=>`<span><img src="${r.headerImg}" alt=""><i>${r.quantity}</i></span>`).join('')}</span>`:''}</figcaption>`;
- if(!v.void){void st.offsetWidth;st.classList.add('in')}
+ /* only a wheel rolls in; any other product is shown as its photo */
+ seat();if(!v.void)st.classList.add('in');
 }
 
 function render(s){

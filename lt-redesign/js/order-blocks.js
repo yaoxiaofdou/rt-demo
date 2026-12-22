@@ -104,30 +104,64 @@ LT.modal=function(id,onYes){
 /* ---------- wheels ---------- */
 (function(){
 const LT=window.LT;
-/* large cut-out: live uses the headerImg original (2690px and up); here a normalised copy, rim radius 46% of the side */
-LT.large=src=>(src||'').replace('products/','products/lg/');
-LT.RIM=.46;
-/* one wheel per piece ordered, three at most */
-LT.pieces=items=>items.flatMap(i=>Array(Math.min(i.quantity||1,3)).fill(i.headerImg)).filter(Boolean).slice(0,3);
+/* Pictures are the catalogue's own headerImg, untouched. Operations supply nothing extra: the browser finds the wheel in it.
+   Live: src + '?x-oss-process=image/resize,m_lfit,w_N/format,webp/quality,q_80' (that is toWebP(src,N); about 10 KB at 320,
+   50 KB at 1600). The image server answers those with Access-Control-Allow-Origin: *, so the pixels can be read.
+   An empty headerImg (the order list may send one) is filled from GET /website/show-product/detail?id=show_product_id → list_image[0]. */
+LT.img=(src,w)=>src;
+/* what is in the picture? a rim or wheel seen straight on, on white → {k:'wheel',x,y,r,a}: centre and radius as shares of the width,
+   a = height/width; anything else → {k:'photo',w:white background}; no picture → null. Measured once per picture. */
+const seen={};
+LT.look=src=>!src?Promise.resolve(null):seen[src]||(seen[src]=new Promise(done=>{
+ const im=new Image();im.crossOrigin='anonymous';im.onerror=()=>done(null);
+ im.onload=()=>{try{
+  const w=400,h=Math.round(w*im.naturalHeight/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;
+  const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);
+  const d=g.getImageData(0,0,w,h).data,L=(x,y)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=w||y>=h)return 255;const i=(y*w+x)*4;return d[i]*.3+d[i+1]*.59+d[i+2]*.11};
+  if([[4,4],[w-5,4],[4,h-5],[w-5,h-5]].some(p=>L(...p)<244))return done({k:'photo',w:false});
+  const cols=new Uint16Array(w),rows=new Uint16Array(h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(L(x,y)<200){cols[x]++;rows[y]++}
+  const edge=(a,n)=>{const f=a.findIndex(v=>v>n);let l=a.length-1;while(l>=0&&a[l]<=n)l--;return[f,l]};
+  const [x0,x1]=edge(cols,w*.01),[y0,y1]=edge(rows,w*.01),bw=x1-x0+1,bh=y1-y0+1,R=Math.max(bw,bh)/2,x=(x0+x1)/2,y=(y0+y1)/2;
+  /* round, and dark all the way round just inside the edge */
+  let hit=0;for(let i=0;i<180;i++){const t=i*Math.PI/90;if([.985,.97,.95,.93,.91].some(f=>L(x+R*f*Math.cos(t),y+R*f*Math.sin(t))<200))hit++}
+  done(x0>=0&&Math.min(bw,bh)/(2*R)>.95&&hit>167?{k:'wheel',x:x/w,y:y/w,r:R/w,a:h/w}:{k:'photo',w:true});
+ }catch(e){done({k:'photo',w:false})}};
+ im.src=LT.img(src,400)}));
+/* put a picture on the circle (cx,cy,R). A wheel: its own rim lies exactly on it. Any other product: the photo fills the part of the
+   circle above "floor", so the page keeps its shape */
+LT.seat=function(img,m,cx,cy,R,floor){
+ img.hidden=!m;if(!m)return;
+ const wh=m.k==='wheel';img.classList.toggle('pic',!wh);img.classList.toggle('wt',!wh&&m.w);
+ if(wh){const S=R/m.r,ox=m.x*S,oy=m.y*S;
+  img.style.cssText=`width:${S}px;height:${S*m.a}px;left:${cx-ox}px;top:${cy-oy}px;transform-origin:${ox}px ${oy}px;clip-path:circle(${R*1.006}px at ${ox}px ${oy}px)`}
+ else img.style.cssText=`width:${2*R}px;height:${Math.min(2*R,floor-cy+R)}px;left:${cx-R}px;top:${cy-R}px;clip-path:circle(${R}px at 50% ${R}px)`;
+};
+/* one wheel per piece ordered; stand() shows three at most */
+LT.pieces=items=>items.flatMap(i=>Array(Math.min(i.quantity||1,3)).fill(i.headerImg)).filter(Boolean);
 /* wheels standing side by side on the lower edge of a box. o.roll: they roll in from the right edge —
-   turn = distance / radius, so the rim never slips on the floor */
-LT.stand=function(el,imgs,o={}){
- const W=el.clientWidth,H=el.clientHeight,n=imgs.length;if(!W||!n){el.innerHTML='';return}
- const span=o.span||.9,D=Math.min(H-(o.air||0),W*span),S=D/(2*LT.RIM),step=n>1?Math.min(D*.5,(W*span-D)/(n-1)):0,pad=(S-D)/2;
+   turn = distance / radius, so the rim never slips on the floor. No wheel in the order (hubs, spokes, cages): its first photo instead */
+LT.stand=async function(el,srcs,o={}){
+ const run=el._run=(el._run||0)+1,all=await Promise.all(srcs.map(async s=>({s,m:await LT.look(s)})));if(run!==el._run)return;
+ const W=el.clientWidth,H=el.clientHeight,ws=all.filter(p=>p.m&&p.m.k==='wheel').slice(0,3),n=ws.length;
+ if(!n){const p=all.find(p=>p.m);
+  el.innerHTML=!p?'':`<img class="pho${p.m.w?' wt':''}" src="${LT.img(p.s,o.air>20?1600:600)}" alt=""${o.photo&&W>760?` style="left:auto;top:24px;right:24px;bottom:24px;width:${W*o.span-(24-(o.right||0))}px;height:auto"`:''}>`;return}
+ const span=o.span||.9,D=Math.min(H-(o.air||0),W*span),R=D/2,step=n>1?Math.min(D*.5,(W*span-D)/(n-1)):0;
  const right=o.right!=null?o.right:(W-D-step*(n-1))/2,x0=W-right-D-step*(n-1);
- el.innerHTML=imgs.map((s,i)=>`<span style="width:${S}px;height:${S}px;left:${x0+step*i-pad}px;top:${H-D-pad}px"><img src="${o.lg?LT.large(s):s}" alt=""></span>`).join('');
+ el.innerHTML=ws.map((p,i)=>`<span style="width:${D}px;height:${D}px;left:${x0+step*i}px;top:${H-D}px"><img src="${LT.img(p.s,D>300?1600:600)}" alt=""></span>`).join('');
+ [...el.children].forEach((w,i)=>LT.seat(w.firstChild,ws[i].m,R,R,R));
  if(!o.roll||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- [...el.children].forEach((w,i)=>{const d=W-(x0+step*i)+pad,t={duration:1700,delay:i*140,easing:'cubic-bezier(.16,.7,.24,1)',fill:'backwards'};
-  w.animate({transform:[`translateX(${d}px)`,'none']},t);w.firstChild.animate({transform:[`rotate(${d/(D/2)}rad)`,'rotate(0rad)']},t)});
+ [...el.children].forEach((w,i)=>{const d=W-(x0+step*i),t={duration:1700,delay:i*140,easing:'cubic-bezier(.16,.7,.24,1)',fill:'backwards'};
+  w.animate({transform:[`translateX(${d}px)`,'none']},t);w.firstChild.animate({transform:[`rotate(${d/R}rad)`,'rotate(0rad)']},t)});
 };
 LT.standAll=root=>root.querySelectorAll('[data-wl]').forEach(e=>LT.stand(e,e.dataset.wl.split('|').filter(Boolean),{air:16,span:.86}));
 /* the line around the rim: a record's progress. stops = labels in <ol list>, at = 0…n-1 (halves = on the way to the next stop),
    end = no marker on the last stop, bad = the stop it ended on is red */
-LT.arc=function({box,head,sub,wheel,svg,list,n,at,end,bad}){
+LT.arc=async function({box,head,sub,wheel,src,svg,list,n,at,end,bad}){
+ const look=await LT.look(src);
  const W=box.clientWidth,H=box.clientHeight,m=W<700,odd=n%2;
  const g=m?18:26,top=head.offsetTop+head.offsetHeight+(at===undefined?40:odd?(m?114:104):m?92:72)+(sub.hidden&&!m?24:0);
- const R=m?W*.88:Math.min(W*.4,680),cx=W/2,cy=top+R,side=R/LT.RIM;
- wheel.style.cssText=`width:${side}px;height:${side}px;left:${cx-side/2}px;top:${cy-side/2}px`;
+ const R=m?W*.88:Math.min(W*.4,680),cx=W/2,cy=top+R;
+ LT.seat(wheel,look,cx,cy,R,H);
  svg.innerHTML='';list.hidden=at===undefined;if(at===undefined)return;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  /* the outer stops sit as far round the rim as the screen shows them with their labels */

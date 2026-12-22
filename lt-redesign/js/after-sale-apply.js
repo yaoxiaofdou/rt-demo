@@ -22,16 +22,16 @@ function init(){
  types=['pending_shipment','paid'].includes(o.order_status)?['refund_only']:ALL;
  $('tys').innerHTML=types.map(t=>`<label><input type="radio" name="ty" value="${t}"><span>${LT.SERVICE[t]}</span></label>`).join('');
  $('oNo').textContent=o.order_id;$('oSt').textContent=LT.STATUS[o.order_status];
- $('whl').src=LT.large(o.orderItems[0].headerImg);$('whl').hidden=false;place();
+ $('whl').src=LT.img(o.orderItems[0].headerImg,1600);place();
  items=returnable();
  evid();
 }
-/* the wheel of this order rises beside the title */
-function place(){
+/* what this order is about rises beside the title: its first wheel, or its first photo */
+async function place(){
+ const src=o.orderItems[0].headerImg,look=await LT.look(src);
  const W=$('st').clientWidth,H=$('st').clientHeight,m=W<700,t=document.querySelector('.ap-t'),g=Math.max(36,(innerWidth-1368)/2);
- const R=m?W*.42:Math.min(H*1.06,(W-g-t.offsetLeft-t.offsetWidth-32)/2),s=R/LT.RIM;
- const cx=m?W*.9:W-g-R,cy=m?H*1.04:Math.max(32+R,H-R*.6);
- $('whl').style.cssText=`width:${s}px;height:${s}px;left:${cx-s/2}px;top:${cy-s/2}px`;
+ const R=m?W*.42:Math.min(H*1.06,(W-g-t.offsetLeft-t.offsetWidth-32)/2);
+ LT.seat($('whl'),look,m?W*.9:W-g-R,m?H*1.04:Math.max(32+R,H-R*.6),R,H);
 }
 addEventListener('resize',()=>{if(o)place()});
 
