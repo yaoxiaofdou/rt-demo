@@ -9,51 +9,51 @@
 <link rel="stylesheet" href="css/cart.css">
 <link rel="stylesheet" href="css/checkout.css">
 <link rel="stylesheet" href="css/order-blocks.css">
-<link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/order-detail.css">
+<link rel="stylesheet" href="css/after-sale.css">
 </head>
 <body data-page="cart">
 <div id="site-header"></div>
 
 <!-- copy: pages/after-sale/detail/index.vue -->
-<div class="wrap ax">
-  <a class="ax-bk" href="after-sale.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Records</a>
-  <div class="ax-ld" id="ld"><span class="ring"></span><p>Loading after-sale details...</p></div>
-
+<div class="od as" id="od">
+  <div class="wrap od-ld" id="ld"><span class="ring"></span><p>Loading after-sale details...</p></div>
   <div id="pg" hidden>
-    <!-- first screen: one status, the team's word on it, the progress, and what the customer does next -->
-    <section class="ax-hero" id="hero">
-      <div class="ax-ht">
-        <p class="ax-ey">AFTER-SALE DETAILS</p>
-        <p class="ax-id"><b id="mNo"></b><a id="mOr"></a></p>
-        <h1 id="hT"></h1>
-        <p class="ax-msg" id="hM"></p>
-        <ol class="ax-ms ax-ms3" id="ms" aria-label="Progress"></ol>
-        <div id="next"></div>
-        <div class="ax-act" id="act"></div>
+    <!-- first screen: the wheel the request is about; the line around its rim is Progress (Submitted, Review, Processing) -->
+    <section class="od-h" id="st">
+      <a class="od-bk" href="after-sale.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Records</a>
+      <div class="od-t" id="hd"><h1 id="stT"></h1><p id="stS"></p></div>
+      <img class="od-w" id="whl" alt="">
+      <svg class="od-arc" id="arc" aria-hidden="true"></svg>
+      <ol class="od-st" id="ms" aria-label="Progress"></ol>
+    </section>
+    <div class="wrap">
+      <div class="od-bar">
+        <p class="od-id" id="meta"></p>
+        <div class="od-act" id="act"></div>
       </div>
-      <figure class="ax-stage" id="stage"></figure>
-    </section>
+      <!-- the customer's next step, when there is one -->
+      <form class="as-rl" id="rlF" novalidate hidden>
+        <h2>Return Logistics</h2>
+        <div class="fd" id="fTn"><label for="rTn">Tracking Number *</label><input id="rTn" name="tn" autocomplete="off"></div>
+        <div class="fd"><label for="rLc">Logistics Company</label><input id="rLc" name="lc" autocomplete="off"></div>
+        <button class="btn btn-primary" type="submit">Submit</button>
+      </form>
 
-    <section class="ax-sec">
-      <header class="ax-sh"><span class="n"></span><h2>Reason</h2></header>
-      <div><p class="ax-note" id="reason"></p><div id="descW" hidden><h3 class="ax-ey as-dh">Description</h3><p class="as-tx" id="desc"></p></div></div>
-    </section>
-    <section class="ax-sec" id="sEv" hidden>
-      <header class="ax-sh"><span class="n"></span><h2>Evidence</h2></header>
-      <div class="ax-ev" id="ev"></div>
-    </section>
-    <section class="ax-sec" id="sRl" hidden>
-      <header class="ax-sh"><span class="n"></span><h2>Return Logistics</h2></header>
-      <div class="ax-tn" id="rl"></div>
-    </section>
-    <section class="ax-sec" id="sLog" hidden>
-      <header class="ax-sh"><span class="n"></span><h2>Review History</h2></header>
-      <ol class="ax-lg" id="lg"></ol>
-    </section>
-    <section class="ax-sec">
-      <header class="ax-sh"><span class="n"></span><h2>After-Sale Information</h2></header>
-      <div class="ax-sum" id="sum"></div>
-    </section>
+      <div class="od-g">
+        <div class="as-m">
+          <ul class="as-it" id="oi"></ul>
+          <section><h2>Reason</h2><p class="as-p" id="reason"></p></section>
+          <section id="sDs" hidden><h2>Description</h2><p class="as-p" id="desc"></p></section>
+          <section id="sEv" hidden><h2>Evidence</h2><div class="as-ev" id="ev"></div></section>
+          <section id="sRm" hidden><h2>Admin Remark</h2><p class="as-p" id="remark"></p></section>
+          <section id="sRl" hidden><h2>Return Logistics</h2><dl class="od-f c2" id="rl"></dl></section>
+          <section id="sLog" hidden><h2>Review History</h2><ol class="as-lg" id="lg"></ol></section>
+        </div>
+        <aside class="od-sum" id="sum"></aside>
+      </div>
+      <div class="od-end"></div>
+    </div>
   </div>
 </div>
 

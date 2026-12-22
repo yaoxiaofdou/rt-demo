@@ -28,7 +28,8 @@ LT.can={
  cancel:s=>s==='pending_payment',
  confirm:s=>['shipped','in_transit','customs_clearance'].includes(s),
  complete:s=>s==='delivered',
- afterSale:s=>['paid','pending_shipment','delivered','completed','shipped','in_transit','customs_clearance'].includes(s)
+ /* the live pages also offer it while the parcel travels, but /website/after-sale/apply refuses those orders */
+ afterSale:s=>['paid','pending_shipment','delivered','completed'].includes(s)
 };
 
 /* detail page date: toLocaleDateString en-US, long month + time */
@@ -98,5 +99,49 @@ LT.modal=function(id,onYes){
  y.addEventListener('click',()=>{y.disabled=n.disabled=true;const t=y.textContent;y.innerHTML='<span class="spn"></span>';
   setTimeout(()=>{y.disabled=n.disabled=false;y.textContent=t;m.hidden=true;onYes()},900)});
  return{open(){m.hidden=false;n.focus()}};
+};
+})();
+/* ---------- wheels ---------- */
+(function(){
+const LT=window.LT;
+/* large cut-out: live uses the headerImg original (2690px and up); here a normalised copy, rim radius 46% of the side */
+LT.large=src=>(src||'').replace('products/','products/lg/');
+LT.RIM=.46;
+/* one wheel per piece ordered, three at most */
+LT.pieces=items=>items.flatMap(i=>Array(Math.min(i.quantity||1,3)).fill(i.headerImg)).filter(Boolean).slice(0,3);
+/* wheels standing side by side on the lower edge of a box. o.roll: they roll in from the right edge —
+   turn = distance / radius, so the rim never slips on the floor */
+LT.stand=function(el,imgs,o={}){
+ const W=el.clientWidth,H=el.clientHeight,n=imgs.length;if(!W||!n){el.innerHTML='';return}
+ const span=o.span||.9,D=Math.min(H-(o.air||0),W*span),S=D/(2*LT.RIM),step=n>1?Math.min(D*.5,(W*span-D)/(n-1)):0,pad=(S-D)/2;
+ const right=o.right!=null?o.right:(W-D-step*(n-1))/2,x0=W-right-D-step*(n-1);
+ el.innerHTML=imgs.map((s,i)=>`<span style="width:${S}px;height:${S}px;left:${x0+step*i-pad}px;top:${H-D-pad}px"><img src="${o.lg?LT.large(s):s}" alt=""></span>`).join('');
+ if(!o.roll||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ [...el.children].forEach((w,i)=>{const d=W-(x0+step*i)+pad,t={duration:1700,delay:i*140,easing:'cubic-bezier(.16,.7,.24,1)',fill:'backwards'};
+  w.animate({transform:[`translateX(${d}px)`,'none']},t);w.firstChild.animate({transform:[`rotate(${d/(D/2)}rad)`,'rotate(0rad)']},t)});
+};
+LT.standAll=root=>root.querySelectorAll('[data-wl]').forEach(e=>LT.stand(e,e.dataset.wl.split('|').filter(Boolean),{air:16,span:.86}));
+/* the line around the rim: a record's progress. stops = labels in <ol list>, at = 0…n-1 (halves = on the way to the next stop),
+   end = no marker on the last stop, bad = the stop it ended on is red */
+LT.arc=function({box,head,sub,wheel,svg,list,n,at,end,bad}){
+ const W=box.clientWidth,H=box.clientHeight,m=W<700,odd=n%2;
+ const g=m?18:26,top=head.offsetTop+head.offsetHeight+(at===undefined?40:odd?(m?114:104):m?92:72)+(sub.hidden&&!m?24:0);
+ const R=m?W*.88:Math.min(W*.4,680),cx=W/2,cy=top+R,side=R/LT.RIM;
+ wheel.style.cssText=`width:${side}px;height:${side}px;left:${cx-side/2}px;top:${cy-side/2}px`;
+ svg.innerHTML='';list.hidden=at===undefined;if(at===undefined)return;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ /* the outer stops sit as far round the rim as the screen shows them with their labels */
+ const far=m?22:Math.min(54,Math.acos(1-Math.max(60,H-top-56)/(R+g))*180/Math.PI,Math.asin(Math.min(1,(cx-148)/(R+g)))*180/Math.PI);
+ const ang=Array.from({length:n},(_,i)=>-far+2*far*i/(n-1)),deg=t=>{const i=Math.min(Math.floor(t),n-2);return ang[i]+(ang[i+1]-ang[i])*(t-i)};
+ const pt=(d,r)=>{const a=d*Math.PI/180;return [(cx+r*Math.sin(a)).toFixed(1),(cy-r*Math.cos(a)).toFixed(1)]};
+ const Q=R+g,seg=(a,b)=>`M${pt(a,Q)} A${Q},${Q} 0 0 1 ${pt(b,Q)}`,c=(d,r,k)=>{const [x,y]=pt(d,Q);return `<circle class="${k}" cx="${x}" cy="${y}" r="${r}"/>`};
+ svg.innerHTML=`<path class="t" d="${seg(ang[0],ang[n-1])}"/>${at>0?`<path class="p" pathLength="1" d="${seg(ang[0],deg(at))}"/>`:''}`
+  +ang.map((d,i)=>c(d,m?4:5,'s'+(i<=at?' on':'')+(bad&&i===at?' bad':''))).join('')
+  +(at>=0&&!end?c(deg(at),m?13:18,'h')+c(deg(at),m?6:8,'b'):'');
+ [...list.children].forEach((li,i)=>{
+  const [x,y]=pt(ang[i],Q+(m?16:20)),mid=odd&&i===(n-1)/2,lf=i<n/2,inn=i>0&&i<n-1;
+  li.style.cssText=mid?`left:${x}px;top:${y}px;transform:translate(-50%,-100%);text-align:center`
+   :`left:${+x+(m?(inn?0:lf?-10:10):inn?(lf?-8:10):0)}px;top:${y}px;transform:translate(${m?'-50%,-100%':(lf?'-100%':'0')+','+(inn?'calc(-100% + 12px)':'-50%')});text-align:${m?'center':lf?'right':'left'}`;
+ });
 };
 })();

@@ -9,24 +9,21 @@
 <link rel="stylesheet" href="css/cart.css">
 <link rel="stylesheet" href="css/checkout.css">
 <link rel="stylesheet" href="css/order-blocks.css">
-<link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/orders.css">
 </head>
 <body data-page="cart">
 <div id="site-header"></div>
 
 <!-- copy: pages/order/index.vue -->
-<div class="wrap ax">
-  <header class="ax-mh">
-    <div>
-      <h1>My <em>Orders</em></h1>
-      <p>Manage your orders and track their status</p>
-    </div>
-    <p class="ax-ct" aria-live="polite"><span class="ax-num" id="ctN">00</span><span class="ax-ey" id="ctL">All Orders</span></p>
-  </header>
-
-  <nav class="ax-tabs" aria-label="ORDER STATUS"><ul id="flt"></ul></nav>
-
-  <main id="list" aria-live="polite"></main>
+<section class="ld" id="lead">
+  <div class="ld-h"><h1>My Orders</h1><p>Manage your orders and track their status</p></div>
+  <div class="wl" id="wl"></div>
+  <div class="ld-b" id="ldB" aria-live="polite"></div>
+</section>
+<div class="wrap">
+  <nav class="fl" id="flt" aria-label="ORDER STATUS"></nav>
+  <ul class="orl" id="list" aria-live="polite"></ul>
+  <nav class="pg" id="pg" aria-label="Pagination" hidden></nav>
 </div>
 
 <div class="mdl" id="cxMdl" hidden>
@@ -52,6 +49,7 @@
 <script src="js/lt-icons.js"></script>
 <script src="js/order-data.js"></script>
 <script src="js/order-blocks.js"></script>
+<script src="js/account-list.js"></script>
 <script src="js/orders.js"></script>
 <script src="js/site.js"></script>
 </body>

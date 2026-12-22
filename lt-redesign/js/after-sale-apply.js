@@ -1,15 +1,11 @@
-/* After-Sale Service v2 (apply) — copy and rules verbatim from pages/order/after-sale-apply/index.vue:
-   Order Info (Order Number, Order Status), Service Type (Refund Only only while the order is unshipped:
-   pending_shipment / paid), Select Items to Return for Return & Refund and Exchange (/website/after-sale/returnable-items:
-   Already returned, price, quantity "/ max", Estimated Refund:), REASON (required, 1200), DESCRIPTION (OPTIONAL),
-   Evidence Photos (Optional) — max 6, 10MB each — and every notice.
-   Layout as the other account pages: numbered editorial sections, the service types as large tiles,
-   and the Submit button on a bar that stays at the bottom of the screen with the estimated refund. */
+/* After-Sale Service (apply) — copy, checks and notices verbatim from pages/order/after-sale-apply/index.vue.
+   Data: GET /website/order/detail, GET /website/after-sale/returnable-items (item_id, product_name, headerImg, price,
+   returned_quantity, returnable_quantity), POST /website/after-sale/apply. Reason and Description stop at 500 and 1000
+   characters: that is what the after-sale model stores (the live form lets 1200 through and the save then fails). */
 (function(){
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search);
 const ALL=['refund_only','return_refund','exchange','resend','repair'];
-const num=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 let o,types,sel={},ev=[],busy=false,items=[];
 
 /* sample: returnable-items = order items less what earlier requests took back */
@@ -24,48 +20,55 @@ function returnable(){
 function init(){
  $('bk').href='order-detail.html?id='+o.order_id;
  types=['pending_shipment','paid'].includes(o.order_status)?['refund_only']:ALL;
- $('tys').innerHTML=types.map(t=>`<label class="ax-tc"><input type="radio" name="ty" value="${t}">${LT.ic(LT.SERVICE_IC[t])}<b>${LT.SERVICE[t]}</b></label>`).join('');
- $('oIt').innerHTML=o.orderItems.map(i=>`<li><span class="im"><img src="${i.headerImg}" alt="">${i.quantity>1?`<i>×${i.quantity}</i>`:''}</span><p>${i.product_name}</p></li>`).join('');
- $('oNo').textContent=o.order_id;$('bNo').textContent=o.order_id;
- $('oSt').innerHTML=`<span class="sw ${LT.tone(o.order_status)}"><i></i>${LT.STATUS[o.order_status]}</span>`;
+ $('tys').innerHTML=types.map(t=>`<label><input type="radio" name="ty" value="${t}"><span>${LT.SERVICE[t]}</span></label>`).join('');
+ $('oNo').textContent=o.order_id;$('oSt').textContent=LT.STATUS[o.order_status];
+ $('whl').src=LT.large(o.orderItems[0].headerImg);$('whl').hidden=false;place();
  items=returnable();
- number();evid();
+ evid();
 }
+/* the wheel of this order rises beside the title */
+function place(){
+ const W=$('st').clientWidth,H=$('st').clientHeight,m=W<700,t=document.querySelector('.ap-t'),g=Math.max(36,(innerWidth-1368)/2);
+ const R=m?W*.42:Math.min(H*1.06,(W-g-t.offsetLeft-t.offsetWidth-32)/2),s=R/LT.RIM;
+ const cx=m?W*.9:W-g-R,cy=m?H*1.04:Math.max(32+R,H-R*.6);
+ $('whl').style.cssText=`width:${s}px;height:${s}px;left:${cx-s/2}px;top:${cy-s/2}px`;
+}
+addEventListener('resize',()=>{if(o)place()});
+
 const ty=()=>(document.querySelector('[name=ty]:checked')||{}).value||'';
 const showIt=()=>['return_refund','exchange'].includes(ty());
-function number(){let n=0;document.querySelectorAll('.ax-sec').forEach(c=>{if(!c.hidden)c.querySelector('.n').textContent=String(++n).padStart(2,'0')})}
 
 function renderItems(loading){
  const W=$('its');
- if(loading){W.innerHTML='<div class="ax-ld"><span class="ring"></span><p>Loading items...</p></div>';return}
- if(!items.length){W.innerHTML='<p class="as-no">No returnable items found for this order.</p>';return}
- W.innerHTML=`<ul class="ax-ri">${items.map(it=>{const n=sel[it.item_id],off=it.returnable_quantity<=0;
-  return `<li class="${off?'off':''}${n?' on':''}"><label class="ck"><input type="checkbox" data-it="${it.item_id}" ${n?'checked':''} ${off?'disabled':''} aria-label="${it.product_name}"><span class="bx">${LT.ic('check')}</span></label>
+ if(loading){W.innerHTML='<p class="as-p">Loading items...</p>';return}
+ if(!items.length){W.innerHTML='<p class="as-p">No returnable items found for this order.</p>';return}
+ W.innerHTML=`<ul class="ap-ri">${items.map(it=>{const n=sel[it.item_id],off=it.returnable_quantity<=0;
+  return `<li class="${off?'off':''}"><label class="ck"><input type="checkbox" data-it="${it.item_id}" ${n?'checked':''} ${off?'disabled':''} aria-label="${it.product_name}"><span class="bx">${LT.ic('check')}</span></label>
   <span class="im"><img src="${it.headerImg}" alt=""></span>
-  <div><h3>${it.product_name}</h3>${it.parsed_attrs&&it.parsed_attrs.length?`<p class="at">${it.parsed_attrs.map(a=>`<span>${a.attr_name}: <b>${a.value}</b></span>`).join('')}</p>`:''}
+  <div><h3>${it.product_name}</h3>${it.parsed_attrs&&it.parsed_attrs.length?`<p class="at">${it.parsed_attrs.map(a=>`<span>${a.attr_name}: ${a.value}</span>`).join('')}</p>`:''}
    ${it.returned_quantity>0?`<p class="rt">Already returned: ${it.returned_quantity}</p>`:''}</div>
   <div class="pq"><p class="p">$${(it.price||0).toFixed(2)}</p>
-   ${n?`<div class="qty"><button type="button" data-dec="${it.item_id}" ${n<=1?'disabled':''} aria-label="Decrease">-</button><b>${n}</b><button type="button" data-inc="${it.item_id}" ${n>=it.returnable_quantity?'disabled':''} aria-label="Increase">+</button></div><span class="mx">/ ${it.returnable_quantity}</span>`:''}</div></li>`}).join('')}</ul>`;
+   ${n?`<div class="n"><div class="qty"><button type="button" data-dec="${it.item_id}" ${n<=1?'disabled':''} aria-label="Decrease">-</button><b>${n}</b><button type="button" data-inc="${it.item_id}" ${n>=it.returnable_quantity?'disabled':''} aria-label="Increase">+</button></div><span>/ ${it.returnable_quantity}</span></div>`:''}</div></li>`}).join('')}</ul>`;
  sum();
 }
 const refund=()=>items.reduce((s,it)=>s+(sel[it.item_id]?(it.price||0)*sel[it.item_id]:0),0);
-function sum(){const r=showIt();$('bR').hidden=!r;$('bL').hidden=r;
- if(r)$('bRv').innerHTML=`<span class="ax-cur">$</span>${num(refund())}`}
+/* an exchange returns goods too, but no money: the estimate is for Return & Refund */
+function sum(){const r=ty()==='return_refund';$('bR').hidden=!r;if(r)$('bRv').textContent='$'+refund().toFixed(2)}
 
 function onType(){
- const sh=showIt();$('sIt').hidden=!sh;number();$('eTy').textContent='';$('sTy').classList.remove('bad');
- if(sh){renderItems(true);setTimeout(()=>renderItems(),q.has('now')?0:500)}else sum();
+ const sh=showIt();$('sIt').hidden=!sh;$('eTy').textContent='';$('sTy').classList.remove('bad');sum();
+ if(sh){renderItems(true);setTimeout(()=>renderItems(),q.has('now')?0:400)}
 }
 
 /* evidence: thumbnails + the Add Photos tile while fewer than 6 */
 function evid(up){
  $('ev').innerHTML=ev.map((src,i)=>`<div class="t"><img src="${src}" alt="Evidence ${i+1}"><button type="button" data-rm="${i}" aria-label="Remove">${LT.ic('x')}</button></div>`).join('')+
-  (ev.length<6?`<label class="add${up?' up':''}"><input type="file" id="fi" accept="image/png,image/jpeg,image/jpg,image/webp" multiple hidden>${up?'<span class="spn"></span>':LT.ic('plus')}<span>${up?'Uploading...':'Add Photos'}</span></label>`:'');
+  (ev.length<6?`<label class="add"><input type="file" id="fi" accept="image/png,image/jpeg,image/jpg,image/webp" multiple hidden>${up?'<span class="spn"></span>':LT.ic('plus')}<span>${up?'Uploading...':'Add Photos'}</span></label>`:'');
 }
 document.addEventListener('change',e=>{
  if(e.target.name==='ty')return onType();
  const c=e.target.closest('[data-it]');
- if(c){if(c.checked)sel[c.dataset.it]=1;else delete sel[c.dataset.it];renderItems();return}
+ if(c){const id=c.dataset.it;if(c.checked)sel[id]=1;else delete sel[id];renderItems();const b=document.querySelector(`[data-it="${id}"]`);if(b)b.focus({preventScroll:true});return}
  if(e.target.id==='fi'){
   const fs=[...e.target.files].slice(0,6-ev.length),ok=[];
   fs.forEach(f=>{if(f.size>10*1024*1024)LT.toast(`${f.name} exceeds 10MB limit`);else ok.push(URL.createObjectURL(f))});
@@ -91,7 +94,7 @@ function validate(){
 }
 $('fm').addEventListener('submit',e=>{
  e.preventDefault();if(busy)return;
- if(!validate()){LT.toast('Please check the form and fix the errors');const x=document.querySelector('.ax-sec.bad,.fd.bad');if(x&&!q.has('now'))x.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(!validate()){LT.toast('Please check the form and fix the errors');const x=document.querySelector('.ap-f .bad');if(x&&!q.has('now'))x.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(showIt()&&!Object.keys(sel).length){LT.toast('Please select at least one item to return');$('sIt').scrollIntoView({behavior:'smooth',block:'center'});return}
  busy=true;const b=$('go');b.disabled=true;b.innerHTML='<span class="spn"></span>Submit';
  setTimeout(()=>{LT.toast('After-sale request submitted successfully!');setTimeout(()=>location.href='after-sale.html',1500)},900);
@@ -111,6 +114,6 @@ setTimeout(()=>{
  if(s0==='items'){document.querySelector('[value=return_refund]').checked=true;sel={1:1};onType();
   $('rs').value='The rear wheel makes a clicking noise from the hub.';$('cRs').textContent=$('rs').value.length}
  if(s0==='errors'){document.querySelector('[value=return_refund]').checked=true;onType();$('fm').requestSubmit()}
- if(s0==='photos'){ev=['assets/t-spoke-hole.webp','assets/t-rim-cutting.webp','assets/t-lateral.webp'];evid();document.querySelector('[value=repair]').checked=true;onType()}
-},q.has('now')?0:600);
+ if(s0==='photos'){ev=['assets/tests/spoke-hole.webp','assets/tests/rim-cutting.webp','assets/tests/lateral.webp'];evid();document.querySelector('[value=repair]').checked=true;onType()}
+},q.has('now')?0:500);
 })();

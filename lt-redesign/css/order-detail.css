@@ -30,6 +30,7 @@
 @keyframes line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .od-arc .s{fill:var(--bg-soft);stroke:var(--track);stroke-width:2}
 .od-arc .s.on{fill:var(--blue);stroke:var(--blue)}
+.od-arc .s.bad{fill:#c2412d;stroke:#c2412d}
 .od-arc .b{fill:#fff;stroke:var(--blue);stroke-width:4;animation:bead .5s 1.3s var(--ease) both}
 .od-arc .h{fill:var(--blue);fill-opacity:.14;animation:bead .5s 1.3s var(--ease) both}
 @keyframes bead{from{opacity:0}}
@@ -116,6 +117,7 @@
 .od-rf{width:100%;margin-top:32px;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
 .od-rf th{padding:0 16px 16px 0;border-bottom:1px solid var(--line);text-align:left;font-size:14px;font-weight:400;color:var(--mu)}
 .od-rf td{width:25%;padding:20px 16px 20px 0;border-bottom:1px solid var(--line)}
+.od .sw{font-size:16px;font-weight:600}.od .sw.ok,.od .sw.ref{color:var(--ink)}.od .sw.warn{color:#865607}.od .sw.go{color:var(--blue)}.od .sw.bad{color:#b23623}.od .sw.off{color:var(--muted)}
 .od-rf .neg{color:#c2412d;font-weight:600}
 .od-end{height:112px}
 

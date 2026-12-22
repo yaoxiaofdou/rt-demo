@@ -9,60 +9,40 @@
 <link rel="stylesheet" href="css/cart.css">
 <link rel="stylesheet" href="css/checkout.css">
 <link rel="stylesheet" href="css/order-blocks.css">
-<link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/order-detail.css">
+<link rel="stylesheet" href="css/after-sale.css">
 </head>
 <body data-page="cart">
 <div id="site-header"></div>
 
 <!-- copy: pages/order/after-sale-apply/index.vue -->
-<div class="wrap ax">
-  <a class="ax-bk" id="bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
-  <header class="ax-mh ax-mh2">
-    <div>
-      <h1>After-Sale <em>Service</em></h1>
-      <p>Please fill in the details below and we will process your request as soon as possible.</p>
-    </div>
-  </header>
-
-  <div class="ax-ld" id="ld"><span class="ring"></span><p>Loading order info...</p></div>
-
-  <form id="fm" novalidate hidden>
-    <section class="ax-sec">
-      <header class="ax-sh"><span class="n"></span><h2>Order Info</h2></header>
-      <div class="ax-oi">
-        <ul class="ax-oi-im" id="oIt"></ul>
-        <dl class="ax-rows"><div><dt>Order Number</dt><dd id="oNo"></dd></div><div><dt>Order Status</dt><dd id="oSt"></dd></div></dl>
+<div class="od as">
+  <section class="ap-h" id="st">
+    <a class="od-bk" id="bk" href="orders.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back to Orders</a>
+    <div class="ap-t"><h1>After-Sale Service</h1><p>Please fill in the details below and we will process your request as soon as possible.</p></div>
+    <img class="od-w" id="whl" alt="" hidden>
+  </section>
+  <div class="wrap">
+    <div class="od-ld" id="ld"><span class="ring"></span><p>Loading order info...</p></div>
+    <form class="od-g" id="fm" novalidate hidden>
+      <div class="as-m ap-f">
+        <section id="sTy"><h2>Service Type *</h2><div class="ap-ty" id="tys" role="radiogroup" aria-label="Service Type"></div><p class="er" id="eTy" role="alert"></p></section>
+        <section id="sIt" hidden><h2>Select Items to Return</h2><div id="its"></div></section>
+        <section><h2 id="hRs">Reason *</h2>
+          <div class="fd" id="fRs"><textarea id="rs" rows="4" maxlength="500" aria-labelledby="hRs" placeholder="Please describe the reason for your request"></textarea><p class="cnt"><span id="cRs">0</span>/500</p><p class="er" id="eRs" role="alert"></p></div></section>
+        <section><h2 id="hDs">Description (Optional)</h2>
+          <div class="fd"><textarea id="ds" rows="3" maxlength="1000" aria-labelledby="hDs" placeholder="Additional details (optional)"></textarea><p class="cnt"><span id="cDs">0</span>/1000</p></div></section>
+        <section><h2>Evidence Photos (Optional)</h2><div class="as-ev ap-ev" id="ev"></div><p class="hint">Max 6 images, PNG/JPG/JPEG/WebP, each up to 10MB</p></section>
       </div>
-    </section>
-    <section class="ax-sec" id="sTy">
-      <header class="ax-sh"><span class="n"></span><h2>Service Type *</h2></header>
-      <div><div class="ax-ty" id="tys" role="radiogroup" aria-label="Service Type"></div><p class="er" id="eTy"></p></div>
-    </section>
-    <section class="ax-sec" id="sIt" hidden>
-      <header class="ax-sh"><span class="n"></span><h2>Select Items to Return</h2></header>
-      <div id="its"></div>
-    </section>
-    <section class="ax-sec" id="sRs">
-      <header class="ax-sh"><span class="n"></span><h2 id="hRs">Reason *</h2></header>
-      <div>
-        <div class="fd ax-ta" id="fRs"><textarea id="rs" rows="4" maxlength="1200" aria-labelledby="hRs" placeholder="Please describe the reason for your request"></textarea><p class="cnt"><span id="cRs">0</span>/1200</p><p class="er" id="eRs"></p></div>
-        <div class="fd ax-ta"><label for="ds" class="ax-ey">DESCRIPTION (OPTIONAL)</label><textarea id="ds" rows="3" maxlength="1200" placeholder="Additional details (optional)"></textarea><p class="cnt"><span id="cDs">0</span>/1200</p></div>
-      </div>
-    </section>
-    <section class="ax-sec">
-      <header class="ax-sh"><span class="n"></span><h2>Evidence Photos (Optional)</h2></header>
-      <div><div class="ax-ev ax-up" id="ev"></div><p class="hint">Max 6 images, PNG/JPG/JPEG/WebP, each up to 10MB</p></div>
-    </section>
-
-    <!-- the bar stays at the bottom of the screen while the form scrolls -->
-    <div class="ax-bar">
-      <div class="ax-bar-in">
-        <p id="bL"><span class="ax-ey">Order Number</span><b id="bNo"></b></p>
-        <p id="bR" hidden><span class="ax-ey">Estimated Refund:</span><span class="ax-num" id="bRv"></span></p>
+      <aside class="od-sum ap-s">
+        <h2>ORDER INFO</h2>
+        <dl><div><dt>Order Number</dt><dd id="oNo"></dd></div><div><dt>Order Status</dt><dd id="oSt"></dd></div></dl>
+        <div class="tot" id="bR" hidden><span>ESTIMATED REFUND:</span><b id="bRv"></b></div>
         <button class="btn btn-primary" type="submit" id="go">Submit</button>
-      </div>
-    </div>
-  </form>
+      </aside>
+    </form>
+    <div class="od-end"></div>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 

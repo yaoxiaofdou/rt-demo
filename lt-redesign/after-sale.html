@@ -9,23 +9,23 @@
 <link rel="stylesheet" href="css/cart.css">
 <link rel="stylesheet" href="css/checkout.css">
 <link rel="stylesheet" href="css/order-blocks.css">
-<link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/orders.css">
 </head>
 <body data-page="cart">
 <div id="site-header"></div>
 
 <!-- copy: pages/after-sale/index.vue -->
-<div class="wrap ax">
-  <header class="ax-mh">
-    <div>
-      <h1>After-Sale <em>Records</em></h1>
-      <p>View the progress of your after-sale requests</p>
-    </div>
-    <p class="ax-ct" aria-live="polite"><span class="ax-num" id="ctN">00</span><span class="ax-ey" id="ctL">All Records</span></p>
-  </header>
-  <nav class="ax-tabs" aria-label="STATUS"><ul id="flt"></ul></nav>
-  <main id="list" aria-live="polite"></main>
+<section class="ld" id="lead">
+  <div class="ld-h"><h1>After-Sale Records</h1><p>View the progress of your after-sale requests</p></div>
+  <div class="wl" id="wl"></div>
+  <div class="ld-b" id="ldB" aria-live="polite"></div>
+</section>
+<div class="wrap">
+  <nav class="fl few" id="flt" aria-label="STATUS"></nav>
+  <ul class="orl" id="list" aria-live="polite"></ul>
+  <nav class="pg" id="pg" aria-label="Pagination" hidden></nav>
 </div>
+
 <div class="toast" id="toast"></div>
 
 <!-- review only, not part of the page -->
@@ -36,6 +36,7 @@
 <script src="js/order-data.js"></script>
 <script src="js/order-blocks.js"></script>
 <script src="js/after-sale-data.js"></script>
+<script src="js/account-list.js"></script>
 <script src="js/after-sale.js"></script>
 <script src="js/site.js"></script>
 </body>
